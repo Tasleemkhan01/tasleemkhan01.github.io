@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wayfinder agent help bot</title>
+<meta name="claude:search" content="A portfolio demo of a help chatbot for travel agents at a fictional ticketing company. You chat in English or German; the bot answers in the chat, hands urgent cases to a person with a guided handoff, explains each answer, and masks personal data in its logs. A live dashboard tracks containment and handoffs, and a release test tab runs a fixed set of questions to score accuracy before shipping.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b1020,#e8ecff);--mut:light-dark(#4a5270,#a3abc9);--blue:#1240e0;--pale:light-dark(#eef2ff,#141a33);--line:light-dark(#d6ddf5,#26305a);--pink:#ff2e7e;--card:light-dark(#ffffff,#10152b);--bot:light-dark(#eef2ff,#18203f);--ok:light-dark(#0a7a46,#4ed18d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+pre,.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<style>
+.top{background:var(--blue);color:#fff;padding-block:22px}
+.top .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
+.top h1{font-size:clamp(30px,4.4vw,48px);color:#fff}
+.top p{margin:0;max-width:62ch;color:#dfe6ff}
+.tag{font-size:13px;background:#ffffff22;padding:4px 10px;border-radius:99px;color:#fff;white-space:nowrap}
+nav.tabs{background:var(--blue);padding-top:0;padding-bottom:0}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto}
+nav.tabs a{flex:none;color:#dfe6ff;text-decoration:none;padding:12px 16px;min-height:44px;border-radius:12px 12px 0 0;font-weight:600}
+nav.tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
+section[data-view]{display:none}section[data-view].on{display:block}
+</style>
+<header class="top band">
+  <div class="wrap">
+    <a href="../" style="flex-basis:100%;color:#dfe6ff;font-size:15px;text-decoration:none;min-height:32px">← Taslim Khan portfolio</a>
+    <h1>Wayfinder agent help bot</h1>
+    <span class="tag">Portfolio demo · fictional company</span>
+    <p>A help chatbot for travel agents, built and measured the way a product manager would run one: answer in the chat, hand urgent cases to a person, reply in the agent's language, and test every release.</p>
+  </div>
+</header>
+<nav class="tabs band" aria-label="Views">
+  <div class="wrap">
+    <a href="#chat" id="t-chat">Chat and dashboard</a>
+    <a href="#test" id="t-test">Release test</a>
+    <a href="#why" id="t-why">How it's built</a>
+  </div>
+</nav>
+
+<style>
+.app{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}}
+.chat{border:1px solid var(--line);border-radius:16px;background:var(--card);display:flex;flex-direction:column;height:min(660px,80vh);overflow:hidden}
+.chead{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.chead b{font-family:"Space Grotesk",sans-serif;font-size:18px}
+.chead small{display:block;color:var(--mut);font-size:13px}
+.chead .reset{margin-left:auto;background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;min-height:40px;padding:0 12px;cursor:pointer}
+.log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:88%;padding:10px 14px;border-radius:14px;white-space:pre-line}
+.m.u{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:4px}
+.m.b{align-self:flex-start;background:var(--bot);border-bottom-left-radius:4px}
+.m.b ol,.m.b ul{margin:6px 0 2px;padding-left:20px;white-space:normal}
+.m.esc{border:2px solid var(--pink)}
+.meta{font-size:13px;color:var(--mut);margin-top:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;white-space:normal}
+.fb{background:none;border:1px solid var(--line);border-radius:99px;min-height:32px;padding:0 10px;color:var(--ink);cursor:pointer;font-size:13px}
+.fb.on{background:var(--ink);color:var(--bg)}
+details.why{margin-top:6px;font-size:13px;white-space:normal}
+details.why summary{cursor:pointer;color:var(--mut)}
+details.why dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;margin:6px 0 0;padding:8px 10px;background:var(--card);border-radius:10px}
+details.why dt{color:var(--mut)}details.why dd{margin:0}
+.conf{display:inline-block;width:70px;height:8px;background:var(--pale);border-radius:99px;vertical-align:middle;margin-right:6px;overflow:hidden}
+.conf i{display:block;height:100%;background:var(--blue)}
+.chips{display:flex;gap:8px;padding:10px 16px 0;overflow-x:auto;scrollbar-width:thin}
+.chip{flex:none;border:1px solid var(--blue);color:var(--blue);background:none;border-radius:99px;min-height:40px;padding:0 14px;cursor:pointer;font-size:14px}
+:root[data-theme=dark] .chip{color:#9fb4ff;border-color:#9fb4ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .chip{color:#9fb4ff;border-color:#9fb4ff}}
+form.in{display:flex;gap:8px;padding:12px 16px 16px}
+form.in input{flex:1;font-size:16px;min-height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+form.in button{min-height:46px;padding:0 18px;border:0;border-radius:12px;background:var(--pink);color:#fff;font-weight:600;cursor:pointer}
+.typing{color:var(--mut);font-size:14px;padding:0 16px 4px;min-height:22px}
+.dash{display:grid;gap:16px}
+.dash h2{font-size:24px}
+.sub{color:var(--mut);font-size:14px;margin:4px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kpi{background:var(--pale);border-radius:14px;padding:14px}
+.kpi .v{font-family:"Space Grotesk",sans-serif;font-size:34px;font-weight:700;line-height:1}
+.kpi .l{font-size:14px;color:var(--mut);margin-top:6px}
+.kpi.hot .v{color:var(--pink)}
+.box{border:1px solid var(--line);border-radius:14px;padding:14px}
+.box h3{font-size:17px;margin-bottom:10px}
+.row{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:14px;margin-bottom:6px}
+.bar{height:10px;background:var(--pale);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue);border-radius:99px}
+.row span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.unans{margin:0;padding-left:18px;font-size:14px}
+.unans:empty::before{content:"Nothing yet. Try asking something off-topic.";color:var(--mut);margin-left:-18px}
+.mlog{margin:0;padding:0;list-style:none;font-size:13px;font-family:ui-monospace,Menlo,monospace}
+.mlog li{padding:4px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.mlog:empty::before{content:"Messages appear here as the team would see them.";color:var(--mut);font-family:Inter,sans-serif}
+</style>
+<section class="band" data-view="chat" style="padding-top:28px">
+ <div class="wrap app">
+  <div class="chat" role="region" aria-label="Chat with Wayfinder">
+    <div class="chead">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#1240e0"/><circle cx="20" cy="20" r="12" fill="none" stroke="#fff" stroke-width="2"/><path d="M20 9 L24 20 L20 31 L16 20Z" fill="#fff"/><path d="M20 9 L24 20 L16 20Z" fill="#ff2e7e"/></svg>
+      <div><b>Wayfinder</b><small>Help for travel agents · English and Deutsch</small></div>
+      <button class="reset" id="reset" type="button">New chat</button>
+    </div>
+    <div class="log" id="log" aria-live="polite"></div>
+    <div class="typing" id="typing"></div>
+    <div class="chips" id="chips"></div>
+    <form class="in" id="form">
+      <label for="q" style="position:absolute;left:-9999px">Your question</label>
+      <input id="q" autocomplete="off" placeholder="Ask about a ticket, refund, baggage…">
+      <button type="submit">Send</button>
+    </form>
+  </div>
+  <aside class="dash" aria-label="Product dashboard">
+    <div><h2>How the bot is doing</h2><p class="sub">Live for this chat. Open "Why this answer" under any reply to see how the bot decided.</p></div>
+    <div class="kpis">
+      <div class="kpi"><div class="v" id="kCont"></div><div class="l">Solved in chat (containment)</div></div>
+      <div class="kpi hot"><div class="v" id="kEsc"></div><div class="l">Handed to a person</div></div>
+      <div class="kpi"><div class="v" id="kHelp"></div><div class="l">Rated helpful</div></div>
+      <div class="kpi"><div class="v" id="kQ"></div><div class="l">Questions asked</div></div>
+    </div>
+    <div class="box"><h3>Top topics</h3><div id="topics"></div></div>
+    <div class="box"><h3>Languages</h3><div id="langs"></div></div>
+    <div class="box"><h3>Not understood: fix these next</h3><ol class="unans" id="unans"></ol></div>
+    <div class="box"><h3>What the team sees in the logs</h3><p class="sub" style="margin:-4px 0 8px">Ticket numbers, booking references and emails are masked before saving, for data protection.</p><ul class="mlog" id="mlog"></ul></div>
+  </aside>
+ </div>
+</section>
+
+<style>
+.tv h2{font-size:clamp(28px,3.6vw,42px);max-width:24ch}
+.tv .lead{max-width:66ch;margin:10px 0 20px;color:var(--mut)}
+.ship{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:16px 18px;border-radius:14px;margin-bottom:20px;font-weight:600}
+.ship.go{background:light-dark(#e3f7ec,#0f2a1d);color:var(--ok)}
+.ship.no{background:light-dark(#ffe6ef,#2e0f1b);color:var(--pink)}
+.ship small{font-weight:400;color:var(--mut)}
+.k4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin-bottom:20px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:500}
+td.bad{color:var(--pink);font-weight:600}td.good{color:var(--ok)}
+.runbtn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--blue);background:none;color:inherit;cursor:pointer;font-weight:600}
+</style>
+<section class="band tv" data-view="test">
+ <div class="wrap">
+  <h2 id="tHead">Release test</h2>
+  <p class="lead">Before a release, every change runs against a fixed set of real-style agent questions, in English and German, with the topic and language each one should get. This page runs the set live through the same bot you chat with.</p>
+  <div class="ship" id="ship"></div>
+  <div class="k4">
+    <div class="kpi"><div class="v" id="rTopic"></div><div class="l">Right topic</div></div>
+    <div class="kpi"><div class="v" id="rLang"></div><div class="l">Right language</div></div>
+    <div class="kpi hot"><div class="v" id="rUrg"></div><div class="l">Urgent cases caught</div></div>
+    <div class="kpi"><div class="v" id="rOut"></div><div class="l">Off-topic questions refused</div></div>
+  </div>
+  <div class="two">
+    <div class="box"><h3>Accuracy by topic</h3><div id="byTopic"></div></div>
+    <div class="box"><h3>What failed and why</h3><div class="scroll"><table class="stack"><thead><tr><th>Question</th><th>Expected</th><th>Got</th><th>Likely cause</th></tr></thead><tbody id="fails"></tbody></table></div>
+      <p class="sub" style="margin-top:12px">Release rule: ship when at least 90% of topics are right and every urgent case is caught.</p>
+      <button class="runbtn" id="rerun" type="button" style="margin-top:8px">Run the test again</button></div>
+  </div>
+  <details class="box" style="margin-top:20px"><summary style="cursor:pointer;font-weight:600">See all <span id="nTests"></span> test questions</summary><div class="scroll" style="margin-top:10px"><table class="stack"><thead><tr><th>Question</th><th>Language</th><th>Expected</th><th>Result</th></tr></thead><tbody id="allT"></tbody></table></div></details>
+ </div>
+</section>
+
+<style>
+.why2 h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:20px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+.why2 h3{font-size:20px;margin-bottom:8px}
+.why2 p{margin:0 0 8px;max-width:62ch}
+.m2{font-size:14px;color:var(--mut)}
+.steps{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;padding:0;list-style:none}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:15px}
+.steps li b{color:var(--blue)}
+:root[data-theme=dark] .steps li b{color:#9fb4ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .steps li b{color:#9fb4ff}}
+.next{margin-top:28px}
+.next ol{padding-left:20px;max-width:70ch}
+</style>
+<section class="band why2" data-view="why" style="background:var(--pale)">
+ <div class="wrap">
+  <h2>Five product decisions behind it</h2>
+  <div class="grid3">
+    <div><h3>Answer in the chat, not with a link</h3><p>Questions like "which airlines can I issue here?" get the answer in the conversation. A link appears only when it matches the topic.</p><p class="m2">Measured by containment: questions solved without leaving the chat.</p></div>
+    <div><h3>Spot urgent cases and hand over properly</h3><p>Airline cancellations, missed connections and "I want a person" start a guided handoff. The bot collects the ticket number, booking reference and issue, then opens a case.</p><p class="m2">Measured by handoff rate and repeat contacts.</p></div>
+    <div><h3>Reply in the agent's language</h3><p>Each message is checked for language, and the answer comes back in English or German to match.</p><p class="m2">Measured by language mix and resolution per language.</p></div>
+    <div><h3>Test every release</h3><p>A fixed set of questions with expected answers runs before each change. The release only goes out if it passes the rule.</p><p class="m2">Measured by topic accuracy and urgent cases caught.</p></div>
+    <div><h3>Explain answers, protect data</h3><p>Every reply shows why it was chosen: language, topic, confidence and matched words. Ticket numbers and booking references are masked in the logs.</p><p class="m2">Supports review, compliance and GDPR.</p></div>
+  </div>
+  <ul class="steps" aria-label="How a question is handled">
+    <li><b>1</b> Detect language</li>
+    <li><b>2</b> Match to a topic, with a confidence score</li>
+    <li><b>3</b> Urgent? Start the handoff</li>
+    <li><b>4</b> Answer in the chat</li>
+    <li><b>5</b> Ask "Was this helpful?"</li>
+    <li><b>6</b> Log, with personal data masked</li>
+    <li><b>7</b> Feed failures into the next release test</li>
+  </ul>
+  <div class="next"><h3>What I would build next</h3><ol>
+    <li>Ground a generative AI model in the approved knowledge base, keeping this release test as the quality gate.</li>
+    <li>Ignore common words like "can" and "ticket" when matching. The release test found that they pull off-topic questions into the wrong answer.</li>
+    <li>Connect the handoff to the real case system, so agents get a case number they can track.</li>
+  </ol></div>
+ </div>
+</section>
+
+<style>
+footer{font-size:14px;color:var(--mut)}
+footer p{margin:0 0 6px;max-width:80ch}
+</style>
+<footer class="band" style="padding-block:24px">
+ <div class="wrap">
+  <p>Built by <a href="../">Taslim Khan</a> as a product portfolio piece. Wayfinder is a fictional company. The knowledge base, carrier list and flight status are sample data and are not linked to any airline or booking system.</p>
+  <p>This demo matches keywords so it runs anywhere as one HTML file. The design choices, metrics and release test carry over to a generative AI version.</p>
+ </div>
+</footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Sample knowledge base. Fictional company, generic ticketing practice.
+const KB=[
+ {id:'name',t:'Name correction',k:'name spelling misspelled misspelt typo correct correction change name passenger name korrigieren namensänderung namen schreibfehler falsch geschrieben',
+  en:'A small spelling fix (up to 3 letters) can usually be corrected without reissue. For anything bigger:<ol><li>Check the fare rules allow a name change.</li><li>Create a new booking with the correct name, same flights and same or higher fare.</li><li>Reissue the ticket and collect any carrier fee.</li><li>Cancel the old booking.</li></ol>',
+  de:'Ein kleiner Schreibfehler (bis 3 Buchstaben) kann meist ohne Neuausstellung korrigiert werden. Bei größeren Änderungen:<ol><li>Prüfen Sie, ob der Tarif eine Namensänderung erlaubt.</li><li>Neue Buchung mit korrektem Namen, gleichen Flügen und gleichem oder höherem Tarif anlegen.</li><li>Ticket neu ausstellen und ggf. Gebühr der Airline erheben.</li><li>Alte Buchung stornieren.</li></ol>'},
+ {id:'date',t:'Date change',k:'change date rebook reissue reschedule move flight different day voluntary umbuchen umbuchung datum ändern reisedatum verschieben',
+  en:'Voluntary date changes depend on the fare rules.<ol><li>Check the change conditions in the fare rules.</li><li>Rebook the new date in your booking system.</li><li>Reissue the ticket and collect the fare difference plus any change fee.</li></ol>Need help with a specific ticket? Type "talk to a person".',
+  de:'Freiwillige Umbuchungen hängen von den Tarifbedingungen ab.<ol><li>Umbuchungsbedingungen im Tarif prüfen.</li><li>Neues Datum im Buchungssystem buchen.</li><li>Ticket neu ausstellen, Tarifdifferenz und ggf. Umbuchungsgebühr erheben.</li></ol>Hilfe zu einem bestimmten Ticket? Schreiben Sie "mit einem Menschen sprechen".'},
+ {id:'refund',t:'Refund (voluntary)',k:'refund money back cancel ticket voluntary refundable erstattung rückerstattung geld zurück stornieren',
+  en:'For a voluntary refund:<ol><li>Check the fare rules: is the ticket refundable, and is there a fee?</li><li>Cancel the booking, then submit the refund in your booking system.</li><li>Keep the full booking history. It is needed for every refund.</li></ol>If the airline cancelled or changed the flight, say so. That is handled as urgent.',
+  de:'Für eine freiwillige Erstattung:<ol><li>Tarifbedingungen prüfen: erstattbar und mit welcher Gebühr?</li><li>Buchung stornieren, dann Erstattung im Buchungssystem einreichen.</li><li>Komplette Buchungshistorie aufbewahren, sie wird immer benötigt.</li></ol>Hat die Airline den Flug gestrichen oder geändert? Dann bitte sagen, das wird dringend behandelt.'},
+ {id:'invol',t:'Airline cancellation',urgent:1,k:'airline cancelled canceled cancellation schedule change flight cancelled by airline involuntary strike annulliert gestrichen flugausfall airline storniert streik flugplanänderung',
+  en:'An airline cancellation is an involuntary change, so the passenger is usually entitled to rebooking or a full refund without fees. I will open a case for the service team so nothing gets missed.',
+  de:'Eine Streichung durch die Airline ist eine unfreiwillige Änderung. Der Passagier hat meist Anspruch auf Umbuchung oder volle Erstattung ohne Gebühren. Ich eröffne einen Fall für das Service-Team.'},
+ {id:'missed',t:'Missed connection',urgent:1,k:'missed connection delayed delay late first flight stranded pax missed flt anschluss verpasst verspätung verspätet gestrandet',
+  en:'If the first flight was delayed and the passenger missed the connection on the same ticket, the operating airline must rebook them. Ask the passenger to go to the airline\'s transfer desk now. I will also open a case so our team can follow up.',
+  de:'Wurde der Anschluss wegen Verspätung auf demselben Ticket verpasst, muss die durchführende Airline umbuchen. Der Passagier sollte sofort zum Transferschalter der Airline gehen. Ich eröffne zusätzlich einen Fall für unser Team.'},
+ {id:'bag',t:'Extra baggage',k:'baggage bag bags luggage extra bag xbag suitcase allowance kg ssr gepäck koffer zusatzgepäck freigepäck',
+  en:'To request extra baggage:<ol><li>Check the operating airline\'s allowance for the fare.</li><li>Add a special service request for extra baggage (XBAG) to the booking, with weight or pieces.</li><li>When the airline confirms, issue the payment document it quotes.</li></ol>Sample: SSR XBAG [airline] NN1 / 1PC 23KG.',
+  de:'Zusatzgepäck anfragen:<ol><li>Freigepäck der durchführenden Airline für den Tarif prüfen.</li><li>Eine Sonderleistung (SSR XBAG) mit Gewicht oder Stückzahl zur Buchung hinzufügen.</li><li>Nach Bestätigung durch die Airline das genannte Zahlungsdokument ausstellen.</li></ol>Beispiel: SSR XBAG [Airline] NN1 / 1PC 23KG.'},
+ {id:'carrier',t:'Carrier check',k:'which airlines carriers carrier list can i issue issue ticket airline available market country welche airlines fluggesellschaften ausstellen markt land',
+  en:'Here are the carriers you can issue in Germany (sample list):<ul><li>Aurora Air: yes</li><li>Coastal Wings: yes, Europe only</li><li>Sundara Airways: not available</li></ul>',
+  de:'Diese Airlines können Sie in Deutschland ausstellen (Beispielliste):<ul><li>Aurora Air: ja</li><li>Coastal Wings: ja, nur Europa</li><li>Sundara Airways: nicht verfügbar</li></ul>'},
+ {id:'void',t:'Void ticket',k:'void voiding same day 24 hours mistake issued wrong ticket cancel today stornieren am selben tag voiden fehler ausgestellt',
+  en:'You can usually void a ticket on the day of issue, before the end of the sales day in your market. After that it becomes a refund. Void in your booking system, then cancel the booking.',
+  de:'Ein Ticket kann meist am Ausstellungstag bis Ende des Verkaufstags im Markt gevoidet werden. Danach ist es eine Erstattung. Im Buchungssystem voiden, dann die Buchung stornieren.'},
+ {id:'status',t:'Flight status',k:'flight status on time departure arrival delayed gate track tracker flugstatus pünktlich abflug ankunft',
+  en:'Sample status: flight AU 204 Frankfurt to Lisbon departs on time at 14:35 from gate B22. In the full version, type any flight number for live status.',
+  de:'Beispielstatus: Flug AU 204 Frankfurt nach Lissabon startet pünktlich um 14:35 von Gate B22. In der Vollversion beliebige Flugnummer eingeben.'},
+ {id:'seat',t:'Seat request',k:'seat seating window aisle seat reservation sitzplatz fenster gang sitzplatzreservierung',
+  en:'Seat requests go to the operating airline. Add the seat request to the booking in your booking system. If the airline charges for seats, it will quote a fee to issue separately.',
+  de:'Sitzplatzwünsche gehen an die durchführende Airline. Fügen Sie die Sitzplatzanfrage im Buchungssystem hinzu. Ist der Sitzplatz kostenpflichtig, nennt die Airline eine separate Gebühr.'},
+ {id:'human',t:'Talk to a person',urgent:1,k:'human person agent people staff service desk support talk speak call didnt help not helpful useless mensch mitarbeiter sprechen kundendienst hilft nicht',
+  en:'Sorry this didn\'t solve it. I will pass you to the service team with everything they need, so you don\'t have to explain it again.',
+  de:'Tut mir leid, dass das nicht geholfen hat. Ich gebe Sie mit allen nötigen Angaben an das Service-Team weiter, damit Sie nichts doppelt erklären müssen.'}
+];
+const L={
+ en:{hi:'Hi, I\'m Wayfinder. Ask me anything about tickets, changes, refunds or baggage. You can write in English or German.',
+  dunno:'Sorry, I don\'t know this one yet. I have logged it so the team can add it. Want me to pass you to a person? Type "talk to a person".',
+  help:'Was this helpful?',yes:'Yes',no:'No',thx:'Thanks for the feedback.',sorry:'Thanks. Type "talk to a person" if you need more help.',
+  ask1:'What is the 13-digit ticket number? (Type "skip" if you don\'t have it.)',ask2:'What is the 6-character booking reference?',ask3:'In one sentence, what does the passenger need?',
+  bad1:'That doesn\'t look like 13 digits. Please check it, or type "skip".',bad2:'A booking reference has 6 letters or digits. Please check it, or type "skip".',
+  done:(c,a)=>`Case ${c} is open for the service team.\nTicket: ${a[0]}\nBooking: ${a[1]}\nIssue: ${a[2]}\nThey usually reply within 2 hours. (Demo: no case is actually sent.)`,skip:'not given'},
+ de:{dunno:'Das weiß ich leider noch nicht. Ich habe die Frage notiert, damit das Team sie ergänzt. Soll ich Sie an einen Menschen weitergeben? Schreiben Sie "mit einem Menschen sprechen".',
+  help:'War das hilfreich?',yes:'Ja',no:'Nein',thx:'Danke für Ihr Feedback.',sorry:'Danke. Schreiben Sie "mit einem Menschen sprechen", wenn Sie mehr Hilfe brauchen.',
+  ask1:'Wie lautet die 13-stellige Ticketnummer? ("weiter", falls nicht vorhanden)',ask2:'Wie lautet die 6-stellige Buchungsreferenz?',ask3:'Was braucht der Passagier, in einem Satz?',
+  bad1:'Das sind keine 13 Ziffern. Bitte prüfen oder "weiter" schreiben.',bad2:'Eine Buchungsreferenz hat 6 Zeichen. Bitte prüfen oder "weiter" schreiben.',
+  done:(c,a)=>`Fall ${c} ist für das Service-Team eröffnet.\nTicket: ${a[0]}\nBuchung: ${a[1]}\nAnliegen: ${a[2]}\nAntwort meist innerhalb von 2 Stunden. (Demo: es wird nichts gesendet.)`,skip:'nicht angegeben'}
+};
+
+const TESTS=[
+['Can I fix a misspelled passenger name?','name','en'],
+['passenger surname has a typo','name','en'],
+['how do I change the travel date on a ticket','date','en'],
+['client wants to rebook to next week','date','en'],
+['can I get a refund on a refundable ticket','refund','en'],
+['customer wants money back, trip not needed anymore','refund','en'],
+['the airline cancelled the flight, what now','invol','en'],
+['carrier made a schedule change, client refuses the new times','invol','en'],
+['pax missed connection bc first flt delayed','missed','en'],
+['first flight late, passenger stranded in transit','missed','en'],
+['how do I add an extra bag','bag','en'],
+['baggage allowance for a light fare','bag','en'],
+['which airlines can I issue in Germany','carrier','en'],
+['is Coastal Wings available in my market','carrier','en'],
+['I issued the wrong ticket today, can I void it','void','en'],
+['flight status AU 204','status','en'],
+['window seat request for my client','seat','en'],
+['I want to talk to a person','human','en'],
+['this is useless','human','en'],
+['do you sell hotel rooms','none','en'],
+['what is your office address','none','en'],
+['can I pay for the ticket with a credit card','none','en'],
+['Kann ich das Reisedatum umbuchen?','date','de'],
+['Name falsch geschrieben, was tun?','name','de'],
+['Die Airline hat den Flug annulliert','invol','de'],
+['Anschluss verpasst wegen Verspätung','missed','de'],
+['Wie buche ich Zusatzgepäck?','bag','de'],
+['Welche Airlines kann ich in Deutschland ausstellen?','carrier','de'],
+['Ich möchte mit einem Menschen sprechen','human','de'],
+['Erstattung für ein erstattbares Ticket','refund','de'],
+['Sitzplatz am Fenster reservieren','seat','de'],
+['Ticket heute falsch ausgestellt, kann ich es voiden?','void','de'],
+['Haben Sie Hotelzimmer?','none','de'],
+['Wo ist Ihr Büro?','none','de']
+];
+
+const DE=/\b(ich|und|der|die|das|nicht|kann|ein|eine|mein|wie|was|bitte|ist|mit|für|umbuchen|flug|reisedatum|gepäck|welche|haben|sie|wo|ihr|es|am|wegen|heute|tun)\b|[äöüß]/gi;
+const EN=/\b(i|the|and|can|my|how|what|is|with|for|flight|ticket|do|you|a|to|this|your|want)\b/gi;
+const lang=s=>((s.match(DE)||[]).length>(s.match(EN)||[]).length?'de':'en');
+var words=s=>s.toLowerCase().replace(/[^a-zäöüß0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>1);
+function match(s){
+  const w=words(s);let best=null,score=0,hits=[];
+  for(const e of KB){const k=e.k.split(' ');let n=0,h=[];for(const x of w)if(k.includes(x)){n+=x.length>3?1.2:0.6;h.push(x)}
+    if(e.urgent&&n)n+=0.5;if(n>score){score=n;best=e;hits=h}}
+  return score>=1.1?{e:best,score,hits}:{e:null,score,hits};
+}
+
+const CHIPS=['Can I fix a misspelled passenger name?','Which airlines can I issue in Germany?','Kann ich das Reisedatum umbuchen?','The airline cancelled my client\'s flight','How do I add an extra bag?','pax missed connection, flt delayed','Do you sell hotel rooms?'];
+const TOPIC=id=>id==='none'?'Off-topic':(KB.find(e=>e.id===id)||{}).t;
+const LN={en:'English',de:'Deutsch'};
+
+// Personal data masking for logs
+const mask=t=>t.replace(/\b\d{13}\b/g,d=>d.slice(0,3)+'*******'+d.slice(-3)).replace(/[\w.+-]+@[\w-]+\.[\w.]+/g,'***@***').replace(/\b(?=[A-Z0-9]*\d)(?=[A-Z0-9]*[A-Z])[A-Z0-9]{6}\b/gi,'******');
+
+let S;
+const fresh=()=>({msgs:[{r:'b',h:esc(L.en.hi),l:'en'}],stats:{q:0,solved:0,esc:0,up:0,down:0,topics:{},langs:{en:0,de:0},unans:[]},log:[],flow:null,n:0});
+
+function whyHtml(w){
+  if(!w)return'';
+  const c=Math.round(Math.min(1,w.score/3)*100);
+  return `<details class="why"><summary>Why this answer</summary><dl><dt>Language</dt><dd>${LN[w.l]}</dd><dt>Topic</dt><dd>${esc(w.topic)}</dd><dt>Confidence</dt><dd><span class="conf"><i style="width:${c}%"></i></span>${c}%</dd><dt>Matched words</dt><dd>${w.hits.length?esc(w.hits.join(', ')):'none'}</dd><dt>Route</dt><dd>${esc(w.route)}</dd></dl></details>`;
+}
+function render(){
+  $('log').innerHTML=S.msgs.map((m,i)=>{
+    if(m.r==='u')return `<div class="m u">${esc(m.t)}</div>`;
+    const fb=m.fb?`<div class="meta">${esc(L[m.l].help)} <button class="fb ${m.v==='up'?'on':''}" data-i="${i}" data-v="up" type="button">${esc(L[m.l].yes)}</button><button class="fb ${m.v==='down'?'on':''}" data-i="${i}" data-v="down" type="button">${esc(L[m.l].no)}</button></div>`:'';
+    return `<div class="m b ${m.esc?'esc':''}">${m.h}${fb}${whyHtml(m.w)}</div>`;
+  }).join('');
+  $('log').scrollTop=$('log').scrollHeight;
+  dash();
+}
+const pct=(a,b)=>b?Math.round(a/b*100)+'%':'–';
+const rows=(arr,mx)=>arr.map(([k,v,lab])=>`<div class="row"><span>${esc(k)}</span><div class="bar"><i style="width:${mx?v/mx*100:0}%"></i></div><span>${lab??v}</span></div>`).join('');
+function dash(){
+  const s=S.stats;
+  $('kCont').textContent=pct(s.solved,s.q);$('kEsc').textContent=pct(s.esc,s.q);
+  $('kHelp').textContent=pct(s.up,s.up+s.down);$('kQ').textContent=s.q;
+  const t=Object.entries(s.topics).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  $('topics').innerHTML=t.length?rows(t,Math.max(...t.map(x=>x[1]))):'<div class="sub">Ask a question to see topics.</div>';
+  const lt=s.langs.en+s.langs.de;
+  $('langs').innerHTML=rows([['English',s.langs.en],['Deutsch',s.langs.de]],lt);
+  $('unans').innerHTML=s.unans.slice(-5).map(q=>`<li>${esc(q)}</li>`).join('');
+  $('mlog').innerHTML=S.log.slice(-6).map(t=>`<li>${esc(t)}</li>`).join('');
+}
+function bot(h,l,o={}){S.msgs.push({r:'b',h,l,...o})}
+
+function handle(t){
+  S.msgs.push({r:'u',t});
+  const f=S.flow;
+  if(f){
+    const l=f.l,T=L[l],sk=/^(skip|weiter)$/i.test(t);
+    if(f.step===0){const d=t.replace(/\D/g,'');S.log.push('agent: '+(d.length===13?mask(d):mask(t)));if(!sk&&d.length!==13){bot(esc(T.bad1),l);return}f.a.push(sk?T.skip:d);f.step=1;bot(esc(T.ask2),l);return}
+    if(f.step===1){S.log.push('agent: '+(sk?t:'******'));if(!sk&&!/^[a-z0-9]{6}$/i.test(t)){bot(esc(T.bad2),l);return}f.a.push(sk?T.skip:t.toUpperCase());f.step=2;bot(esc(T.ask3),l);return}
+    S.log.push('agent: '+mask(t));f.a.push(t);const c='WF-'+(48200+(++S.n)*7);
+    S.log.push('case '+c+' opened, ticket '+(f.a[0].length===13?mask(f.a[0]):f.a[0]));
+    bot(esc(T.done(c,f.a.map(String))),l,{esc:1});S.flow=null;return;
+  }
+  S.log.push('agent: '+mask(t));
+  const l=lang(t),T=L[l],r=match(t),e=r.e;
+  S.stats.q++;S.stats.langs[l]++;
+  if(!e){S.stats.unans.push(t);bot(esc(T.dunno),l,{w:{l,topic:'Not understood',score:r.score,hits:r.hits,route:'Logged for the team, offered a person'}});return}
+  S.stats.topics[e.t]=(S.stats.topics[e.t]||0)+1;
+  const w={l,topic:e.t,score:r.score,hits:r.hits,route:e.urgent?'Urgent: guided handoff to the service team':'Answered in the chat'};
+  if(e.urgent){S.stats.esc++;bot(e[l],l,{esc:1,w});S.flow={step:0,a:[],l};bot(esc(T.ask1),l);return}
+  S.stats.solved++;bot(e[l],l,{fb:1,w});
+}
+let busy=false;
+function send(text){
+  const t=text.trim();if(busy||!t)return;busy=true;
+  S.msgs.push({r:'u',t});render();S.msgs.pop();
+  $('typing').textContent='Wayfinder is typing…';
+  setTimeout(()=>{handle(t);$('typing').textContent='';busy=false;render();save()},550);
+}
+function save(){try{window.claude?.hot?.snapshot(()=>S)}catch(e){}}
+
+// Release test
+function cause(q,exp,got,hits){
+  if(exp==='none')return `Common words (${hits.join(', ')}) matched a real topic`;
+  if(got==='none')return 'Missing keywords for this phrasing';
+  return `Words shared with "${TOPIC(got)}" outweighed "${TOPIC(exp)}"`;
+}
+function runTests(){
+  const res=TESTS.map(([q,exp,el])=>{const r=match(q),got=r.e?r.e.id:'none',gl=lang(q);return {q,exp,el,got,gl,ok:got===exp,lok:gl===el,hits:r.hits}});
+  const n=res.length,ok=res.filter(r=>r.ok).length,lok=res.filter(r=>r.lok).length;
+  const urg=res.filter(r=>(KB.find(e=>e.id===r.exp)||{}).urgent),urgOk=urg.filter(r=>r.ok).length;
+  const out=res.filter(r=>r.exp==='none'),outOk=out.filter(r=>r.ok).length;
+  $('rTopic').textContent=pct(ok,n);$('rLang').textContent=pct(lok,n);
+  $('rUrg').textContent=urgOk+' of '+urg.length;$('rOut').textContent=outOk+' of '+out.length;
+  $('tHead').textContent=`${ok} of ${n} test questions get the right answer`;
+  const pass=ok/n>=0.9&&urgOk===urg.length,fails=res.filter(r=>!r.ok||!r.lok);
+  $('ship').className='ship '+(pass?'go':'no');
+  $('ship').innerHTML=pass?`Ready to release <small>${fails.length} known issue${fails.length===1?'':'s'}, listed below, go into the next sprint.</small>`:`Not ready to release <small>Fix the failures below and run the test again.</small>`;
+  const ids=[...new Set(TESTS.map(t=>t[1]))];
+  const bt=ids.map(id=>{const g=res.filter(r=>r.exp===id),k=g.filter(r=>r.ok).length;return [TOPIC(id),k/g.length*100,`${k}/${g.length}`]}).sort((a,b)=>a[1]-b[1]);
+  $('byTopic').innerHTML=rows(bt,100);
+  $('fails').innerHTML=fails.length?fails.map(r=>`<tr><td>${esc(r.q)}</td><td>${esc(TOPIC(r.exp))}</td><td class="bad">${esc(r.ok?TOPIC(r.got):TOPIC(r.got))}${r.lok?'':' ('+LN[r.gl]+')'}</td><td>${esc(r.ok?'Language detection':cause(r.q,r.exp,r.got,r.hits))}</td></tr>`).join(''):'<tr><td colspan="4">No failures.</td></tr>';
+  $('nTests').textContent=n;
+  $('allT').innerHTML=res.map(r=>`<tr><td>${esc(r.q)}</td><td>${LN[r.el]}</td><td>${esc(TOPIC(r.exp))}</td><td class="${r.ok&&r.lok?'good':'bad'}">${r.ok&&r.lok?'Pass':'Fail'}</td></tr>`).join('');
+}
+
+// Views
+function route(){
+  const v=['chat','test','why'].includes(location.hash.slice(1))?location.hash.slice(1):'chat';
+  document.querySelectorAll('[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));
+  ['chat','test','why'].forEach(x=>{const a=$('t-'+x);if(x===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+}
+addEventListener('hashchange',route);
+
+$('chips').innerHTML=CHIPS.map(c=>`<button class="chip" type="button">${esc(c)}</button>`).join('');
+$('form').addEventListener('submit',e=>{e.preventDefault();const v=$('q').value;$('q').value='';send(v)});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)send(b.textContent)});
+$('log').addEventListener('click',e=>{
+  const b=e.target.closest('.fb');if(!b)return;const m=S.msgs[+b.dataset.i];if(m.v)return;
+  m.v=b.dataset.v;S.stats[m.v]++;bot(esc(m.v==='up'?L[m.l].thx:L[m.l].sorry),m.l);render();save();
+});
+$('reset').addEventListener('click',()=>{S=fresh();render();save()});
+$('rerun').addEventListener('click',runTests);
+
+route();runTests();
+function start(d){S=d&&d.msgs&&d.log?d:fresh();render()}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
