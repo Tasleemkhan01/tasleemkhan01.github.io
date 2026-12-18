@@ -4,57 +4,64 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Taslim Khan portfolio</title>
-<meta name="claude:search" content="A personal portfolio for a product-minded data analyst in airline and travel tech. It opens with a short introduction and photo, then two case studies: a bilingual travel-agent help chatbot with metrics and a release test, and an airline delay and cancellation analysis built in a natural-language BI tool. Work experience and skills follow.">
-<meta name="description" content="Taslim Khan: product-minded data analyst for airline and travel tech. Case studies in chatbots, AI-powered service and airline analytics.">
+<meta name="claude:search" content="A personal portfolio for a data analyst building a career in aviation strategy. It opens with a navy introduction band and photo, then four aviation projects: a German airline network dashboard, a travel-agent help chatbot, an airline delay analysis in a natural-language BI tool and a predictive maintenance app. Experience and skills follow.">
+<meta name="description" content="Taslim Khan: aviation data and strategy. Projects on airline networks and competition, chatbots for travel, airline analytics and predictive maintenance.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Taslim Khan: product-minded data analyst for airline and travel tech">
-<meta property="og:description" content="Case studies in chatbots, AI-powered service and airline analytics, with live demos.">
-<meta property="og:url" content="https://tasleemkhan01.github.io/veezoo-airline-analytics-portfolio/">
-<meta property="og:image" content="https://tasleemkhan01.github.io/veezoo-airline-analytics-portfolio/assets/og/home.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="627">
+<meta property="og:title" content="Taslim Khan: aviation data and strategy">
+<meta property="og:description" content="Four aviation projects with live demos: airline network strategy, a travel chatbot, airline analytics and predictive maintenance.">
+<meta property="og:image" content="assets/og/home.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b1020,#e8ecff);--mut:light-dark(#4a5270,#a3abc9);--blue:#1240e0;--pale:light-dark(#eef2ff,#141a33);--line:light-dark(#d6ddf5,#26305a);--pink:#ff2e7e;--card:light-dark(#ffffff,#10152b);--link:light-dark(#1240e0,#9fb4ff)}
+:root{color-scheme:light dark;--navy:#05164d;--deep:#020c33;--yel:#ffad00;--bg:light-dark(#ffffff,#030a26);--ink:light-dark(#05164d,#eef1fa);--mut:light-dark(#4f5a7a,#a3acc8);--pale:light-dark(#f3f5fa,#081342);--line:light-dark(#dfe4f0,#1a2550);--card:light-dark(#ffffff,#06103a);--link:light-dark(#1d4fd8,#9fb4ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0}
 a{color:var(--link)}
-.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.band{padding-block:clamp(36px,5vw,76px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1180px;margin:0 auto}
-:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;font-weight:600;text-decoration:none}
+.btn.y{background:var(--yel);color:var(--navy)}
+.btn.s{border:1.5px solid #ffffff88;color:#fff}
+.btn.n{background:var(--navy);color:#fff}
+:root[data-theme=dark] .btn.n{background:var(--yel);color:var(--navy)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.n{background:var(--yel);color:var(--navy)}}
+.btn.o{border:1.5px solid var(--line);color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.hero{background:var(--blue);color:#fff}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px;align-items:center}
-@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
-.hero h1{font-size:clamp(38px,6vw,64px);color:#fff}
-.hero .role{font-family:"Space Grotesk",sans-serif;font-size:clamp(20px,2.4vw,26px);margin:12px 0 16px;color:#dfe6ff}
-.hero p{margin:0 0 22px;max-width:58ch;color:#eef2ff}
-.btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;font-weight:600;text-decoration:none}
-.btn.p{background:var(--pink);color:#fff}
-.btn.s{border:1.5px solid #ffffff99;color:#fff}
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero svg.arcs{position:absolute;right:-60px;top:-40px;width:min(720px,80vw);height:auto;opacity:.55;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px;align-items:center}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero svg.arcs{opacity:.3}}
+.hero .k{display:flex;align-items:center;gap:10px;font-size:15px;color:#b9c3e6;margin-bottom:18px}
+.hero .k i{width:26px;height:26px;border-radius:50%;border:2px solid var(--yel);display:grid;place-items:center}
+.hero .k i::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--yel)}
+.hero h1{font-size:clamp(40px,6vw,66px)}
+.hero .role{font-family:"Space Grotesk",sans-serif;font-size:clamp(20px,2.4vw,27px);margin:12px 0 16px;color:var(--yel)}
+.hero p{margin:0 0 24px;max-width:58ch;color:#dfe5f7}
 .me{justify-self:center;text-align:center}
-.me img{width:min(240px,60vw);aspect-ratio:1;object-fit:cover;border-radius:50%;border:6px solid #ffffff33;display:block;margin:0 auto 14px;background:#fff}
-.me span{font-size:15px;color:#dfe6ff}
+.me img{width:min(240px,60vw);aspect-ratio:1;object-fit:cover;border-radius:50%;border:6px solid var(--yel);display:block;margin:0 auto 14px;background:#fff}
+.me span{font-size:15px;color:#b9c3e6}
 </style>
 <header class="hero band">
+  <svg class="arcs" viewBox="0 0 720 520" aria-hidden="true"><g fill="none" stroke-width="2"><path d="M420 300 Q560 120 710 80" stroke="#3f7bff"/><path d="M420 300 Q600 250 715 300" stroke="#d4237f"/><path d="M420 300 Q560 420 700 500" stroke="#16b3a3"/><path d="M420 300 Q470 430 520 515" stroke="#ff7a1a"/><path d="M420 300 Q300 120 180 30" stroke="#9b7bff"/><path d="M420 300 Q260 330 60 420" stroke="#3f7bff"/><path d="M420 300 Q480 110 520 10" stroke="#ffad00"/></g><circle cx="420" cy="300" r="12" fill="#ffad00"/></svg>
   <div class="wrap">
     <div>
+      <div class="k"><i></i>Aviation data &amp; strategy</div>
       <h1>Taslim Khan</h1>
-      <div class="role">Product-minded data analyst for airline and travel tech</div>
-      <p>I turn business problems into working digital solutions, and I measure whether they work. Two years on the United Airlines account at Tata Consultancy Services, now studying for an M.Sc. in Web &amp; Data Science at Universität Koblenz. Focus: chatbots, AI-powered service and airline analytics.</p>
+      <div class="role">Turning airline data into strategy and products</div>
+      <p>Two years as a data analyst on the United Airlines account at Tata Consultancy Services, now studying for an M.Sc. in Web &amp; Data Science at Universität Koblenz. I build projects on how airlines compete, how travel customers get help and how airline data turns into decisions.</p>
       <div class="btns">
-        <a class="btn p" href="wayfinder/">Try the Wayfinder chatbot</a>
+        <a class="btn y" href="german-airline-network/">Explore the German airline network</a>
         <a class="btn s" href="https://linkedin.com/in/taslim-khan-3101nk">LinkedIn</a>
       </div>
     </div>
@@ -66,71 +73,92 @@ a{color:var(--link)}
 </header>
 
 <style>
-.cases h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:24px}
-.case{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,36px);margin-bottom:24px;background:var(--card)}
-@media(max-width:820px){.case{grid-template-columns:minmax(0,1fr)}}
-.case .k{font-size:14px;color:var(--mut);margin-bottom:8px}
-.case h3{font-size:clamp(24px,3vw,32px);margin-bottom:12px}
-.case p{margin:0 0 14px;max-width:60ch}
-.case ul{margin:0 0 18px;padding-left:20px}
-.case li{margin-bottom:4px}
-.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start}
-.num{background:var(--pale);border-radius:14px;padding:16px}
-.num b{display:block;font-family:"Space Grotesk",sans-serif;font-size:clamp(28px,3.4vw,38px);line-height:1;color:var(--link)}
-.num span{display:block;font-size:14px;color:var(--mut);margin-top:6px}
-.num.hot b{color:var(--pink)}
-.case .btn.p{color:#fff}
-.case .btn.o{border:1.5px solid var(--line);color:var(--ink)}
+.feat h2,.more h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:8px}
+.lead{color:var(--mut);margin:0 0 26px;max-width:62ch}
+h2::before{content:"";display:block;width:52px;height:6px;background:var(--yel);margin-bottom:14px}
+.big{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;border-radius:22px;overflow:hidden;background:var(--navy);color:#fff}
+@media(max-width:860px){.big{grid-template-columns:minmax(0,1fr)}}
+.big .txt{padding:clamp(22px,3.4vw,40px)}
+.big .k{font-size:14px;color:#b9c3e6;margin-bottom:8px}
+.big h3{font-size:clamp(26px,3.2vw,36px);margin-bottom:12px}
+.big p{margin:0 0 16px;color:#dfe5f7;max-width:58ch}
+.big ul{margin:0 0 22px;padding-left:20px;color:#dfe5f7}
+.big li{margin-bottom:5px}
+.big .side{background:var(--deep);padding:clamp(22px,3.4vw,40px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:center}
+.big .num{background:#0a1a55;border-radius:14px;padding:16px}
+.big .num b{display:block;font-family:"Space Grotesk",sans-serif;font-size:clamp(30px,3.6vw,42px);line-height:1;color:#fff}
+.big .num.hot b{color:var(--yel)}
+.big .num span{display:block;font-size:14px;color:#b9c3e6;margin-top:6px}
 </style>
-<main class="cases band">
+<section class="feat band">
  <div class="wrap">
-  <h2>Case studies</h2>
-
-  <article class="case">
-    <div>
-      <div class="k">Product case study · Chatbots and AI-powered service</div>
-      <h3>Wayfinder: a help chatbot for travel agents</h3>
-      <p>A bilingual help bot for a fictional ticketing company, designed and measured like a real product. I tested how existing agent help bots behave, found three common gaps, and designed around them.</p>
+  <h2>Featured project</h2>
+  <p class="lead">My latest and most strategic piece: who controls Germany's air connectivity, and where the openings are.</p>
+  <article class="big">
+    <div class="txt">
+      <div class="k">Airline strategy · Network and competition analysis · Python, D3.js</div>
+      <h3>German Airline Network Dashboard</h3>
+      <p>Every nonstop route departing a German airport for Lufthansa, Eurowings, Discover, Condor and Ryanair, mapped and compared to show who controls which market.</p>
       <ul>
-        <li>Answers in the chat instead of sending agents to a link</li>
-        <li>Spots urgent cases, like airline cancellations, and hands them to a person with a guided case</li>
-        <li>Replies in English or German to match the agent</li>
-        <li>Live dashboard, a release test before every change, explainable answers and masked personal data in logs</li>
+        <li>Python pipeline from open route data, with brand mapping and competition metrics</li>
+        <li>Interactive route map, carrier scorecards, route overlap and a search of every route</li>
+        <li>Strategy options for each carrier, framed as hypotheses to test with seat and fare data</li>
       </ul>
-      <div class="btns"><a class="btn p" href="wayfinder/">Open the live demo</a><a class="btn o" href="wayfinder/#test">See the release test</a></div>
+      <div class="btns"><a class="btn y" href="german-airline-network/">Open the dashboard</a><a class="btn s" href="https://github.com/tasleemkhan01/veezoo-airline-analytics-portfolio/tree/main/german-airline-network">View the code</a></div>
     </div>
-    <div class="nums">
-      <div class="num"><b>33/34</b><span>Test questions answered correctly</span></div>
-      <div class="num hot"><b>9/9</b><span>Urgent cases caught and handed over</span></div>
-      <div class="num"><b>100%</b><span>Replies in the right language</span></div>
-      <div class="num"><b>2</b><span>Languages: English and German</span></div>
-    </div>
-  </article>
-
-  <article class="case">
-    <div>
-      <div class="k">Data case study · Natural-language BI</div>
-      <h3>Airline delays and cancellations, analysed in Veezoo</h3>
-      <p>I prepared 450,017 U.S. flights from public on-time data, built a knowledge graph in Veezoo, and answered business questions in plain language. Then I checked the results against the full dataset and wrote up what they mean for operations teams.</p>
-      <ul>
-        <li>Worked around a 50 MB upload limit with a 100,000-row sample, validated against the full data</li>
-        <li>Compared delays across 10 airlines and found what drives cancellations</li>
-        <li>Documented caveats and the next analysis, not only the charts</li>
-      </ul>
-      <div class="btns"><a class="btn p" href="airline-analytics/">Read the case study</a></div>
-    </div>
-    <div class="nums">
-      <div class="num"><b>450,017</b><span>Flights prepared and validated</span></div>
-      <div class="num"><b>16.1 min</b><span>Average arrival delay</span></div>
-      <div class="num hot"><b>67%</b><span>Of cancellations caused by weather</span></div>
-      <div class="num"><b>10</b><span>Airlines compared</span></div>
+    <div class="side">
+      <div class="num"><b>1,105</b><span>Nonstop routes from 24 German airports</span></div>
+      <div class="num hot"><b>75%</b><span>Of routes flown by a Lufthansa Group brand</span></div>
+      <div class="num"><b>50</b><span>Routes where Discover and Condor compete head to head</span></div>
+      <div class="num"><b>68%</b><span>Of Ryanair routes with no other carrier</span></div>
     </div>
   </article>
  </div>
-</main>
+</section>
 
 <style>
-.exp{background:var(--pale)}
+.more{background:var(--pale)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--yel);border-radius:18px;padding:24px;display:flex;flex-direction:column}
+.card .k{font-size:14px;color:var(--mut);margin-bottom:8px}
+.card h3{font-size:24px;margin-bottom:10px}
+.card p{margin:0 0 16px}
+.card .nums{display:flex;flex-wrap:wrap;gap:10px 22px;margin:0 0 20px}
+.card .nums div b{display:block;font-family:"Space Grotesk",sans-serif;font-size:28px;line-height:1.1}
+.card .nums div span{font-size:13px;color:var(--mut)}
+.card .btns{margin-top:auto}
+.card .note{margin-top:auto;font-size:14px;color:var(--mut)}
+</style>
+<section class="more band">
+ <div class="wrap">
+  <h2>More aviation projects</h2>
+  <p class="lead">Product, analytics and machine learning work, each built around an airline or travel problem.</p>
+  <div class="grid">
+    <article class="card">
+      <div class="k">Product case study · Chatbots for travel</div>
+      <h3>Wayfinder: a help chatbot for travel agents</h3>
+      <p>A bilingual help bot that answers in the chat, spots urgent cases like airline cancellations and hands them to a person, designed and measured like a real product.</p>
+      <div class="nums"><div><b>33/34</b><span>Test questions right</span></div><div><b>9/9</b><span>Urgent cases caught</span></div><div><b>2</b><span>Languages</span></div></div>
+      <div class="btns"><a class="btn n" href="wayfinder/">Open the live demo</a></div>
+    </article>
+    <article class="card">
+      <div class="k">Data case study · Natural-language BI</div>
+      <h3>Airline delays and cancellations in Veezoo</h3>
+      <p>450,017 U.S. flights prepared, modelled in Veezoo and analysed in plain language, then checked against the full dataset.</p>
+      <div class="nums"><div><b>450,017</b><span>Flights</span></div><div><b>67%</b><span>Cancellations from weather</span></div><div><b>10</b><span>Airlines</span></div></div>
+      <div class="btns"><a class="btn n" href="airline-analytics/">Read the case study</a></div>
+    </article>
+    <article class="card">
+      <div class="k">Machine learning · PyCaret, Streamlit</div>
+      <h3>Predictive maintenance app</h3>
+      <p>A gradient-boosting model that predicts maintenance needs, with an interactive Streamlit app so non-technical users can explore the results.</p>
+      <p class="note">Demo and code available on request.</p>
+    </article>
+  </div>
+ </div>
+</section>
+
+<style>
 .exp .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
 @media(max-width:820px){.exp .wrap{grid-template-columns:minmax(0,1fr)}}
 .exp h2{font-size:clamp(26px,3.2vw,34px);margin-bottom:18px}
@@ -141,7 +169,7 @@ a{color:var(--link)}
 .sk{display:grid;gap:12px}
 .sk div b{display:block;font-size:15px;margin-bottom:6px}
 .tags{display:flex;flex-wrap:wrap;gap:8px}
-.tags span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px}
+.tags span{background:var(--pale);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px}
 </style>
 <section class="exp band">
  <div class="wrap">
@@ -165,9 +193,10 @@ a{color:var(--link)}
   <div>
     <h2>Skills</h2>
     <div class="sk">
+      <div><b>Aviation and strategy</b><div class="tags"><span>Airline network analysis</span><span>Competitor analysis</span><span>Market structure</span><span>United Airlines account</span></div></div>
       <div><b>Product</b><div class="tags"><span>Requirements</span><span>Stakeholder management</span><span>KPI design</span><span>Release testing</span><span>Chatbot conversation design</span></div></div>
-      <div><b>AI and automation</b><div class="tags"><span>Conversational BI (Veezoo)</span><span>Microsoft Copilot</span><span>Power Automate</span><span>UiPath</span><span>scikit-learn</span></div></div>
-      <div><b>Data</b><div class="tags"><span>SQL</span><span>Python</span><span>Power BI</span><span>Tableau</span><span>Excel / VBA</span></div></div>
+      <div><b>Data and AI</b><div class="tags"><span>SQL</span><span>Python</span><span>Power BI</span><span>Tableau</span><span>D3.js</span><span>Veezoo</span><span>scikit-learn</span><span>PyCaret</span></div></div>
+      <div><b>Automation</b><div class="tags"><span>Power Automate</span><span>UiPath</span><span>Microsoft Copilot</span><span>Excel / VBA</span></div></div>
       <div><b>Languages</b><div class="tags"><span>English C1</span><span>German A2, improving</span></div></div>
     </div>
   </div>
@@ -175,12 +204,13 @@ a{color:var(--link)}
 </section>
 
 <style>
-footer{font-size:15px;color:var(--mut)}
+footer{background:var(--navy);color:#b9c3e6;font-size:15px}
+footer a{color:#fff}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 </style>
 <footer class="band" style="padding-block:28px">
  <div class="wrap">
-  <span>Taslim Khan · Koblenz, Germany</span>
+  <span>Taslim Khan · Koblenz, Germany · Independent projects, not affiliated with any airline</span>
   <span><a href="https://linkedin.com/in/taslim-khan-3101nk">LinkedIn</a> · <a href="https://github.com/tasleemkhan01">GitHub</a></span>
  </div>
 </footer>
