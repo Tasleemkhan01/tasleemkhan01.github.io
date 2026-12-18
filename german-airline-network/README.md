@@ -2,7 +2,7 @@
 
 **Who controls the routes out of Germany?** This project maps every nonstop route that departs a German airport for the five brands that shape the market (Lufthansa, Eurowings, Discover, Condor and Ryanair), then measures scale, reach, hub concentration, competition and head-to-head overlap.
 
-**Live dashboard:** https://tasleemkhan01.github.io/veezoo-airline-analytics-portfolio/german-airline-network/
+**Live dashboard:** https://tasleemkhan01.github.io/german-airline-network/
 
 ![Dashboard screenshot](docs/screenshot.png)
 
