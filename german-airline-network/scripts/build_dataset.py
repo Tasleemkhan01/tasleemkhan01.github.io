@@ -29,6 +29,13 @@ AIRLINES = {
 }
 CODE_TO_BRAND = {c: b for b, a in AIRLINES.items() for c in a["codes"]}
 LONG_HAUL_KM = 4000
+CATCHMENT_MAX_KM = 200
+# Airlines under common ownership do not count as rivals in the catchment test.
+# ITA Airways is treated as a separate carrier.
+LH_GROUP_CODES = {"LH", "VL", "EW", "4Y", "LX", "OS", "SN", "EN"}
+OWN_GROUP = {"LH": LH_GROUP_CODES, "EW": LH_GROUP_CODES, "4Y": LH_GROUP_CODES,
+             "DE": {"DE"}, "FR": {"FR", "RK"}}
+EUROSTAT = ROOT / "data" / "eurostat"
 # Secondary airports whose source city name is the nearby big city
 CITY_FIX = {"NRN": "Weeze", "HHN": "Hahn", "FKB": "Karlsruhe/Baden-Baden", "FMM": "Memmingen"}
 
@@ -36,6 +43,70 @@ CITY_FIX = {"NRN": "Weeze", "HHN": "Hahn", "FKB": "Karlsruhe/Baden-Baden", "FMM"
 def hhi(shares):
     """Herfindahl-Hirschman index on 0-10,000 scale."""
     return round(sum((s * 100) ** 2 for s in shares))
+
+
+def distance_km(a, b):
+    """Great-circle distance between two airports in the raw file."""
+    la1, lo1, la2, lo2 = (math.radians(float(x)) for x in
+                          (a["latitude"], a["longitude"], b["latitude"], b["longitude"]))
+    h = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
+    return 12742 * math.asin(math.sqrt(h))
+
+
+def build_catchment(raw, german, routes):
+    """For each route and brand, find the nearest airport where the same destination is served.
+
+    Row: route index, brand, then [rival km, rival airport, own km] for German
+    airports only, and the same three including airports across the border.
+    0 km = a rival at the same airport. None = nothing within CATCHMENT_MAX_KM.
+    """
+    served = {o: {r["iata"]: {c["iata"] for c in r["carriers"]} for r in v["routes"]}
+              for o, v in raw.items() if v["routes"] and v.get("latitude")}
+    near = {}
+    for o in {r["o"] for r in routes}:
+        ds = ((distance_km(raw[o], raw[x]), x) for x in served if x != o)
+        near[o] = sorted((round(d), x) for d, x in ds if d <= CATCHMENT_MAX_KM)
+    rows = []
+    for i, r in enumerate(routes):
+        for b in r["brands"]:
+            own_codes, row = OWN_GROUP[b], [i, b]
+            for domestic_only in (True, False):
+                rival = rival_ap = own = None
+                if served[r["o"]][r["d"]] - own_codes:
+                    rival, rival_ap = 0, r["o"]
+                for km, x in near[r["o"]]:
+                    if x == r["d"] or (domestic_only and x not in german):
+                        continue
+                    codes = served[x].get(r["d"], set())
+                    if own is None and codes & own_codes:
+                        own = km
+                    if rival is None and codes - own_codes:
+                        rival, rival_ap = km, x
+                row += [rival, rival_ap, own]
+            rows.append(row)
+    return rows
+
+
+def build_seasons(raw):
+    """January vs July 2024 from Eurostat avia_par_de (departures and seats, all airlines)."""
+    # closed airports can share a code with their successor (SXF/BER), so keep the one with routes
+    by_icao = {v["icao"]: k for k, v in sorted(raw.items(), key=lambda kv: len(kv[1]["routes"])) if v.get("icao")}
+    by_icao["LFSB"] = "BSL"  # EuroAirport is listed under Basel and Mulhouse
+    by_icao["OTBD"] = "DOH"  # Eurostat still uses the code of the old Doha airport
+
+    def read(name):
+        with open(EUROSTAT / name) as f:
+            return list(csv.DictReader(f))
+    berlin = []
+    for r in read("berlin_routes_2024.csv"):
+        k = by_icao[r["partner_icao"]]
+        berlin.append([k, raw[k]["city_name"], *(int(r[c]) for c in
+                      ("departures_jan", "departures_jul", "seats_jan", "seats_jul"))])
+    airports = []
+    for r in read("airports_2024.csv"):
+        k = by_icao[r.pop("airport_icao")]
+        airports.append({"k": k, "city": CITY_FIX.get(k, raw[k]["city_name"]), **{c: int(v) for c, v in r.items()}})
+    return {"berlin": berlin, "airports": airports}
 
 
 def main():
@@ -57,7 +128,8 @@ def main():
             routes.append({
                 "o": origin, "d": dest, "km": r.get("km") or 0, "min": r.get("min") or 0,
                 "brands": brands,
-                "n_carriers": len(all_codes),          # all carriers on the route, any airline
+                # all airlines on the route; sister codes (LH/VL, FR/RK) count once
+                "n_carriers": len({CODE_TO_BRAND.get(c, c) for c in all_codes}),
                 "other_carriers": others,
                 "domestic": dest in german,
                 "country": raw[dest]["country"],
@@ -153,6 +225,8 @@ def main():
         "overlap": overlap,
         "airport_mix": airport_mix,
         "insights": insights,
+        "catchment": build_catchment(raw, german, routes),
+        "seasons": build_seasons(raw),
     }
     (OUT / "network.json").write_text(json.dumps(out, separators=(",", ":")))
 

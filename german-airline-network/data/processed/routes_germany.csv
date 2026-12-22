@@ -1,7 +1,7 @@
 origin,destination,dest_country,km,block_min,brands,n_carriers_total,other_carriers,domestic
-BER,FRA,Germany,430,70,DE|LH,3,,True
+BER,FRA,Germany,430,70,DE|LH,2,,True
 BER,ZRH,Switzerland,651,85,EW,3,SWISS|easyJet,False
-BER,MUC,Germany,462,70,LH,2,,True
+BER,MUC,Germany,462,70,LH,1,,True
 BER,PMI,Spain,1647,165,EW|FR,3,easyJet,False
 BER,LHR,United Kingdom,963,120,EW,2,British Airways,False
 BER,BCN,Spain,1503,160,FR,3,Vueling|easyJet,False
@@ -13,14 +13,14 @@ BER,LIS,Portugal,2307,225,EW|FR,3,TAP Portugal,False
 BER,CGN,Germany,471,65,EW,1,,True
 BER,DUS,Germany,479,65,EW,1,,True
 BER,MAD,Spain,1852,190,FR,2,Iberia,False
-BER,STN,United Kingdom,907,110,FR,2,,False
+BER,STN,United Kingdom,907,110,FR,1,,False
 BER,ATH,Greece,1797,165,FR,3,Aegean Airlines|Sky Express,False
 BER,BUD,Hungary,686,90,FR,2,Wizz Air,False
 BER,HER,Greece,2105,185,DE|EW|FR,5,Corendon Airlines Europe|easyJet,False
 BER,AGP,Spain,2242,215,EW|FR,3,easyJet,False
 BER,SPU,Croatia,1003,110,EW,3,Croatia Airlines|easyJet,False
 BER,FCO,Italy,1179,130,EW|FR,3,easyJet,False
-BER,MAN,United Kingdom,1066,125,FR,4,Jet2|easyJet,False
+BER,MAN,United Kingdom,1066,125,FR,3,Jet2|easyJet,False
 BER,NCE,France,1075,125,EW,2,easyJet,False
 BER,DXB,United Arab Emirates,4615,380,DE|EW,2,,False
 BER,MXP,Italy,826,105,FR,3,Wizz Air Malta|easyJet,False
@@ -86,9 +86,9 @@ BER,SJJ,Bosnia and Herzegovina,1015,115,EW,2,Wizz Air,False
 BER,TOS,Norway,1949,200,EW,3,Norwegian Air Shuttle|easyJet,False
 BER,ZTH,Greece,1722,160,EW,1,,False
 BER,KAO,Finland,1752,165,EW,2,Air Baltic,False
-BRE,MUC,Germany,564,75,LH,2,,True
+BRE,MUC,Germany,564,75,LH,1,,True
 BRE,PMI,Spain,1570,155,EW|FR,2,,False
-BRE,STN,United Kingdom,593,85,FR,2,,False
+BRE,STN,United Kingdom,593,85,FR,1,,False
 BRE,FRA,Germany,334,60,LH,1,,True
 BRE,ALC,Spain,1791,175,FR,1,,False
 BRE,AGP,Spain,2093,200,FR,1,,False
@@ -96,12 +96,12 @@ BRE,ZAD,Croatia,1106,115,FR,1,,False
 BRE,STR,Germany,486,65,EW,1,,True
 BRE,SUF,Italy,1672,165,FR,1,,False
 CGN,PMI,Spain,1305,135,EW|FR,3,Atlasglobal,False
-CGN,MUC,Germany,438,60,EW|LH,3,,True
+CGN,MUC,Germany,438,60,EW|LH,2,,True
 CGN,VIE,Austria,748,90,EW|FR,3,Austrian Airlines,False
 CGN,BER,Germany,471,65,EW,1,,True
 CGN,HER,Greece,2254,195,EW,3,Corendon Airlines Europe|SilkAir,False
 CGN,BCN,Spain,1132,125,EW|FR,2,,False
-CGN,STN,United Kingdom,490,80,FR,2,,False
+CGN,STN,United Kingdom,490,80,FR,1,,False
 CGN,ZRH,Switzerland,395,65,EW,1,,False
 CGN,HRG,Egypt,3462,280,EW,4,Air Cairo|Corendon Airlines Europe|Nesma Airlines,False
 CGN,ALC,Spain,1524,155,EW|FR,2,,False
@@ -114,7 +114,7 @@ CGN,LIS,Portugal,1852,185,EW|FR,2,,False
 CGN,BGY,Italy,610,85,FR,1,,False
 CGN,FAO,Portugal,1951,185,EW|FR,2,,False
 CGN,LPA,Spain,3174,280,EW|FR,3,Corendon Airlines Europe,False
-CGN,MAN,United Kingdom,699,95,FR,3,Jet2,False
+CGN,MAN,United Kingdom,699,95,FR,2,Jet2,False
 CGN,OPO,Portugal,1619,160,EW|FR,2,,False
 CGN,NCE,France,802,105,EW,1,,False
 CGN,PMO,Italy,1487,140,EW|FR,2,,False
@@ -183,19 +183,19 @@ CGN,SUF,Italy,1510,145,EW,1,,False
 CGN,TBS,Georgia,3051,260,EW,1,,False
 CGN,DXB,United Arab Emirates,4973,395,EW,1,,False
 DRS,FRA,Germany,386,65,LH,1,,True
-DRS,MUC,Germany,339,55,LH,2,,True
+DRS,MUC,Germany,339,55,LH,1,,True
 DRS,DUS,Germany,489,70,EW,1,,True
 DRS,PMI,Spain,1546,155,EW,1,,False
 DTM,PMI,Spain,1382,135,DE|EW,2,,False
 DUS,PMI,Spain,1340,140,DE|EW,6,Atlasglobal|Corendon Airlines Europe|Hahn Air|TUI fly Deutschland,False
-DUS,MUC,Germany,486,70,EW|LH,3,,True
+DUS,MUC,Germany,486,70,EW|LH,2,,True
 DUS,LHR,United Kingdom,502,85,EW,2,British Airways,False
 DUS,VIE,Austria,788,95,EW,2,Austrian Airlines,False
 DUS,ZRH,Switzerland,445,75,EW,2,SWISS,False
 DUS,HER,Greece,2303,195,DE|EW,4,Corendon Airlines Europe|TUI fly Deutschland,False
 DUS,BCN,Spain,1165,130,EW,2,Vueling,False
 DUS,CPH,Denmark,621,80,EW,2,Scandinavian Airlines,False
-DUS,FRA,Germany,187,50,LH,2,,True
+DUS,FRA,Germany,187,50,LH,1,,True
 DUS,MAD,Spain,1439,160,EW,3,Air Europa|Iberia,False
 DUS,WAW,Poland,985,110,EW,2,LOT - Polish Airlines,False
 DUS,BER,Germany,479,70,EW,1,,True
@@ -352,7 +352,7 @@ FKB,RAK,Morocco,2339,215,FR,1,,False
 FMM,TIA,Albania,1045,115,FR,2,Wizz Air Malta,False
 FMM,PMI,Spain,1114,125,FR,1,,False
 FMM,BBU,Romania,1279,130,FR,2,Wizz Air Malta,False
-FMM,STN,United Kingdom,836,115,FR,2,,False
+FMM,STN,United Kingdom,836,115,FR,1,,False
 FMM,ZAD,Croatia,586,75,FR,1,,False
 FMM,PMO,Italy,1113,115,FR,1,,False
 FMM,SOF,Bulgaria,1186,120,FR,2,Wizz Air,False
@@ -386,30 +386,30 @@ FMM,CHQ,Greece,1796,165,FR,1,,False
 FMM,MAN,United Kingdom,1065,125,FR,1,,False
 FMM,FCO,Italy,706,90,FR,1,,False
 FMO,PMI,Spain,1449,140,DE|EW|FR,4,Atlasglobal,False
-FMO,MUC,Germany,511,70,LH,2,,True
+FMO,MUC,Germany,511,70,LH,1,,True
 FMO,HER,Greece,2324,200,DE,3,Atlasglobal|Corendon Airlines Europe,False
 FMO,AGP,Spain,1966,185,FR,1,,False
 FMO,ALC,Spain,1666,160,FR,1,,False
 FMO,CFU,Greece,1679,155,FR,1,,False
 FMO,FUE,Spain,3179,280,DE,2,Atlasglobal,False
 FMO,RHO,Greece,2372,210,DE,2,Atlasglobal,False
-FMO,STN,United Kingdom,510,75,FR,2,,False
+FMO,STN,United Kingdom,510,75,FR,1,,False
 FMO,ZAD,Croatia,1058,105,FR,1,,False
 FMO,HRG,Egypt,3522,285,DE,1,,False
 FMO,LPA,Spain,3300,290,DE,1,,False
 FMO,TFS,Spain,3348,293,DE,1,,False
 FMO,CHQ,Greece,2257,190,DE,1,,False
 FRA,MUC,Germany,300,55,4Y|DE|LH,4,Kuwait Airways,True
-FRA,BER,Germany,430,65,DE|LH,4,Air Algerie,True
+FRA,BER,Germany,430,65,DE|LH,3,Air Algerie,True
 FRA,VIE,Austria,621,85,DE|LH,3,Austrian Airlines,False
-FRA,LHR,United Kingdom,655,100,LH,3,British Airways,False
+FRA,LHR,United Kingdom,655,100,LH,2,British Airways,False
 FRA,ZRH,Switzerland,288,55,DE|LH,4,Air Dolomiti|SWISS,False
-FRA,CDG,France,450,75,4Y|DE|LH,5,Air France,False
+FRA,CDG,France,450,75,4Y|DE|LH,4,Air France,False
 FRA,PMI,Spain,1254,125,4Y|DE|LH,5,Atlasglobal|TUI fly Deutschland,False
-FRA,HAM,Germany,410,65,DE|LH,3,,True
+FRA,HAM,Germany,410,65,DE|LH,2,,True
 FRA,FCO,Italy,960,110,DE|LH,4,ITA Airways|easyJet,False
 FRA,BCN,Spain,1094,120,DE|LH,2,,False
-FRA,AMS,Netherlands,366,75,LH,3,KLM,False
+FRA,AMS,Netherlands,366,75,LH,2,KLM,False
 FRA,MAD,Spain,1423,160,LH,3,Air Europa|Iberia,False
 FRA,MXP,Italy,491,80,DE|LH,3,Air Dolomiti,False
 FRA,BUD,Hungary,837,95,DE|LH,2,,False
@@ -417,7 +417,7 @@ FRA,LIN,Italy,512,75,LH,3,Air Dolomiti|easyJet,False
 FRA,PRG,Czech Republic,407,60,4Y|DE|LH,4,Air Dolomiti,False
 FRA,VCE,Italy,578,80,DE|LH,2,,False
 FRA,IST,Turkiye,1841,185,LH,2,Turkish Airlines,False
-FRA,CPH,Denmark,678,85,4Y|LH,4,Scandinavian Airlines,False
+FRA,CPH,Denmark,678,85,4Y|LH,3,Scandinavian Airlines,False
 FRA,LIS,Portugal,1877,195,LH,2,TAP Portugal,False
 FRA,WAW,Poland,898,105,LH,2,LOT - Polish Airlines,False
 FRA,ATH,Greece,1818,170,LH,3,Aegean Airlines|Sky Express,False
@@ -427,7 +427,7 @@ FRA,HER,Greece,2116,185,4Y|DE,5,Aegean Airlines|Corendon Airlines Europe|TUI fly
 FRA,HEL,Finland,1539,145,LH,2,Finnair,False
 FRA,JFK,USA,6206,525,DE|LH,4,Delta Air Lines|Singapore Airlines,False
 FRA,OSL,Norway,1140,120,LH,1,,False
-FRA,ARN,Sweden,1223,125,4Y|LH,3,,False
+FRA,ARN,Sweden,1223,125,4Y|LH,2,,False
 FRA,BEG,Republic of Serbia,1056,115,LH,2,Air Serbia,False
 FRA,FLR,Italy,722,100,LH,2,Air Dolomiti,False
 FRA,LUX,Luxembourg,176,50,LH,2,Air Dolomiti,False
@@ -437,12 +437,12 @@ FRA,KRK,Poland,802,95,LH,1,,False
 FRA,BLL,Denmark,635,80,LH,1,,False
 FRA,BLQ,Italy,647,90,LH,2,Air Dolomiti,False
 FRA,CAI,Egypt,2923,250,DE|LH,3,EgyptAir,False
-FRA,DUS,Germany,187,45,LH,2,,True
+FRA,DUS,Germany,187,45,LH,1,,True
 FRA,HAJ,Germany,279,50,LH,1,,True
 FRA,IAD,USA,6566,535,LH,2,United Airlines,False
 FRA,NCE,France,717,95,LH,1,,False
 FRA,ORD,USA,6989,560,DE|LH,3,United Airlines,False
-FRA,OTP,Romania,1452,140,LH,3,TAROM,False
+FRA,OTP,Romania,1452,140,LH,2,TAROM,False
 FRA,SFO,USA,9171,695,DE|LH,3,United Airlines,False
 FRA,SZG,Austria,409,55,LH,1,,False
 FRA,YYZ,Canada,6359,520,DE|LH,3,Air Canada,False
@@ -453,7 +453,7 @@ FRA,TLV,Israel,2956,250,DE|LH,3,El Al,False
 FRA,LYS,France,547,80,4Y|LH,3,Air Dolomiti,False
 FRA,GOT,Sweden,882,95,LH,1,,False
 FRA,OPO,Portugal,1656,170,LH,2,TUI fly Deutschland,False
-FRA,SOF,Bulgaria,1400,130,LH,3,Bulgaria Air,False
+FRA,SOF,Bulgaria,1400,130,LH,2,Bulgaria Air,False
 FRA,TUN,Tunisia,1472,140,LH,3,Nouvelair Tunisie|Tunisair,False
 FRA,BHX,United Kingdom,766,95,LH,2,Air Dolomiti,False
 FRA,BKK,Thailand,9007,665,DE,2,Thai Airways International,False
@@ -467,14 +467,14 @@ FRA,LAX,USA,9342,715,DE|LH,2,,False
 FRA,LEJ,Germany,299,60,LH,1,,True
 FRA,LGW,United Kingdom,631,95,DE,1,,False
 FRA,LJU,Slovenia,609,75,LH,1,,False
-FRA,MAN,United Kingdom,834,110,LH,2,,False
+FRA,MAN,United Kingdom,834,110,LH,1,,False
 FRA,POZ,Poland,633,75,LH,1,,False
 FRA,SIN,Singapore,10280,745,LH,2,Singapore Airlines,False
 FRA,SKG,Greece,1543,145,LH,2,Aegean Airlines,False
 FRA,SPU,Croatia,932,100,4Y|DE,3,Croatia Airlines,False
 FRA,WRO,Poland,600,85,LH,2,Air Dolomiti,False
 FRA,YVR,Canada,8085,615,DE|LH,3,Air Canada,False
-FRA,BIO,Spain,1152,130,LH,2,,False
+FRA,BIO,Spain,1152,130,LH,1,,False
 FRA,GDN,Poland,829,90,LH,1,,False
 FRA,MLA,Malta,1648,155,LH,1,,False
 FRA,NAP,Italy,1111,120,LH,1,,False
@@ -486,7 +486,7 @@ FRA,TLL,Estonia,1468,145,LH,1,,False
 FRA,VNO,Lithuania,1243,125,LH,1,,False
 FRA,KEF,Iceland,2407,225,4Y|LH,3,Icelandair,False
 FRA,TRN,Italy,544,80,LH,2,Air Dolomiti,False
-FRA,VLC,Spain,1372,140,LH,2,,False
+FRA,VLC,Spain,1372,140,LH,1,,False
 FRA,AGP,Spain,1818,180,4Y|LH,2,,False
 FRA,HRG,Egypt,3324,275,4Y|DE,6,Air Cairo|Nesma Airlines|Nile Air|TUI fly Deutschland,False
 FRA,YUL,Canada,5872,485,LH,2,Air Canada,False
@@ -502,7 +502,7 @@ FRA,EWR,USA,6228,510,LH,2,United Airlines,False
 FRA,GRU,Brazil,9777,735,LH,2,LATAM Airlines,False
 FRA,HKG,Hong Kong SAR,9168,700,LH,2,Cathay Pacific,False
 FRA,IAH,USA,8420,660,LH,2,United Airlines,False
-FRA,IBZ,Spain,1365,140,4Y|DE|LH,4,,False
+FRA,IBZ,Spain,1365,140,4Y|DE|LH,3,,False
 FRA,ICN,Republic of Korea,8564,690,LH,4,Asiana Airlines|Korean Air|T´Way Air,False
 FRA,MRS,France,777,95,LH,1,,False
 FRA,OLB,Italy,1019,115,DE|LH,2,,False
@@ -638,7 +638,7 @@ GWT,MUC,Germany,767,90,LH,1,,True
 GWT,FRA,Germany,541,80,LH,1,,True
 GWT,STR,Germany,695,80,EW,1,,True
 HAJ,PMI,Spain,1531,150,EW,3,Corendon Airlines Europe|TUI fly Deutschland,False
-HAJ,MUC,Germany,480,70,LH,2,,True
+HAJ,MUC,Germany,480,70,LH,1,,True
 HAJ,FRA,Germany,279,60,LH,1,,True
 HAJ,HRG,Egypt,3448,280,EW,4,Air Cairo|Nesma Airlines|TUI fly Deutschland,False
 HAJ,LPA,Spain,3424,300,EW,3,Corendon Airlines Europe|TUI fly Deutschland,False
@@ -661,8 +661,8 @@ HAJ,RAK,Morocco,2725,245,EW,1,,False
 HAJ,EBL,Iraq,3226,278,EW,1,,False
 HAJ,BEY,Lebanon,2917,250,EW,1,,False
 HAJ,CAI,Egypt,3050,255,EW,1,,False
-HAM,MUC,Germany,600,75,EW|LH,3,,True
-HAM,FRA,Germany,410,70,DE|LH,3,,True
+HAM,MUC,Germany,600,75,EW|LH,2,,True
+HAM,FRA,Germany,410,70,DE|LH,2,,True
 HAM,PMI,Spain,1659,160,DE|EW|FR,4,Marabu Airlines,False
 HAM,ZRH,Switzerland,695,85,EW,2,SWISS,False
 HAM,VIE,Austria,766,90,EW,2,Austrian Airlines,False
@@ -729,7 +729,7 @@ HAM,TLV,Israel,3114,255,EW,1,,False
 HAM,TOS,Norway,1844,175,EW,1,,False
 HAM,ZAD,Croatia,1129,110,EW,1,,False
 HHN,PMI,Spain,1209,125,FR,1,,False
-HHN,STN,United Kingdom,537,85,FR,2,,False
+HHN,STN,United Kingdom,537,85,FR,1,,False
 HHN,ALC,Spain,1437,150,FR,1,,False
 HHN,CTA,Italy,1520,155,FR,1,,False
 HHN,NDR,Morocco,1860,180,FR,1,,False
@@ -765,67 +765,67 @@ LBC,STN,United Kingdom,734,95,FR,1,,False
 LEJ,FRA,Germany,299,60,LH,1,,True
 LEJ,PMI,Spain,1510,150,EW,2,Marabu Airlines,False
 MUC,FRA,Germany,300,60,4Y|DE|LH,3,,True
-MUC,HAM,Germany,600,80,EW|LH,3,,True
-MUC,DUS,Germany,486,70,EW|LH,3,,True
-MUC,LHR,United Kingdom,943,125,LH,3,British Airways,False
-MUC,CDG,France,682,100,LH,3,Air France,False
-MUC,AMS,Netherlands,665,95,LH,3,KLM,False
-MUC,BER,Germany,462,70,LH,2,,True
-MUC,PMI,Spain,1217,130,4Y|DE|EW|LH,5,,False
-MUC,FCO,Italy,729,95,LH,4,ITA Airways|easyJet,False
-MUC,MAD,Spain,1498,165,LH,4,Air Europa|Iberia,False
-MUC,BCN,Spain,1095,130,LH,3,Vueling,False
+MUC,HAM,Germany,600,80,EW|LH,2,,True
+MUC,DUS,Germany,486,70,EW|LH,2,,True
+MUC,LHR,United Kingdom,943,125,LH,2,British Airways,False
+MUC,CDG,France,682,100,LH,2,Air France,False
+MUC,AMS,Netherlands,665,95,LH,2,KLM,False
+MUC,BER,Germany,462,70,LH,1,,True
+MUC,PMI,Spain,1217,130,4Y|DE|EW|LH,4,,False
+MUC,FCO,Italy,729,95,LH,3,ITA Airways|easyJet,False
+MUC,MAD,Spain,1498,165,LH,3,Air Europa|Iberia,False
+MUC,BCN,Spain,1095,130,LH,2,Vueling,False
 MUC,ATH,Greece,1518,150,LH,3,Aegean Airlines|Sky Express,False
-MUC,CPH,Denmark,811,95,LH,4,Norwegian Air Sweden|Scandinavian Airlines,False
+MUC,CPH,Denmark,811,95,LH,3,Norwegian Air Sweden|Scandinavian Airlines,False
 MUC,BRU,Belgium,598,80,LH,3,Brussels Airlines|TUI fly Belgium,False
 MUC,IST,Turkiye,1550,165,LH,2,Turkish Airlines,False
 MUC,ZRH,Switzerland,261,55,LH,3,Air Dolomiti|SWISS,False
 MUC,WAW,Poland,779,95,LH,2,LOT - Polish Airlines,False
-MUC,CGN,Germany,438,70,EW|LH,4,Arkia Israeli Airlines,True
+MUC,CGN,Germany,438,70,EW|LH,3,Arkia Israeli Airlines,True
 MUC,LIS,Portugal,1987,205,LH,2,TAP Portugal,False
-MUC,BRE,Germany,564,75,LH,2,,True
-MUC,HAJ,Germany,480,70,LH,2,,True
-MUC,HEL,Finland,1577,155,LH,3,Finnair,False
+MUC,BRE,Germany,564,75,LH,1,,True
+MUC,HAJ,Germany,480,70,LH,1,,True
+MUC,HEL,Finland,1577,155,LH,2,Finnair,False
 MUC,LIN,Italy,374,65,LH,3,Air Dolomiti|ITA Airways,False
 MUC,HER,Greece,1817,165,4Y|DE|LH,5,Aegean Airlines|TUI fly Deutschland,False
 MUC,NCE,France,630,90,LH,1,,False
 MUC,ARN,Sweden,1318,135,LH,2,Norwegian Air Sweden,False
 MUC,MXP,Italy,382,70,LH,3,Air Dolomiti|easyJet,False
 MUC,BLQ,Italy,426,65,LH,2,Air Dolomiti,False
-MUC,BUD,Hungary,567,75,LH,2,,False
+MUC,BUD,Hungary,567,75,LH,1,,False
 MUC,LUX,Luxembourg,432,65,LH,3,Air Dolomiti|Luxair,False
 MUC,PRG,Czech Republic,265,50,LH,1,,False
-MUC,STR,Germany,195,45,LH,2,,True
+MUC,STR,Germany,195,45,LH,1,,True
 MUC,OSL,Norway,1318,135,LH,3,Norwegian Air Shuttle|Scandinavian Airlines,False
-MUC,TLS,France,961,110,LH,2,,False
+MUC,TLS,France,961,110,LH,1,,False
 MUC,TLV,Israel,2656,225,LH,3,Arkia Israeli Airlines|El Al,False
 MUC,ZAG,Croatia,435,65,LH,3,Air Dolomiti|Croatia Airlines,False
 MUC,ADB,Turkiye,1667,160,LH,3,Pegasus|SunExpress,False
 MUC,BEG,Republic of Serbia,760,90,4Y|LH,3,Air Serbia,False
-MUC,DUB,Ireland,1383,155,LH,3,Aer Lingus,False
-MUC,FMO,Germany,511,75,LH,2,,True
-MUC,MLA,Malta,1406,140,LH,3,KM Malta Airlines,False
-MUC,OTP,Romania,1173,120,LH,3,Animawings,False
+MUC,DUB,Ireland,1383,155,LH,2,Aer Lingus,False
+MUC,FMO,Germany,511,75,LH,1,,True
+MUC,MLA,Malta,1406,140,LH,2,KM Malta Airlines,False
+MUC,OTP,Romania,1173,120,LH,2,Animawings,False
 MUC,KRK,Poland,613,85,LH,2,Air Dolomiti,False
-MUC,NAP,Italy,853,105,LH,3,easyJet,False
+MUC,NAP,Italy,853,105,LH,2,easyJet,False
 MUC,SKG,Greece,1242,120,LH,2,Aegean Airlines,False
-MUC,CTA,Italy,1237,130,LH,2,,False
-MUC,MAN,United Kingdom,1133,130,LH,3,easyJet,False
+MUC,CTA,Italy,1237,130,LH,1,,False
+MUC,MAN,United Kingdom,1133,130,LH,2,easyJet,False
 MUC,BIO,Spain,1269,140,LH,1,,False
 MUC,BRI,Italy,893,100,LH,2,Air Dolomiti,False
-MUC,GOT,Sweden,1037,115,LH,2,,False
-MUC,LYS,France,587,80,4Y|LH,3,,False
+MUC,GOT,Sweden,1037,115,LH,1,,False
+MUC,LYS,France,587,80,4Y|LH,2,,False
 MUC,MRS,France,746,100,LH,1,,False
 MUC,OLB,Italy,847,105,DE|LH,2,,False
-MUC,SOF,Bulgaria,1103,110,LH,2,,False
+MUC,SOF,Bulgaria,1103,110,LH,1,,False
 MUC,ORD,USA,7289,575,LH,2,United Airlines,False
 MUC,TRN,Italy,472,75,LH,2,Air Dolomiti,False
 MUC,CLJ,Romania,911,100,LH,1,,False
 MUC,GRZ,Austria,313,55,LH,2,Air Dolomiti,False
-MUC,AGP,Spain,1856,190,4Y|LH,4,Norwegian Air Sweden,False
+MUC,AGP,Spain,1856,190,4Y|LH,3,Norwegian Air Sweden,False
 MUC,SPU,Croatia,639,80,LH,2,Croatia Airlines,False
-MUC,BSL,France,328,55,LH,3,Air Dolomiti,False
-MUC,DRS,Germany,339,55,LH,2,,True
+MUC,BSL,France,328,55,LH,2,Air Dolomiti,False
+MUC,DRS,Germany,339,55,LH,1,,True
 MUC,HRG,Egypt,3023,250,4Y|DE,6,Air Cairo|Nesma Airlines|Nile Air|TUI fly Deutschland,False
 MUC,RHO,Greece,1880,170,4Y|DE|LH,4,TUI fly Deutschland,False
 MUC,DBV,Croatia,818,90,LH,2,Croatia Airlines,False
@@ -851,34 +851,34 @@ MUC,GVA,Switzerland,490,75,LH,2,Air Dolomiti,False
 MUC,SIN,Singapore,10060,730,LH,2,Singapore Airlines,False
 MUC,TIA,Albania,991,105,LH,1,,False
 MUC,KEF,Iceland,2700,240,4Y,2,Icelandair,False
-MUC,LJU,Slovenia,310,50,LH,2,,False
+MUC,LJU,Slovenia,310,50,LH,1,,False
 MUC,PRN,Kosovo,965,110,EW,1,,False
 MUC,CHQ,Greece,1748,160,4Y|DE,2,,False
-MUC,EDI,United Kingdom,1332,140,LH,3,easyJet,False
+MUC,EDI,United Kingdom,1332,140,LH,2,easyJet,False
 MUC,KGS,Greece,1789,163,4Y|DE,3,TUI fly Deutschland,False
 MUC,LCA,Cyprus,2340,205,4Y,2,Cyprus Airways,False
 MUC,PVG,China,8797,695,LH,2,Air China,False
 MUC,TUN,Tunisia,1284,130,LH,3,Nouvelair Tunisie|Tunisair,False
-MUC,VLC,Spain,1389,145,LH,2,,False
-MUC,BHX,United Kingdom,1061,125,LH,2,,False
-MUC,BOD,France,1032,115,LH,2,,False
+MUC,VLC,Spain,1389,145,LH,1,,False
+MUC,BHX,United Kingdom,1061,125,LH,1,,False
+MUC,BOD,France,1032,115,LH,1,,False
 MUC,BOM,India,6317,470,LH,1,,False
 MUC,BOS,USA,6199,510,LH,1,,False
 MUC,CAG,Italy,1034,110,LH,1,,False
 MUC,CPT,South Africa,9143,675,LH,1,,False
 MUC,DEL,India,5910,445,LH,1,,False
-MUC,FAO,Portugal,2040,195,LH,2,,False
+MUC,FAO,Portugal,2040,195,LH,1,,False
 MUC,ICN,Republic of Korea,8521,670,LH,1,,False
 MUC,JFK,USA,6499,535,LH,1,,False
 MUC,LAX,USA,9638,720,LH,1,,False
 MUC,LPA,Spain,3255,290,4Y|DE,3,TUI fly Deutschland,False
 MUC,SAN,USA,9696,720,LH,1,,False
-MUC,SVQ,Spain,1879,190,LH,2,,False
+MUC,SVQ,Spain,1879,190,LH,1,,False
 MUC,TBS,Georgia,2694,235,LH,1,,False
 MUC,TFS,Spain,3319,295,4Y|DE,3,TUI fly Deutschland,False
 MUC,YUL,Canada,6170,495,LH,1,,False
 MUC,YVR,Canada,8364,625,LH,1,,False
-MUC,ALC,Spain,1497,160,LH,3,Norwegian Air Sweden,False
+MUC,ALC,Spain,1497,160,LH,2,Norwegian Air Sweden,False
 MUC,BGO,Norway,1393,140,LH,2,Wideroe,False
 MUC,BLR,India,7146,500,LH,1,,False
 MUC,FNC,Portugal,2952,265,4Y|DE,3,TUI fly Deutschland,False
@@ -926,7 +926,7 @@ MUC,KLX,Greece,1505,145,4Y,2,Aegean Airlines,False
 MUC,PUJ,Dominican Republic,7769,630,4Y,1,,False
 MUC,PVK,Greece,1271,125,DE,1,,False
 MUC,RAK,Morocco,2499,235,4Y,1,,False
-MUC,RVN,Finland,2183,195,LH,3,Norwegian Air Sweden,False
+MUC,RVN,Finland,2183,195,LH,2,Norwegian Air Sweden,False
 MUC,SMI,Greece,1703,155,4Y,1,,False
 MUC,AGA,Morocco,2691,250,DE,1,,False
 MUC,BIQ,France,1164,120,LH,1,,False
@@ -1022,7 +1022,7 @@ STR,PMI,Spain,1139,120,DE|EW,4,Atlasglobal|TUI fly Deutschland,False
 STR,HAM,Germany,552,70,EW,1,,True
 STR,BER,Germany,510,70,EW,1,,True
 STR,VIE,Austria,549,75,EW,2,Austrian Airlines,False
-STR,MUC,Germany,195,45,LH,2,,True
+STR,MUC,Germany,195,45,LH,1,,True
 STR,BCN,Spain,993,115,EW,2,Vueling,False
 STR,BUD,Hungary,762,85,EW,2,Wizz Air,False
 STR,HER,Greece,1979,175,DE|EW,3,TUI fly Deutschland,False

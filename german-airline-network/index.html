@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>German airline network dashboard</title>
-<meta name="claude:search" content="An interactive dashboard of the airline route networks departing Germany, comparing Lufthansa, Eurowings, Discover, Condor and Ryanair. Viewers filter a world route map by airline and airport, compare scorecards, competition levels, route overlap and airport market share, and search every route. Deep navy and yellow look with a glowing route map on a dark band. Also an airline network analysis, route map, market structure study.">
+<meta name="claude:search" content="An interactive dashboard of the airline route networks departing Germany, comparing Lufthansa, Eurowings, Discover, Condor and Ryanair. Viewers filter a route map, test how nearby airports change who really competes with a distance slider, compare January with July flying, and search every route. Deep navy and yellow look with a glowing route map on a dark band. Also an airline network analysis, route map, market structure study.">
 <meta name="description" content="Interactive map and analysis of all 1,105 nonstop routes from German airports for Lufthansa, Eurowings, Discover, Condor and Ryanair.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Who controls the routes out of Germany? German airline network dashboard">
@@ -131,8 +131,8 @@ select{min-height:44px;font-size:16px;padding:0 10px;border:2px solid var(--line
 <section class="wrap">
   <div class="two">
     <div>
-      <h2>Ryanair flies alone; Condor never does</h2>
-      <p class="lede">Share of each airline's routes by how many carriers (any airline) fly the same nonstop route. Ryanair is the only operator on most of its routes. Condor faces two or more rivals on nearly half of its network.</p>
+      <h2>On paper, Ryanair mostly flies alone</h2>
+      <p class="lede">Share of each airline's routes by how many carriers (any airline) fly the same nonstop route. Ryanair is the only operator on 70% of its routes, counting only the airport it departs from. Condor faces two or more rivals on nearly half of its network.</p>
       <div id="comp"></div>
       <div class="key"><span><i style="background:var(--c1)"></i>Only carrier</span><span><i style="background:#8f9bc2"></i>Two carriers</span><span><i style="background:var(--yel)"></i>Three or more</span></div>
     </div>
@@ -142,6 +142,68 @@ select{min-height:44px;font-size:16px;padding:0 10px;border:2px solid var(--line
       <div class="scroll"><table class="mx" id="mx"></table></div>
     </div>
   </div>
+</section>
+
+<style>
+.reach{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-bottom:22px}
+.reach label{display:inline-flex;align-items:center;gap:12px;min-height:44px;font-weight:600}
+.reach input[type=range]{width:min(320px,60vw);accent-color:var(--yel);height:44px}
+.reach input[type=checkbox]{width:22px;height:22px;accent-color:var(--navy)}
+.reach output{font:800 24px/1 "Sofia Sans Condensed",sans-serif;min-width:4em}
+.say{font:800 clamp(24px,3vw,34px)/1.15 "Sofia Sans Condensed",sans-serif;margin:0 0 20px;max-width:34ch}
+.say mark{background:var(--yel);color:#05164d;padding:0 .2em}
+:root{--c2:light-dark(#5d72b5,#8294cf)}
+.two h3{font-size:22px;margin-bottom:10px}
+.two h3+p{margin:0 0 12px;color:var(--mute);font-size:14px}
+</style>
+<section class="wrap" id="nearby">
+  <h2>Look at nearby airports and the monopoly shrinks</h2>
+  <p class="lede">A Memmingen passenger can also drive to Munich. This test asks whether another airline flies to the same destination from an airport within reach, and it ignores flights by the airline's own group, because those are not competition.</p>
+  <div class="reach">
+    <label for="km">Reach <input type="range" id="km" min="0" max="200" step="10" value="150"><output id="kmo" for="km"></output></label>
+    <label for="xb"><input type="checkbox" id="xb"> Include airports across the border</label>
+  </div>
+  <p class="say" id="say" aria-live="polite"></p>
+  <div class="two">
+    <div><h3>All five brands</h3><p>Share of each brand's routes by the closest alternative</p><div id="cat"></div>
+      <div class="key"><span><i style="background:var(--c1)"></i>No alternative</span><span><i style="background:var(--c2)"></i>Only its own group nearby</span><span><i style="background:#ffdc94"></i>Rival at a nearby airport</span><span><i style="background:var(--yel)"></i>Rival at the same airport</span></div></div>
+    <div><h3>Where Ryanair has no rival in reach</h3><p>Number of routes, by departure airport</p><div id="alone"></div></div>
+  </div>
+</section>
+
+<style>
+.gap{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px 28px;margin:0 0 28px}
+.gap b{display:block;font:800 clamp(34px,4.2vw,48px)/1 "Sofia Sans Condensed",sans-serif}
+.gap span{color:var(--mute);font-size:14px}
+.sw{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+.sw .seg{margin-left:0}
+.db{display:grid;grid-template-columns:128px minmax(0,1fr) 104px;gap:12px;align-items:center;font-size:14px;min-height:30px}
+.db .tr{position:relative;height:16px;border-bottom:1px solid var(--line)}
+.db .ln{position:absolute;top:7px;height:3px;background:var(--mute);opacity:.45}
+.db .pt{position:absolute;top:2px;width:13px;height:13px;margin-left:-6px;border-radius:50%}
+.db .j1{background:var(--c1)}.db .j7{background:var(--yel);border:1px solid #05164d}
+.db>b{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.note{background:var(--panel);border-radius:12px;padding:16px 18px;margin:28px 0 0;max-width:80ch}
+#dmore{min-height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--navy);color:#fff;font-weight:600;cursor:pointer;margin-top:14px}
+@media(max-width:600px){.db{grid-template-columns:92px minmax(0,1fr) 88px;gap:8px;font-size:13px}}
+</style>
+<section class="wrap" id="seasons">
+  <h2>Berlin in January: the routes stay, the flights go</h2>
+  <p class="lede">A route map drawn from a summer schedule hides how thin winter gets. These are official counts of departures and seats from Berlin for January and July 2024, all airlines together.</p>
+  <div class="gap" id="gap"></div>
+  <div class="sw"><div class="seg" role="group" aria-label="Measure"><button id="mD" aria-pressed="true">Departures</button><button id="mS" aria-pressed="false">Seats</button></div>
+    <div class="seg" role="group" aria-label="Order"><button id="oC" aria-pressed="true">Biggest change</button><button id="oB" aria-pressed="false">Busiest in July</button></div></div>
+  <div class="key" style="margin:0 0 10px"><span><i style="background:var(--c1);border-radius:50%"></i>January</span><span><i style="background:var(--yel);border-radius:50%"></i>July</span><span id="unit"></span></div>
+  <div id="dumb"></div>
+  <button id="dmore">Show all 78 routes</button>
+  <p class="note" id="svd"></p>
+</section>
+
+<section class="wrap">
+  <h2>Regional airports lose the biggest share of routes in winter</h2>
+  <p class="lede">Routes flown in July 2024, split into those that also ran in January and those that did not. The figure on the right is the change in departures from July to January.</p>
+  <div id="wint"></div>
+  <div class="key"><span><i style="background:var(--c1)"></i>Also flown in January</span><span><i style="background:var(--yel)"></i>Summer only</span></div>
 </section>
 
 <section class="wrap">
@@ -166,8 +228,8 @@ select{min-height:44px;font-size:16px;padding:0 10px;border:2px solid var(--line
   <div class="take">
     <div><h3>Brand segmentation works</h3><p>Lufthansa, Eurowings and Discover share almost no routes with each other (7, 1 and 21). The Group divides the market by brand rather than competing with itself, and together the three brands serve 75% of routes from Germany.</p></div>
     <div><h3>Condor is squeezed at Frankfurt</h3><p>Condor's network is the most contested of the five, with only 19% of routes to itself. Its largest overlap is with Discover (50 routes), the leisure airline Lufthansa set up in 2021. Building its own feeder network is Condor's defence.</p></div>
-    <div><h3>Ryanair lives off secondary airports</h3><p>Ryanair shares no route with Lufthansa or Discover. Its top bases are Weeze, Berlin, Memmingen and Karlsruhe/Baden-Baden, and it is the only operator on 68% of its routes. Its one real rival is Eurowings (44 shared routes).</p></div>
-    <div><h3>Berlin is up for grabs</h3><p>Ryanair flies 48 routes from BER in this data, 13 of them with no other carrier. With Ryanair halving its Berlin capacity this winter, those 13 routes are open to Eurowings, easyJet or Condor.</p></div>
+    <div><h3>Ryanair lives off secondary airports</h3><p>Ryanair shares no route with Lufthansa or Discover. Its top bases are Weeze, Berlin, Memmingen and Karlsruhe/Baden-Baden, and it is the only operator on 70% of its routes. Count rivals within 150 km and that falls to 20%: it sells a cheaper airport, not a monopoly.</p></div>
+    <div><h3>Berlin is up for grabs</h3><p>Ryanair flies 48 routes from BER in this data. On 14 of them no rival flies from Berlin or any German airport within 150 km, its largest such group anywhere. As it halves Berlin capacity this winter, those are the routes to watch.</p></div>
   </div>
   <div class="ctx"><b>Market context.</b> Germany cut its air passenger tax back to pre-May-2024 rates from 1 July 2026 (<a href="https://www.bundesregierung.de/breg-en/service/reduction-air-passenger-duty-2439084">Federal Government</a>). Ryanair still plans to cut German winter 2026/27 capacity by about 10% and halve Berlin (<a href="https://aviationweek.com/air-transport/airports-networks/ryanair-exits-berlin-base-blames-rising-costs">Aviation Week</a>). Condor is expanding its own feeder flights into Frankfurt after losing its Lufthansa feeder deal (<a href="https://aviationweek.com/air-transport/airports-networks/condor-waits-next-stage-lufthansa-regulatory-battle">Aviation Week</a>).</div>
 </section>
@@ -185,7 +247,7 @@ table.rt td{border-bottom:1px solid var(--line);padding:7px 6px;font-variant-num
   <h2>Route explorer</h2>
   <p class="lede">Search by airport code, city or country. Click a column heading to sort.</p>
   <div class="tools"><input id="q" type="search" placeholder="Try JFK, Mallorca, Turkey or BER" aria-label="Search routes"></div>
-  <table class="rt stack" id="rt"><thead><tr><th data-k="o">From</th><th data-k="d">To</th><th data-k="c">Country</th><th data-k="km">Distance</th><th data-k="b">Brands</th><th data-k="n">Carriers</th></tr></thead><tbody></tbody></table>
+  <table class="rt stack" id="rt"><thead><tr><th data-k="o">From</th><th data-k="d">To</th><th data-k="c">Country</th><th data-k="km">Distance</th><th data-k="b">Brands</th><th data-k="n">Carriers</th><th data-k="rv">Nearest rival</th></tr></thead><tbody></tbody></table>
   <button id="more">Show more</button>
 </section>
 
@@ -196,7 +258,9 @@ footer a{color:inherit}
 </style>
 <footer>
   <div class="wrap">
-    <p><b style="color:var(--ink)">Method.</b> Routes come from the open <a href="https://github.com/Jonty/airline-route-data">airline-route-data</a> dataset (scraped from FlightsFrom), downloaded 18 December 2026. A route is a nonstop origin-destination pair departing a German airport. Lufthansa includes Lufthansa City Airlines; Ryanair includes Ryanair UK. "Carriers" counts every airline on the route, including ones not shown here. Long-haul means 4,000 km or more. The dataset lists routes, not frequencies or seats, so a daily route and a weekly one count the same. Recent schedule changes, such as Ryanair's winter 2026/27 Berlin cuts, may not yet be reflected.</p>
+    <p><b style="color:var(--ink)">Method.</b> Routes come from the open <a href="https://github.com/Jonty/airline-route-data">airline-route-data</a> dataset (scraped from FlightsFrom), downloaded 18 December 2026. A route is a nonstop origin-destination pair departing a German airport. Lufthansa includes Lufthansa City Airlines; Ryanair includes Ryanair UK. "Carriers" counts every airline on the route, including ones not shown here. Long-haul means 4,000 km or more. Airlines that share a brand here (such as Lufthansa and Lufthansa City) count once. That dataset lists routes, not frequencies or seats, so a daily route and a weekly one count the same. Recent schedule changes, such as Ryanair's winter 2026/27 Berlin cuts, may not yet be reflected.</p>
+    <p><b>Nearby airports.</b> Straight-line distance between airports, not drive time. Airlines of the same group do not count as rivals: for Lufthansa Group brands that covers Lufthansa, Eurowings, Discover, SWISS, Austrian, Brussels Airlines and Air Dolomiti; ITA Airways counts as a separate airline. Only flights to the same destination airport are matched, so London Stansted and Heathrow are still separate.</p>
+    <p><b>January and July.</b> Eurostat table <a href="https://doi.org/10.2908/AVIA_PAR_DE">avia_par_de</a>, passenger departures and seats, all airlines, January and July 2024 (the latest full year available). A route counts as flown with four or more departures in the month. Eurostat lists reported airport pairs only, so small seasonal routes can be missing and the true gap is probably larger. It does not name airlines, so these figures cannot be split by brand.</p>
     <p><a href="https://github.com/Tasleemkhan01/tasleemkhan01.github.io/tree/main/german-airline-network">Code and data on GitHub</a>. Built with Python and D3. Map: Natural Earth via world-atlas. Independent student project, not affiliated with or endorsed by any airline.</p>
   </div>
 </footer>
@@ -217,12 +281,12 @@ Promise.all([fetch('data/network.json').then(r=>r.json()),fetch('countries-110m.
   const name=b=>D.airlines[b].name;
 
   // headline figures
-  const frSole=Math.round(K.FR.monopoly/K.FR.routes*100);
+  const frAlone=Math.round(D.catchment.filter(r=>r[1]==='FR'&&(r[2]===null||r[2]>150)).length/K.FR.routes*100);
   $('figs').innerHTML=[
     [fmt(I.total_routes),'nonstop routes from Germany',''],
     [I.german_airports,'German airports served',''],
-    [Math.round(I.lh_group_route_share*100)+'%','of routes flown by a Lufthansa Group brand','a'],
-    [frSole+'%','of Ryanair routes have no other carrier',''],
+    [Math.round(I.lh_group_route_share*100)+'%','of routes flown by a Lufthansa Group brand',''],
+    [frAlone+'%','of Ryanair routes have no rival within 150 km','a'],
   ].map(([v,l,c])=>`<div><b class="${c}">${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
 
   // ---------- map ----------
@@ -305,15 +369,54 @@ Promise.all([fetch('data/network.json').then(r=>r.json()),fetch('countries-110m.
     return `<div class="srow" style="grid-template-columns:150px minmax(0,1fr) 40px"><span>${esc(A[k].city)} <span style="color:var(--mute)">${k}</span></span><div style="width:${t/amax*100}%"><div class="stk" style="height:22px">${BR.filter(b=>v[b]).map(b=>`<i style="width:${v[b]/t*100}%;background:${col(b)}" title="${esc(name(b))}: ${v[b]}"></i>`).join('')}</div></div><b style="text-align:right">${t}</b></div>`}).join('');
   $('apkey').innerHTML=BR.map(b=>`<span><i style="background:${col(b)}"></i>${esc(name(b))}</span>`).join('');
 
+  // ---------- nearby airports ----------
+  // catchment row: [route, brand, rival km, rival airport, own km, then the same three with foreign airports]
+  const kind=(r,R,x)=>{const o=x?5:2,rk=r[o],ok=r[o+2];return rk===0?3:rk!==null&&rk<=R?2:ok!==null&&ok<=R?1:0};
+  function reach(){
+    const R=+$('km').value, x=$('xb').checked, C=D.catchment;
+    $('kmo').textContent=R+' km';
+    const cnt=b=>{const c=[0,0,0,0];C.forEach(r=>{if(r[1]===b)c[kind(r,R,x)]++});return c};
+    const st=[['var(--c1)','#fff'],['var(--c2)','#fff'],['#ffdc94','#05164d'],['var(--yel)','#05164d']], lab=['no alternative','only its own group nearby','rival at a nearby airport','rival at the same airport'];
+    $('cat').innerHTML=BR.map(b=>{const c=cnt(b),t=K[b].routes;return `<div class="srow"><span>${esc(name(b))}</span><div class="stk">${c.map((v,i)=>`<i style="width:${v/t*100}%;background:${st[i][0]};color:${st[i][1]}" title="${v} routes: ${lab[i]}">${v/t>.085?Math.round(v/t*100)+'%':''}</i>`).join('')}</div></div>`}).join('');
+    const f=cnt('FR'), alone=f[0]+f[1];
+    $('say').innerHTML=`${R?`Within ${R} km`:'At the same airport only'}, Ryanair has no rival on <mark>${Math.round(alone/K.FR.routes*100)}%</mark> of its routes (${alone} of ${K.FR.routes}).`;
+    const by=d3.rollups(C.filter(r=>r[1]==='FR'&&kind(r,R,x)<2),v=>v.length,r=>D.routes[r[0]][0]).sort((a,b)=>b[1]-a[1]), mx=by.length?by[0][1]:1;
+    $('alone').innerHTML=by.slice(0,8).map(([k,v])=>`<div class="srow" style="grid-template-columns:150px minmax(0,1fr) 30px"><span>${esc(A[k].city)} <span style="color:var(--mute)">${k}</span></span><div class="stk" style="height:18px;width:${v/mx*100}%;background:var(--c1)"></div><b style="text-align:right">${v}</b></div>`).join('');
+  }
+  $('km').oninput=reach;$('xb').onchange=reach;reach();
+
+  // ---------- January and July ----------
+  const Q=D.seasons.berlin.map(([k,city,f1,f7,s1,s7])=>({k,city,f:[f1,f7],s:[s1,s7]}));
+  const sum=(m,i)=>d3.sum(Q,r=>r[m][i]), pc=(a,b)=>Math.round((a/b-1)*100), sg=v=>(v>0?'+':v<0?'\u2212':'')+Math.abs(v)+'%';
+  const jul=Q.filter(r=>r.f[1]>=4), gone=jul.filter(r=>r.f[0]<4);
+  $('gap').innerHTML=[[`${jul.length-gone.length} of ${jul.length}`,'reported July routes also ran in January'],[gone.length,'were summer only: '+gone.map(r=>r.k==='JFK'?'New York JFK':r.city).join(', ')],[sg(pc(sum('f',0),sum('f',1))),'departures, July to January'],[sg(pc(sum('s',0),sum('s',1))),'seats, July to January']].map(([v,l])=>`<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
+  let mz='f',ord='c',all=false;
+  function dumb(){
+    const top=d3.max(Q,r=>Math.max(...r[mz])), X=v=>v/top*100;
+    const rs=[...Q].sort((a,b)=>ord==='c'?Math.abs(b[mz][1]-b[mz][0])-Math.abs(a[mz][1]-a[mz][0]):b[mz][1]-a[mz][1]).slice(0,all?999:14);
+    $('unit').textContent=mz==='f'?'Departures in the month':'Seats in the month';
+    $('dumb').innerHTML=rs.map(r=>{const[a,b]=r[mz];return `<div class="db"><span>${esc(r.city)} <span style="color:var(--mute)">${esc(r.k)}</span></span><div class="tr" title="January ${fmt(a)}, July ${fmt(b)}"><i class="ln" style="left:${X(Math.min(a,b))}%;width:${X(Math.abs(b-a))}%"></i><i class="pt j7" style="left:${X(b)}%"></i><i class="pt j1" style="left:${X(a)}%"></i></div><b>${fmt(a)} / ${fmt(b)}</b></div>`}).join('');
+    $('dmore').textContent=all?'Show fewer':`Show all ${Q.length} routes`;
+    [['mD',mz==='f'],['mS',mz==='s'],['oC',ord==='c'],['oB',ord==='b']].forEach(([i,v])=>$(i).setAttribute('aria-pressed',v));
+  }
+  $('mD').onclick=()=>{mz='f';dumb()};$('mS').onclick=()=>{mz='s';dumb()};$('oC').onclick=()=>{ord='c';dumb()};$('oB').onclick=()=>{ord='b';dumb()};$('dmore').onclick=()=>{all=!all;dumb()};
+  dumb();
+  const q1=k=>Q.find(r=>r.k===k), doh=q1('DOH'), dub=q1('DUB');
+  $('svd').innerHTML=`<b>Why seats and departures are kept apart.</b> In July, Berlin offered almost the same seats to Doha (${fmt(doh.s[1])}) and Dublin (${fmt(dub.s[1])}). But Dublin had ${dub.f[1]} departures and Doha ${doh.f[1]}, so a passenger whose flight is cancelled has far more ways to rebook to Dublin.`;
+  const wa=D.seasons.airports.filter(a=>a.routes_jul>=12).sort((a,b)=>b.summer_only/b.routes_jul-a.summer_only/a.routes_jul);
+  $('wint').innerHTML=wa.map(a=>{const s=a.summer_only/a.routes_jul*100;return `<div class="srow" style="grid-template-columns:150px minmax(0,1fr) 52px"><span>${esc(a.city)} <span style="color:var(--mute)">${esc(a.k)}</span></span><div class="stk" style="height:24px"><i style="width:${100-s}%;background:var(--c1)">${a.routes_both}</i><i style="width:${s}%;min-width:20px;flex:none;background:var(--yel);color:#05164d">${a.summer_only}</i></div><b style="text-align:right">${sg(pc(a.departures_jan,a.departures_jul))}</b></div>`}).join('');
+
   // ---------- explorer ----------
+  const rival=new Map();D.catchment.forEach(r=>{const c=rival.get(r[0]);if(r[2]!==null&&(!c||r[2]<c[0]))rival.set(r[0],[r[2],r[3]])});
   let sortK='n',dir=1,lim=40;
-  const rows=routes.map(r=>({...r,city:A[r.d].city,ocity:A[r.o].city}));
+  const rows=routes.map((r,i)=>({...r,city:A[r.d].city,ocity:A[r.o].city,rv:rival.get(i)}));
+  const rvt=r=>!r.rv?'None within 200 km':r.rv[0]===0?'Same airport':`${r.rv[1]}, ${r.rv[0]} km`;
   function table(){
     const q=$('q').value.trim().toLowerCase();
     let rs=rows.filter(r=>!q||[r.o,r.d,r.city,r.ocity,r.c].some(x=>x.toLowerCase().includes(q))||r.b.some(b=>name(b).toLowerCase().includes(q)));
-    const key={o:r=>r.ocity,d:r=>r.city,c:r=>r.c,km:r=>r.km,b:r=>r.b.length,n:r=>r.n}[sortK];
+    const key={o:r=>r.ocity,d:r=>r.city,c:r=>r.c,km:r=>r.km,b:r=>r.b.length,n:r=>r.n,rv:r=>r.rv?r.rv[0]:999}[sortK];
     rs.sort((a,b)=>{const x=key(a),y=key(b);return (x>y?1:x<y?-1:0)*dir});
-    $('rt').tBodies[0].innerHTML=rs.slice(0,lim).map(r=>`<tr><td>${esc(r.ocity)} ${r.o}</td><td>${esc(r.city)} ${r.d}</td><td>${esc(r.c)}</td><td>${fmt(r.km)} km</td><td>${r.b.map(b=>`<span style="white-space:nowrap"><span class="dot" style="background:${col(b)}"></span>${esc(name(b))}</span>`).join(' ')}</td><td>${r.n}</td></tr>`).join('');
+    $('rt').tBodies[0].innerHTML=rs.slice(0,lim).map(r=>`<tr><td>${esc(r.ocity)} ${r.o}</td><td>${esc(r.city)} ${r.d}</td><td>${esc(r.c)}</td><td>${fmt(r.km)} km</td><td>${r.b.map(b=>`<span style="white-space:nowrap"><span class="dot" style="background:${col(b)}"></span>${esc(name(b))}</span>`).join(' ')}</td><td>${r.n}</td><td>${rvt(r)}</td></tr>`).join('');
     $('more').style.display=rs.length>lim?'':'none';
     $('more').textContent=`Show more (${fmt(rs.length-lim)} left)`;
     table.rs=rs;
@@ -322,7 +425,7 @@ Promise.all([fetch('data/network.json').then(r=>r.json()),fetch('countries-110m.
   $('more').onclick=()=>{lim+=80;table()};
   document.querySelector('#rt thead').onclick=e=>{const k=e.target.dataset.k;if(!k)return;dir=sortK===k?-dir:(k==='n'||k==='km'?-1:1);sortK=k;table()};
   dir=-1;table();
-  addEventListener('claude:export',e=>e.detail.setRows('#rt',(table.rs||rows).map(r=>({From:r.o,To:r.d,Country:r.c,'Distance km':r.km,Brands:r.b.map(name).join(', '),Carriers:r.n}))));
+  addEventListener('claude:export',e=>e.detail.setRows('#rt',(table.rs||rows).map(r=>({From:r.o,To:r.d,Country:r.c,'Distance km':r.km,Brands:r.b.map(name).join(', '),Carriers:r.n,'Nearest rival':rvt(r)}))));
 }).catch(err=>{document.querySelector('header').insertAdjacentHTML('beforeend',`<p style="color:var(--acc)">Could not load data: ${esc(err.message)}</p>`)});
 }
 </script>
