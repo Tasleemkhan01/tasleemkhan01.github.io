@@ -23,7 +23,7 @@
 <div class="chips" id="chips"></div><div class="num" id="cn"></div><p id="ct" class="cap"></p></div></div>
 <div class="step" data-s="today"><div><h2>Hahn never sees them</h2>
 <p>About 108,000 Turkish citizens live within 100 km of Hahn Airport. It has no flight to Turkey.</p>
-<p>So they leave from somewhere else. My model puts 38% in Frankfurt, 27% in Cologne/Bonn, 16% in Düsseldorf and 13% in Stuttgart. Booking data credits those airports. The people who give up and stay home appear nowhere.</p></div></div>
+<p>So they leave from somewhere else. My model puts 38% in Frankfurt, 27% in Cologne/Bonn, 16% in Düsseldorf and 13% in Stuttgart. Booking data counts them at those airports, so nobody at Hahn can see who they are losing.</p></div></div>
 <div class="step" data-s="open"><div><h2>Switch on one route</h2>
 <p id="ot">One flight from Hahn to Turkey. Press the button and see who comes.</p><div class="num" id="on" style="visibility:hidden">0</div><p class="acts"><button class="btn" id="ob">Open Hahn to Turkey</button></p></div></div>
 </div></section>
@@ -31,11 +31,11 @@
 <main>
 <section id="try"><div class="globe" id="map"><canvas role="img" aria-label="Map with the chosen airport, the districts its passengers come from and the routes you opened. The same figures are on the board."></canvas></div>
 <div class="wrap play"><div class="panel"><h2>Now run your own airport</h2>
-<p>Take over one of 16 regional airports and open the routes it is missing.</p>
+<p>Take over one of 16 regional airports and open the routes it does not fly yet.</p>
 <label for="ap">Your airport</label><select id="ap"></select>
 <div class="board"><div class="head" aria-hidden="true"><span>Destination</span><span>Passengers</span><span></span></div><div id="rows"></div></div></div>
 <div class="read"><div aria-live="polite"><div class="num" id="sum">0</div><p id="sumt" class="cap"></p></div><p id="what" aria-live="polite"></p>
-<small>New routes are model estimates for one route to that country. "Flies today" is the real 2024 figure from Eurostat, without holiday resorts such as Antalya. Frankfurt and Munich count as competitors, so you cannot pick them.</small></div></div></section>
+<small>Open routes are middle estimates for one route to that country, worked out on the 2024 network. "Flew in 2024" is the real figure from Eurostat, and "Since 2024" marks countries added after that, from route lists I read in December 2026. Holiday airports such as Antalya and Marrakesh do not count. Frankfurt and Munich count as competitors, so you cannot pick them.</small></div></div></section>
 
 <section class="pad" id="airports"><div class="wrap"><div class="split"><h2>The page you put in front of the airline</h2>
 <p class="lead">An airline wants to know three things: how many people, how sure you are, and who else flies there. This one is filled in for the airport and route you just chose.</p></div>
@@ -54,16 +54,16 @@
 <div><dt>Write the route case</dt><dd>Yearly passengers, weekly flights and the competition, ready for an airline meeting.</dd></div></dl>
 <p class="note">Airports still need booking tools such as OAG, Cirium or PaxUp for fares and competitor analysis. Rootline adds the part those tools cannot see.</p></div></section>
 
-<section class="pad" id="hahn"><div class="wrap"><div class="split"><h2>Hahn could fill seven more flights a week</h2>
-<p class="lead">Turkish nationals are the largest foreign group in Rhineland-Palatinate (62,650 at the end of 2024). Polish nationals are the fifth largest (43,220). Hahn is in the same state and flies to neither country.</p></div>
+<section class="pad" id="hahn"><div class="wrap"><div class="split"><h2>Hahn could win back about seven flights a week</h2>
+<p class="lead">Turkish nationals are the largest foreign group in Rhineland-Palatinate (62,650 at the end of 2024). Polish nationals are the fifth largest (43,220). Hahn is in the same state and flies to neither country. Seven flights is my middle estimate for both together. The low ends of the ranges add up to about five, the high ends to about eleven.</p></div>
 <div class="two" id="cases"></div>
-<div class="two text"><p>Most of these passengers live more than 50 km away: for Turkey mainly around Saarbrücken, Frankfurt and Mannheim, for Poland around Cologne and Aachen. Hahn would have to win them from bigger airports, so price and flight times would matter a lot.</p>
-<p>The model ranks Kosovo even higher for Hahn, at about 103,000 passengers. I started with Turkey and Poland because these communities are so large in the region. Kosovo is the next one I want to check.</p></div>
-<small>Flights are weekly round trips with a 189-seat Boeing 737, 80% full. The ranges apply the model's typical error. In the back-test, half of the predictions were that close and half were further off.</small></div></section>
+<div class="two text"><p>Most of these passengers live more than 50 km away: for Turkey mainly around Saarbrücken, Frankfurt and Mannheim, for Poland around Cologne and Aachen. Nearly all of them already fly from bigger airports. Hahn would be winning back local travellers, not creating new trips, so price and flight times would matter a lot.</p>
+<p>I would check Katowice in Poland first. Wizz Air flew there from Hahn and carried about 39,000 passengers in 2017, then dropped the route in 2018, so the first question is what has changed. For Turkey I would look at Istanbul. Kosovo was the biggest gap in the 2024 data, but Wizz Air has since added Pristina.</p></div>
+<small>Flights are weekly round trips with a 189-seat Boeing 737, 80% full. The model works by country, so choosing Katowice or Istanbul is my own judgement. In the back-test, half of the real figures fell inside ranges like these and half fell outside.</small></div></section>
 
 <section class="pad" id="proof"><div class="wrap"><div class="split"><h2>Don't take my word for it. Guess first.</h2>
-<p class="lead">Hahn used to fly to Katowice in Poland. How many passengers did that route carry in 2018? Set your guess, then see how close the model came.</p></div>
-<div class="guess"><div class="gl"><div class="num" id="gv"></div><label for="g">Your guess, passengers in 2018</label><input type="range" id="g" min="5000" max="100000" step="1000" value="60000"><button class="btn" id="gb">Land the planes</button></div>
+<p class="lead">Hahn used to fly to Katowice in Poland. How many passengers did it carry from January to October 2018, before it ended? Set your guess, then see how close the model came.</p></div>
+<div class="guess"><div class="gl"><div class="num" id="gv"></div><label for="g">Your guess, passengers in those ten months</label><input type="range" id="g" min="5000" max="100000" step="1000" value="60000"><button class="btn" id="gb">Land the planes</button></div>
 <div class="runway" id="rw" aria-hidden="true"></div><p id="gt" aria-live="polite"></p></div>
 <div class="split" style="margin-top:clamp(70px,10vw,150px)"><h2>Then 64 tests at once</h2>
 <p class="lead">I took 64 airport and country pairs that had flights in 2024, hid each airport from the model, and let it predict the passengers. Then I compared the result with Eurostat.</p></div>
