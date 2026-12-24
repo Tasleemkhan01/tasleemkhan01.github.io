@@ -38,7 +38,7 @@ nav a{display:inline-flex;white-space:nowrap;align-items:center;min-height:44px;
 .steps{position:relative;margin-top:-100vh;margin-top:-100svh;pointer-events:none}
 .step{min-height:150vh;display:flex;align-items:center;padding:100px max(5vw,20px)}.step>div{width:min(610px,44vw);pointer-events:auto}
 .step.first{min-height:100svh;margin-bottom:45vh;align-items:flex-end;padding-bottom:clamp(36px,6vh,72px)}.step.first>div{width:min(880px,60vw)}.step.first .lead{max-width:46ch}
-.step h2{font-size:clamp(38px,4.9vw,74px)}.step p{font-size:clamp(17px,1.35vw,20px)}
+#s1{scroll-margin-top:-25vh}.step h2{font-size:clamp(38px,4.9vw,74px)}.step p{font-size:clamp(17px,1.35vw,20px)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 22px}
 .chips button{min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#1b2547cc;color:#fff;font:500 16px "Inter Tight",Arial,sans-serif;cursor:pointer;transition:background .2s}.chips button:hover{background:#33427a}.chips button[aria-pressed=true]{background:var(--pink);color:#160309;font-weight:600}
 .cap{margin-top:8px}.step p+.num{margin-top:18px}
@@ -94,7 +94,7 @@ footer{padding:44px 0 0}footer nav{background:none;padding:0;margin:0 0 0 -17px}
 .split,.two,.proof,.pass,dl div{grid-template-columns:minmax(0,1fr)}
 .pass .main{border-radius:26px 26px 0 0}.pass .stub{border-radius:0 0 26px 26px;border-left:0;border-top:3px dashed #0a102466}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}
 .story .globe::after{background:linear-gradient(#060a1700 34%,#060a17e6 66%,#060a17)}
-.step{align-items:flex-end;padding:0 0 26px}.step>div,.step.first>div{width:100%;padding:0 20px}
+#s1{scroll-margin-top:-50vh}.step{align-items:flex-end;padding:0 0 26px}.step>div,.step.first>div{width:100%;padding:0 20px}
 .play{display:flex;flex-direction:column;align-items:stretch;gap:22px;padding-top:90px;min-height:0}#try{display:flow-root}#try>.globe{position:sticky;inset:auto;top:0;height:46svh;min-height:300px;z-index:2;margin-top:0}#try>.globe::after{background:linear-gradient(#0000 80%,#060a17)}.play{padding-top:20px}.read{padding:20px}
 .gl{grid-template-columns:minmax(0,1fr)}.gl>*{grid-column:auto!important;grid-row:auto!important}.gl .btn{justify-self:start}
 .mk svg{width:52px;height:52px;left:-26px;top:99px}}
