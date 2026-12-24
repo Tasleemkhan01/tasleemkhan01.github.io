@@ -17,10 +17,10 @@ a{color:inherit;text-underline-offset:4px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border:0;border-radius:28px;background:#fff;color:#0a1024;font:600 18px "Inter Tight",Arial,sans-serif;text-decoration:none;cursor:pointer;transition:transform .25s,box-shadow .25s;box-shadow:0 0 0 0 #ffc76b00}
 .btn:hover{transform:translateY(-2px);box-shadow:0 10px 44px #ff8a6b8c}.btn.line{background:#0a102480;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffff80}.btn.line:hover{background:#ffffff26}
 
-header{position:fixed;z-index:20;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,20px);background:linear-gradient(#060a17 30%,#060a17d9 62%,#060a1700)}
+header{position:fixed;z-index:20;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,20px);isolation:isolate}header::before{content:"";position:absolute;z-index:-1;inset:0 0 -22px;pointer-events:none;background:linear-gradient(#060a17d9,#060a1766);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);-webkit-mask:linear-gradient(#000 55%,#0000);mask:linear-gradient(#000 55%,#0000)}
 .logo{display:inline-flex;align-items:center;gap:11px;min-height:46px;font-weight:600;font-size:25px;letter-spacing:-.03em;text-decoration:none}.logo svg{height:36px;width:auto}
 nav{display:flex;align-items:center;gap:4px;padding:4px;border-radius:26px;background:#141c38d9}
-nav a{display:inline-flex;white-space:nowrap;align-items:center;min-height:44px;padding:0 17px;border-radius:22px;text-decoration:none;font-weight:500;font-size:16px}nav a:hover{background:#ffffff1f}nav .cta{background:#fff;color:#0a1024}nav .cta:hover{background:var(--gold)}
+nav a{display:inline-flex;white-space:nowrap;align-items:center;min-height:44px;padding:0 17px;border-radius:22px;text-decoration:none;font-weight:500;font-size:16px}nav a:is(:hover,[aria-current]){background:#ffffff1f}nav .cta{background:#fff;color:#0a1024}nav .cta:is(:hover,[aria-current]){background:var(--gold)}
 
 .globe{position:relative;overflow:hidden}.globe canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .nogl{background:#060a17 url(night.jpg) center/cover}
@@ -65,6 +65,14 @@ select{width:100%;height:60px;margin-top:8px;padding:0 20px;font:600 22px "Inter
 .facts{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:22px 28px;margin-top:34px}.facts span{display:block;color:#55607c;font-size:15px}.facts b{display:block;font-weight:600;font-size:clamp(19px,1.8vw,26px);letter-spacing:-.02em;line-height:1.25}
 .hist{display:flex;align-items:flex-end;gap:3px;height:150px;margin-top:16px}.hist i{flex:1;min-height:3px;border-radius:3px 3px 0 0;background:#101a30;transition:height .8s cubic-bezier(.2,.8,.2,1)}.ax{display:flex;justify-content:space-between;font-size:14px;margin-top:6px}.stub p{font-size:16px;line-height:1.45}
 
+h3{margin:0;font-weight:600;font-size:clamp(25px,2.500vw,40px);letter-spacing:-.03em;line-height:1.12;text-wrap:balance}.tiny{font-size:14px!important;line-height:1.5}
+.skip{position:fixed;z-index:30;left:20px;top:-80px;padding:14px 20px;border-radius:14px;background:#fff;color:#0a1024;font-weight:600}.skip:focus{top:14px}
+.pick{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px;margin-top:28px}.pick input{width:100%;height:60px;margin-top:8px;padding:0 20px;font:600 20px "Inter Tight",Arial,sans-serif;letter-spacing:-.02em;color:#fff;background:#141c38e6;border:1.5px solid #ffffff4d;border-radius:14px}.pick select{font-size:20px}
+.shares{display:grid;grid-template-columns:auto minmax(60px,1fr) auto;gap:10px 16px;align-items:center;margin-top:20px;font-weight:500;font-variant-numeric:tabular-nums}.shares i{height:12px;border-radius:6px;background:#ffffff1f;overflow:hidden}.shares b{display:block;height:100%;border-radius:6px;background:var(--glow);transition:width .8s cubic-bezier(.2,.8,.2,1)}.shares span:nth-child(3n){text-align:right}
+.risk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px 6vw;align-items:center;margin-top:clamp(56px,7vw,110px)}.risk .chips{margin:24px 0 4px}.risk .chips button{min-width:48px;font-size:18px}.risk .chips button[aria-pressed=true]{background:var(--gold);color:#2a1700}
+.fleet{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:clamp(5px,.9vw,14px)}.fleet svg{display:block;width:100%;height:auto;color:#2c3760;transform:rotate(-45deg);transition:color .4s,filter .4s}.fleet .lit{color:var(--gold);filter:drop-shadow(0 0 7px #ffb14d99)}
+.next{margin-top:clamp(56px,7vw,100px)}.todo{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 4vw;counter-reset:n}.todo li{counter-increment:n;padding-top:20px;border-top:1px solid var(--line);color:#d5dcf2}.todo b{display:block;margin-bottom:8px;color:var(--ink);font-weight:600;font-size:21px;letter-spacing:-.02em}.todo b::before{content:counter(n) ". ";color:var(--gold)}
+
 dl{margin:clamp(40px,5vw,76px) 0 0}dl div{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:6px 6vw;padding:clamp(18px,2.2vw,32px) 0;border-top:1px solid var(--line);align-items:baseline;transition:padding .35s,background .35s}dl div:hover{padding-left:18px;background:linear-gradient(90deg,#ff5c7c2e,#ff5c7c00)}
 dt{font-weight:600;font-size:clamp(26px,3.3vw,50px);letter-spacing:-.035em;line-height:1.08}dd{margin:0;color:#d5dcf2}
 
@@ -82,8 +90,10 @@ input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:48px
 #plot{display:block;width:100%;height:clamp(350px,44vw,600px)}#plot text{fill:#adb9d8;font:14px "Inter Tight",Arial,sans-serif}#plot circle{cursor:pointer}
 .stat+.stat{margin-top:40px;padding-top:36px;border-top:1px solid var(--line)}
 
+/* The night gets lighter towards the end, until the sun comes up behind the contact section */
+#proof{background:linear-gradient(#060a17,#0a1130)}#how{background:linear-gradient(#0a1130,#141b4a)}#about{background:linear-gradient(#141b4a,#2a2462)}#proof,#how{padding-bottom:20px}
 #about{padding-bottom:clamp(90px,12vw,190px)}#about .split{align-items:start}
-#contact{padding:clamp(110px,15vw,230px) 0 clamp(110px,15vw,220px);background:radial-gradient(120% 75% at 50% 112%,#fff1c9 0,#ffc76b 16%,#ff7f6e 36%,#a83c7d 56%,#3a2a78 74%,#060a1700 100%),#060a17;text-align:center}#contact h2{font-size:clamp(46px,8.4vw,136px)}#contact p{margin-inline:auto}#contact .lead{color:#fff;margin-top:30px}
+#contact{padding:clamp(110px,15vw,230px) 0 clamp(110px,15vw,220px);background:radial-gradient(120% 75% at 50% 112%,#fff1c9 0,#ffc76b 16%,#ff7f6e 36%,#a83c7d 56%,#4a2d7c 74%,#2a246200 100%),#2a2462;text-align:center}#contact h2{font-size:clamp(46px,8.4vw,136px)}#contact p{margin-inline:auto}#contact .lead{color:#fff;margin-top:30px}
 .mails{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:40px!important;max-width:none}.mails a{display:inline-flex;align-items:center;min-height:58px;padding:0 26px;border-radius:29px;background:#0a1024;color:#fff;font-weight:600;text-decoration:none;font-size:clamp(16px,1.500vw,20px);transition:transform .25s}.mails a:hover{transform:translateY(-3px)}
 
 #plot,footer,#legal{scroll-margin-top:84px}
@@ -91,7 +101,7 @@ footer{padding:44px 0 0}footer nav{background:none;padding:0;margin:0 0 0 -17px}
 #legal{padding:50px 0 90px}#legal h2{font-size:30px}#legal p{font-size:16px;color:#d5dcf2}
 @supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.pad .split,.pass,.case,dl div,.stat,.guess{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 70%}@keyframes rise{from{transform:translateY(70px)}to{transform:none}}}}
 @media(max-width:1080px){
-.split,.two,.proof,.pass,dl div{grid-template-columns:minmax(0,1fr)}
+.split,.two,.proof,.pass,.risk,.todo,dl div{grid-template-columns:minmax(0,1fr)}
 .pass .main{border-radius:26px 26px 0 0}.pass .stub{border-radius:0 0 26px 26px;border-left:0;border-top:3px dashed #0a102466}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}
 .story .globe::after{background:linear-gradient(#060a1700 34%,#060a17e6 66%,#060a17)}
 #s1{scroll-margin-top:-50vh}.step{align-items:flex-end;padding:0 0 26px}.step>div,.step.first>div{width:100%;padding:0 20px}
@@ -99,8 +109,9 @@ footer{padding:44px 0 0}footer nav{background:none;padding:0;margin:0 0 0 -17px}
 .gl{grid-template-columns:minmax(0,1fr)}.gl>*{grid-column:auto!important;grid-row:auto!important}.gl .btn{justify-self:start}
 .mk svg{width:52px;height:52px;left:-26px;top:99px}}
 @media(max-width:640px){header{flex-wrap:nowrap}nav{padding:3px}nav a{padding:0 10px;font-size:15px}header nav a:nth-child(2),header nav a:nth-child(4){display:none}.logo{font-size:21px;gap:8px}.logo svg{height:30px}
-.chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding:0 20px 4px;scrollbar-width:none}.chips button{flex:none}
+.pick input,.pick select{font-size:17px;height:54px;padding:0 14px}.shares{gap:7px 12px;margin-top:14px}#hr p{line-height:1.45;margin-top:14px}#rk{margin-inline:0;padding:0;gap:6px;overflow:visible}#rk button{flex:1;min-width:0;padding:0}
+.steps .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding:0 20px 4px;scrollbar-width:none}.chips button{flex:none}
 .head,.row{grid-template-columns:minmax(0,12fr) minmax(0,7fr) 66px;gap:7px}.board{padding:12px 5px 8px}.fl{gap:1px}.fl b{font-size:clamp(14px,3.7vw,17px);height:34px;border-radius:3px}.tag{font-size:14px}
 .btn{padding:0 22px;font-size:17px}.fromto{grid-template-columns:1fr auto}.fromto svg{grid-column:1/-1;grid-row:2}.mark.me span{font-size:16px}.mark span{font-size:14px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mk,.hist i,.btn,dl div{transition:none}.mark.me i::before,.mark.me i::after{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mk,.hist i,.btn,dl div,.shares b,.fleet svg{transition:none}.mark.me i::before,.mark.me i::after{animation:none}}
 @media(max-width:380px){header{padding-inline:14px}nav a{padding:0 8px;font-size:14px}.logo{font-size:19px}.acts .btn{padding:0 17px;font-size:16px}}
