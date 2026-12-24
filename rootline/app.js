@@ -50,11 +50,23 @@ const homeShow = () => { homeCalc(); const d = M.d[home.i], n = d[ix(home.c)], [
   $('ht').textContent = `${f(n)} ${n === 1 ? 'citizen' : 'citizens'} of ${cn} ${n === 1 ? 'lives' : 'live'} here. The nearest airport is ${a[1]}, ${Math.round(dist)} km away. ${s ? `It had flights to ${cn} in 2024.` : nu ? `It has added flights to ${cn} since 2024.` : `It had no regular flights to ${cn} in 2024${['TR', 'BG', 'MA'].includes(home.c) ? ', holiday routes aside' : ''}.`} ${first[0] === a[0] ? 'The model spreads travellers like this:' : `The model sends the largest share to ${A[first[0]][1]}, ${Math.round(D[first[0]][home.i])} km away:`}`;
   $('hb').innerHTML = home.top.map(([k, v]) => `<span>${A[k][1]}</span><i><b style="width:${v * 100}%"></b></i><span>${Math.round(v * 100)}%</span>`).join('');
   if (scene === 'home') { homeMap(); sky.look(VIEW.home(), 1800); } };
-$('hds').innerHTML = [...NAME].sort((a, b) => a.localeCompare(b, 'de')).map(n => `<option value="${n}">`).join(''); $('hc').innerHTML = C.map(c => `<option value="${c}">${N[c][0]}</option>`).join('');
-const hd = $('hd'), flat = s => s.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').trim(); hd.value = NAME[home.i];
-const find = t => { const x = flat(t), F = NAME.map(flat); return !x ? -1 : [n => n === x, n => n === x + ' (city)', n => n.startsWith(x), n => n.includes(x)].reduce((r, g) => r >= 0 ? r : F.findIndex(g), -1); };
-hd.addEventListener('focus', () => { hd.value = ''; }); hd.addEventListener('input', () => { const i = NAME.indexOf(hd.value); if (i >= 0) { home.i = i; homeShow(); } });
-const settle = () => { const i = find(hd.value); if (i >= 0) home.i = i; hd.value = NAME[home.i]; homeShow(); }; hd.addEventListener('blur', settle); hd.addEventListener('keydown', e => { if (e.key === 'Enter') hd.blur(); });
+$('hc').innerHTML = C.map(c => `<option value="${c}">${N[c][0]}</option>`).join('');
+// District field: a list of all districts that narrows down while you type
+const flat = s => s.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').trim(), FLAT = NAME.map(flat), ABC = NAME.map((n, i) => i).sort((a, b) => NAME[a].localeCompare(NAME[b], 'de'));
+const ALIAS = { munich: 'muenchen', cologne: 'koeln', nuremberg: 'nuernberg', hanover: 'hannover' };
+const match = t => { const x = ALIAS[flat(t)] || flat(t), W = x.split(/\s+/); if (!x) return ABC; const rank = n => n === x || n === x + ' (city)' ? 0 : n.startsWith(x) ? 1 : n.split(/[\s\-/(]+/).some(w => w.startsWith(x)) ? 2 : W.every(w => n.includes(w)) ? 3 : 9; return ABC.map(i => [rank(FLAT[i]), i]).filter(r => r[0] < 9).sort((a, b) => a[0] - b[0]).map(r => r[1]); };
+const hd = $('hd'), hl = $('hds'); let act = -1; hd.value = NAME[home.i];
+const mark = k => { act = k; [...hl.children].forEach((li, i) => li.classList.toggle('act', i === k)); const li = hl.children[k]; if (!li?.id) { hd.removeAttribute('aria-activedescendant'); return; } hd.setAttribute('aria-activedescendant', li.id); if (li.offsetTop < hl.scrollTop || li.offsetTop + li.offsetHeight > hl.scrollTop + hl.clientHeight) hl.scrollTop = li.offsetTop - hl.clientHeight / 3; };
+const fill = t => { const R = match(t); hl.innerHTML = R.length ? R.map(i => `<li role="option" id="hd${i}" data-i="${i}" aria-selected="${i === home.i}">${NAME[i]}</li>`).join('') : '<li class="none">No district with that name</li>'; hl.scrollTop = 0; hl.hidden = false; hd.setAttribute('aria-expanded', 'true'); mark(t ? 0 : R.indexOf(home.i)); };
+const shut = () => { hl.hidden = true; hd.setAttribute('aria-expanded', 'false'); hd.removeAttribute('aria-activedescendant'); hd.value = NAME[home.i]; };
+const choice = i => { home.i = +i; shut(); homeShow(); };
+// On a phone the keyboard covers the lower half, so move the page up until the list can be seen
+const room = () => setTimeout(() => { if (hl.hidden) return; const v = window.visualViewport, d = hl.getBoundingClientRect().bottom + 12 - (v ? v.height + v.offsetTop : innerHeight), top = hd.getBoundingClientRect().top - 90; if (d > 0 && top > 0) scrollBy({ top: Math.min(d, top), behavior: still ? 'instant' : 'smooth' }); }, 350);
+const open = () => { fill(''); hd.select(); room(); };
+hd.addEventListener('focus', open); hd.addEventListener('click', () => { if (hl.hidden) open(); }); hd.addEventListener('input', () => fill(hd.value));
+hd.addEventListener('blur', () => { const t = hd.value; if (!hl.hidden && t.trim() && t !== NAME[home.i]) { const i = match(t)[0]; if (i >= 0) return choice(i); } shut(); });
+hd.addEventListener('keydown', e => { const n = hl.querySelectorAll('[data-i]').length, k = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (k) { e.preventDefault(); if (hl.hidden) fill(''); else if (n) mark((act + k + n) % n); } else if (e.key === 'Enter' && !hl.hidden) { e.preventDefault(); const li = hl.children[act]; if (li?.dataset.i) choice(li.dataset.i); } else if (e.key === 'Escape') shut(); });
+hl.addEventListener('mousedown', e => e.preventDefault()); hl.addEventListener('click', e => { const li = e.target.closest('[data-i]'); if (li) choice(li.dataset.i); });
 $('hc').addEventListener('change', e => { home.c = e.target.value; homeShow(); });
 const stage = (s, ms) => { const key = s === 'open' && !opened ? 'shut' : s; if (key === scene) return; const was = scene; scene = key; const v = key === 'shut' ? 'today' : key;
   sky.to = { traffic: +(v === 'traffic'), people: +(v === 'people'), flow: +(v === 'home' || v === 'today' || v === 'open') };
