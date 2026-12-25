@@ -20,6 +20,8 @@ const flow = (a, c) => { const T = Math.exp(M.p[G[c] ?? 1]), L = Math.exp(M.p[4]
   return M.d.map((d, i) => { let den = O, w = 0; for (const k in s) { const v = s[k][0] ** M.p[6] * Math.exp(-D[k][i] / L); den += v; if (k === a) w = v; } return 2 * T * d[ix(c)] * m * w / den; }); };
 // Share of a new route's passengers who fly from another airport today, not people who would otherwise stay at home
 const rival = (a, c) => { const L = Math.exp(M.p[4]), O = Math.exp(M.p[5]), s = M.sup[c]; let all = 0, extra = 0; M.d.forEach((d, i) => { let den = O; for (const k in s) if (k !== a) den += s[k][0] ** M.p[6] * Math.exp(-D[k][i] / L); const w = Math.exp(-D[a][i] / L), n = d[ix(c)]; all += n * w / (den + w); extra += n * (O / den - O / (den + w)); }); return 1 - extra / all; };
+// Which airports a new route's passengers use now, as shares
+const leak = (a, c) => { const L = Math.exp(M.p[4]), O = Math.exp(M.p[5]), s = M.sup[c], r = {}; M.d.forEach((d, i) => { const w = {}; let den = O; for (const k in s) if (k !== a) den += w[k] = s[k][0] ** M.p[6] * Math.exp(-D[k][i] / L); const x = Math.exp(-D[a][i] / L), n = d[ix(c)] * x / (den + x); for (const k in w) r[k] = (r[k] || 0) + n * w[k] / den; }); const t = sum(Object.values(r)); return Object.entries(r).map(([k, v]) => [k, v / t]).sort((x, y) => y[1] - x[1]); };
 const tween = (el, v, fmt = rd) => { const from = el._v || 0, t0 = performance.now(); el._v = v; cancelAnimationFrame(el._r); if (still) { el.textContent = fmt(v); return; } const go = t => { const u = Math.min(1, Math.max(0, (t - t0) / 1400)), e = 1 - (1 - u) ** 4; el.textContent = u < 1 ? f(from + (v - from) * e) : fmt(v); if (u < 1) el._r = requestAnimationFrame(go); }; el._r = requestAnimationFrame(go); };
 
 // If WebGL is missing, a still picture stands in and everything else keeps working
@@ -32,7 +34,7 @@ const sky = make('sky'), LINKS = []; for (const c of C) for (const a in M.sup[c]
 const FHT = flow('HHN', 'TR'); let opened = false, scene = '', com = 'TR';
 const today = () => { const s = M.sup.TR, L = Math.exp(M.p[4]), r = {}; for (const k of ['FRA', 'CGN', 'DUS', 'STR']) r[k] = []; M.d.forEach((d, i) => { let den = Math.exp(M.p[5]); const w = {}; for (const k in s) den += w[k] = s[k][0] ** M.p[6] * Math.exp(-D[k][i] / L); for (const k in r) r[k].push(D.HHN[i] <= 100 ? d[ix('TR')] * w[k] / den : 0); }); return Object.entries(r).map(([a, F]) => ({ to: ll(a), F, col: '#ffc98a' })); };
 const card = s => document.querySelector(`[data-s=${s}]>div`).offsetHeight;
-const free = s => (W, H) => wide() ? [70, W * .03, 40, W * .47] : [64, 10, Math.min(H * .66, card(s) + 30), 10];
+const free = s => (W, H) => wide() ? [70, W * .03, 40, W * .47] : [64, 10, Math.min(H * .74, card(s) + 26), 10];
 const dest = (c, pri = 1) => ({ id: 'd' + c, lat: N[c][1], lon: N[c][2], text: N[c][0], cls: 'dest', pri }), ap = (a, cls = '', text = '', pri = 0) => ({ id: a, lat: A[a][2], lon: A[a][3], text, cls, pri });
 const VIEW = {
   traffic: () => ({ box: wide() ? [-6, 34, 31, 55] : [-8, 33, 31, 55], pad: (W, H) => wide() ? [70, W * .02, 0, W * .3] : [70, 6, card('traffic') * .78, 6], tilt: 34, head: wide() ? 8 : 4 }),
@@ -109,6 +111,8 @@ const show = () => { paint(); const r = rows.find(r => r.k === st.c), F = flow(s
 const pass = () => { const r = rows.find(x => x.k === st.c && !x.s && !x.n) || rows.find(x => !x.s && !x.n), c = r.k, F = flow(st.a, c), tot = sum(F), nb = [...Object.keys(M.sup[c]), ...Object.keys(NEW).filter(k => added(k, c))].filter(k => k !== st.a).map(k => [km(...ll(st.a), ...ll(k)), k]).sort((x, y) => x[0] - y[0])[0];
   $('pa').textContent = A[st.a][1]; $('pf').textContent = st.a; $('pt').textContent = c === 'MK' ? 'N. Macedonia' : N[c][0];
   $('pd').innerHTML = [['Passengers a year', rd(tot)], ['Range', range(c, tot)], ['Flights a week', wk(tot).replace(/ flights? a week/, '').replace(/^./, x => x.toUpperCase())], ['Nearest competitor', `${A[nb[1]][1]}, ${Math.round(nb[0])} km`]].map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('');
+  $('pl').innerHTML = leak(st.a, c).slice(0, 4).map(([k, v]) => `<span>${A[k][1]}</span><i><b style="width:${v * 100}%"></b></i><span>${Math.round(v * 100)}%</span>`).join('');
+  document.querySelectorAll('#gaps button').forEach(b => b.setAttribute('aria-current', b.dataset.a === st.a && b.dataset.c === c)); $('ps').textContent = `Route case: ${A[st.a][1]} to ${N[c][0]}`; $('pu').textContent = `tasleemkhan01.github.io/rootline/#airport-${st.a}-${c}`.toLowerCase();
   const B = Array(16).fill(0); F.forEach((v, i) => { const k = D[st.a][i] / 25 | 0; if (k < 16) B[k] += v; }); const m = Math.max(...B); if ($('ph').children.length !== 16) $('ph').innerHTML = '<i></i>'.repeat(16); [...$('ph').children].forEach((x, i) => x.style.height = B[i] / m * 100 + '%'); $('pp').textContent = `Most come from ${topOf(F)}.`;
   risk = { c, tot }; riskShow(true); };
 // How often the back-test errors would still leave enough passengers for this many weekly flights
@@ -124,6 +128,11 @@ const pick = a => { st.a = a; $('ap').value = a; st.on = st.on.filter(c => !M.su
   if (!$('rows').children.length) $('rows').innerHTML = '<button class="row"><span class="fl" aria-hidden="true"></span><span class="fl" aria-hidden="true"></span><span class="tag" aria-hidden="true"></span></button>'.repeat(9);
   [...$('rows').children].forEach((b, i) => { const r = rows[i]; b.dataset.c = r.k; flap(b.children[0], r.k === 'MK' ? 'N. Macedonia' : N[r.k][0], 12, 0, i * 70); flap(b.children[1], r.n ? 'NEW' : r.v < 1e6 ? rd(r.v) : (r.v / 1e6).toFixed(2) + 'M', 7, 1, i * 70 + 120); }); show(); };
 $('rows').addEventListener('click', e => { const b = e.target.closest('.row'); if (!b) return; const c = b.dataset.c, r = rows.find(r => r.k === c); if (!r.s && !r.n) { st.on = st.on.includes(c) ? st.on.filter(x => x !== c) : [...st.on, c]; flap(b.children[1], rd(r.v), 7, 1); } st.c = c; show(); });
+// The biggest open route at each airport. Countries where the model is less accurate are left out
+const GAPS = M.ap.filter(a => !HUB.includes(a[0])).map(a => C.filter(c => !ERR[c] && !M.sup[c][a[0]] && !added(a[0], c)).map(c => [sum(flow(a[0], c)), a[0], c]).sort((x, y) => y[0] - x[0])[0]).filter(Boolean).sort((x, y) => y[0] - x[0]).slice(0, 10);
+$('gaps').innerHTML = GAPS.map(([v, a, c]) => `<li><button data-a="${a}" data-c="${c}"><b>${A[a][1]}</b><span>${N[c][0]}</span><i aria-hidden="true"><s style="width:${v / GAPS[0][0] * 100}%"></s></i><em>${rd(v)}</em></button></li>`).join('');
+$('gaps').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; change(b.dataset.a); st.c = b.dataset.c; st.on = [st.c]; show(); document.querySelector('.pass').scrollIntoView({ behavior: still ? 'instant' : 'smooth', block: 'start' }); });
+if (window === top) { $('pr').hidden = false; const T = document.title; $('pr').addEventListener('click', () => { document.title = `Rootline ${A[st.a][1]} to ${N[risk.c][0]}`.replace(/\//g, '-'); print(); document.title = T; }); }
 const change = a => { st.on = []; st.c = null; pick(a); }; $('ap').addEventListener('change', e => change(e.target.value));
 const near = e => { const b = map.cv.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top; let m = 26, r = null; for (const a of M.ap) { if (HUB.includes(a[0])) continue; const p = map.at(a[0]); if (!p) continue; const d = Math.hypot(p[0] - x, p[1] - y); if (d < m) { m = d; r = a[0]; } } return r; };
 $('try').addEventListener('pointermove', e => { const n = e.target === map.cv ? near(e) : null; if (n !== hov) { hov = n; map.cv.style.cursor = n ? 'pointer' : ''; marks(); } }); map.cv.addEventListener('click', e => { const n = near(e); if (n && n !== st.a) change(n); });
