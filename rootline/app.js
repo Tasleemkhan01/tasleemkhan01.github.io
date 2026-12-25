@@ -1,7 +1,7 @@
 (() => {
 const M = DATA.live, PAIRS = DATA.pairs, $ = i => document.getElementById(i);
 const f = n => Math.round(n).toLocaleString('en-GB'), rd = v => f(v < 1e4 ? Math.round(v / 100) * 100 : Math.round(v / 1000) * 1000), sum = a => a.reduce((x, y) => x + y, 0);
-const still = matchMedia('(prefers-reduced-motion:reduce)').matches, q = Math.PI / 180, PINK = '#ff5c7c';
+const still = matchMedia('(prefers-reduced-motion:reduce)').matches, q = Math.PI / 180, PINK = '#ff5c7c', ROOT = '#e58a5c';
 const C = ['PL', 'TR', 'RO', 'BG', 'XK', 'RS', 'BA', 'MK', 'MA'], ORD = ['PL', 'RO', 'BG', 'RS', 'XK', 'MK', 'BA', 'MA', 'TR'], ix = c => 3 + ORD.indexOf(c);
 const N = { PL: ['Poland', 50.9, 19.6], RO: ['Romania', 44.6, 26], BG: ['Bulgaria', 42.6, 24.6], RS: ['Serbia', 44.7, 20.4], XK: ['Kosovo', 42.6, 21], MK: ['North Macedonia', 41.4, 21.9], BA: ['Bosnia', 43.9, 18], MA: ['Morocco', 33.8, -6.4], TR: ['Turkey', 41, 29] };
 const G = { PL: 0, MA: 2, TR: 3 }, HUB = ['FRA', 'MUC'], ERR = { XK: 1.57, MK: 1.79, BA: 2.4 }, SEATS = 231 * 2 * 52 * .85;
@@ -33,12 +33,16 @@ const make = id => { try { return new Globe($(id)); } catch (e) { return none($(
 const wide = () => innerWidth > 1080;
 
 // Story
-const sky = make('sky'), LINKS = []; for (const c of C) for (const a in M.sup[c]) LINKS.push({ from: ll(a), to: to(c), w: Math.sqrt(M.sup[c][a][1] / 2e6) }); sky.traffic(LINKS);
+const sky = make('sky'), LINKS = []; for (const c of C) for (const a in M.sup[c]) LINKS.push({ a, from: ll(a), to: to(c), w: Math.sqrt(M.sup[c][a][1] / 2e6) });
 const FHT = flow('HHN', 'PL'); let opened = false, scene = '', com = 'PL';
-const near100 = 100, today = () => { const s = M.sup.PL, L = Math.exp(M.p[4]), r = {}; for (const k of ['FRA', 'DTM', 'DUS']) r[k] = []; M.d.forEach((d, i) => { let den = Math.exp(M.p[5]); const w = {}; for (const k in s) den += w[k] = s[k][0] ** M.p[6] * Math.exp(-D[k][i] / L); for (const k in r) r[k].push(D.HHN[i] <= near100 ? d[ix('PL')] * w[k] / den : 0); }); return Object.entries(r).map(([a, F]) => ({ key: 'near' + a, to: ll(a), F, col: '#ff9a5c' })); };
+const near100 = 100, today = () => { const s = M.sup.PL, L = Math.exp(M.p[4]), r = {}; for (const k of ['FRA', 'DTM']) r[k] = []; M.d.forEach((d, i) => { let den = Math.exp(M.p[5]); const w = {}; for (const k in s) den += w[k] = s[k][0] ** M.p[6] * Math.exp(-D[k][i] / L); for (const k in r) r[k].push(D.HHN[i] <= near100 ? d[ix('PL')] * w[k] / den : 0); }); return Object.entries(r).map(([a, F]) => ({ key: 'near' + a, to: ll(a), F, col: a === 'FRA' ? ROOT : '#7f9be0', hot: a === 'FRA' ? '' : '#c9d6ff' })); };
 // All nine countries together: which airport each district's passengers use today
-const forest = () => { const L = Math.exp(M.p[4]), O = Math.exp(M.p[5]), r = {}; for (const c of C) { const s = M.sup[c], g = Math.exp(M.p[G[c] ?? 1]) * M.mult[ORD.indexOf(c)]; M.d.forEach((d, i) => { let den = O; const w = {}; for (const k in s) den += w[k] = s[k][0] ** M.p[6] * Math.exp(-D[k][i] / L); for (const k in w) (r[k] ??= Array(M.d.length).fill(0))[i] += g * d[ix(c)] * w[k] / den; }); } return Object.entries(r).map(([a, F]) => ({ key: 'all' + a, to: ll(a), F, col: PINK })); };
-let woods = null; const plant = () => { woods ??= forest(); let i = 0; const go = () => { if (scene !== 'traffic') return; if (i < woods.length) { const w = woods[i++]; Roots.keep(w.key, w.F, ...w.to); requestAnimationFrame(go); } else sky.flows(woods); }; go(); };
+const forest = () => { const L = Math.exp(M.p[4]), O = Math.exp(M.p[5]), r = {}; for (const c of C) { const s = M.sup[c], g = Math.exp(M.p[G[c] ?? 1]) * M.mult[ORD.indexOf(c)]; M.d.forEach((d, i) => { let den = O; const w = {}; for (const k in s) den += w[k] = s[k][0] ** M.p[6] * Math.exp(-D[k][i] / L); for (const k in w) (r[k] ??= Array(M.d.length).fill(0))[i] += g * d[ix(c)] * w[k] / den; }); } return Object.entries(r).map(([a, F]) => ({ a, key: 'all' + a, to: ll(a), F, col: ROOT })); };
+// The opening view shows one airport at a time: its roots, then its flights, then the next airport
+const TURN = ['FRA', 'HAM', 'STR', 'DUS', 'BER', 'MUC']; let woods = null, turn = 0, timer = 0;
+const plant = () => { woods ??= forest().filter(w => TURN.includes(w.a)).sort((x, y) => TURN.indexOf(x.a) - TURN.indexOf(y.a)); const w = woods[turn % woods.length]; Roots.keep(w.key, w.F, ...w.to, .004); sky.traffic(LINKS.filter(l => l.a === w.a)); sky.flows([w]); sky.labels([ap(w.a, 'low', A[w.a][1], 20), ...(wide() ? C : ['PL', 'TR', 'MA', 'RO']).filter(c => M.sup[c][w.a]).map((c, i) => dest(c, 9 - i))]); };
+const cycle = () => { clearTimeout(timer); if (still || !sky.r) return; timer = setTimeout(() => { if (scene !== 'traffic') return; if (document.hidden) return cycle(); sky.to = { traffic: 0, people: 0, flow: 0 }; timer = setTimeout(() => { if (scene !== 'traffic') return; turn++; plant(); sky.to = { ...HERO }; cycle(); }, 1100); }, 7500); };
+const HERO = { traffic: 1, people: 0, flow: .7 };
 const card = s => document.querySelector(`[data-s=${s}]>div`).offsetHeight;
 const free = s => (W, H) => wide() ? [70, W * .03, 40, W * .47] : [64, 10, Math.min(H * .74, card(s) + 26), 10];
 const dest = (c, pri = 1) => ({ id: 'd' + c, lat: N[c][1], lon: N[c][2], text: N[c][0], cls: 'dest', pri }), ap = (a, cls = '', text = '', pri = 0) => ({ id: a, lat: A[a][2], lon: A[a][3], text, cls, pri });
@@ -77,12 +81,12 @@ hd.addEventListener('keydown', e => { const n = hl.querySelectorAll('[data-i]').
 hl.addEventListener('mousedown', e => e.preventDefault()); hl.addEventListener('click', e => { const li = e.target.closest('[data-i]'); if (li) choice(li.dataset.i); });
 $('hc').addEventListener('change', e => { home.c = e.target.value; homeShow(); });
 const stage = (s, ms) => { const key = s === 'open' && !opened ? 'shut' : s; if (key === scene) return; const was = scene; scene = key; const v = key === 'shut' ? 'today' : key;
-  sky.to = { traffic: +(v === 'traffic'), people: +(v === 'people'), flow: v === 'traffic' ? .8 : +(v === 'today' || v === 'open') };
-  if (v === 'traffic') { if (sky.r) plant(); sky.routes([]); sky.labels((wide() ? C : ['PL', 'TR', 'MA', 'RO']).map((c, i) => dest(c, 9 - i))); }
+  sky.to = v === 'traffic' ? { ...HERO } : { traffic: 0, people: +(v === 'people'), flow: +(v === 'today' || v === 'open') }; clearTimeout(timer); sky.fine = v === 'traffic';
+  if (v === 'traffic') { sky.routes([]); if (sky.r) plant(); cycle(); }
   if (v === 'people') { sky.routes([]); sky.labels([]); sky.people(ix(com)); }
   if (v === 'home') homeMap();
-  if (v === 'today') { sky.routes([]); if (was !== 'today' && was !== 'shut') sky.flows(today()); sky.labels([ap('HHN', 'me', 'Frankfurt-Hahn', 5), ap('FRA', 'low', 'Frankfurt', 4), ap('DTM', 'low', 'Dortmund', 3), ap('DUS', '', 'Düsseldorf', 2)]); }
-  if (v === 'open') { sky.flows([{ key: 'HHNPL', to: ll('HHN'), F: FHT, col: PINK }]); sky.routes([{ key: 'HHNPL', from: ll('HHN'), to: [50.470, 19.080] }]); sky.labels([ap('HHN', 'me', 'Frankfurt-Hahn', 5), { ...dest('PL', 4), lat: 50.470, lon: 19.080, text: 'Katowice' }]); }
+  if (v === 'today') { sky.routes([]); if (was !== 'today' && was !== 'shut') sky.flows(today()); sky.labels([ap('HHN', 'me', 'Frankfurt-Hahn', 5), ap('FRA', 'low', 'Frankfurt', 4), ap('DTM', 'low', 'Dortmund', 3)]); }
+  if (v === 'open') { sky.flows([{ key: 'HHNPL', to: ll('HHN'), F: FHT, col: ROOT }]); sky.routes([{ key: 'HHNPL', from: ll('HHN'), to: [50.470, 19.080] }]); sky.labels([ap('HHN', 'me', 'Frankfurt-Hahn', 5), { ...dest('PL', 4), lat: 50.470, lon: 19.080, text: 'Katowice' }]); }
   sky.look(VIEW[v === 'today' && s === 'open' ? 'today' : v](), ms ?? (v === 'open' ? 3400 : 2600)); };
 homeShow();
 // Open high above the Atlantic, then come down to Europe
@@ -109,7 +113,7 @@ const topOf = (F, n = 3) => { const t = F.map((v, i) => [v, i]).sort((a, b) => b
 const wk = v => { const w = v / SEATS; return w < 1 ? 'less than one flight a week' : Math.round(w) === 1 ? 'about one flight a week' : `about ${Math.round(w)} flights a week`; };
 const marks = () => map.labels([...M.ap.map(a => ap(a[0], a[0] === st.a ? 'me' : HUB.includes(a[0]) ? 'off' : '', a[0] === st.a || a[0] === hov ? a[1] : '', a[0] === st.a ? 9 : 8)), ...[...new Set([st.c, ...st.on, ...rows.filter(x => x.s || x.n).map(x => x.k)])].map(c => dest(c, c === st.c ? 7 : 1))]);
 const show = () => { paint(); const r = rows.find(r => r.k === st.c), F = flow(st.a, st.c), tot = sum(F), nm = A[st.a][1], tn = N[st.c][0];
-  map.flows([{ key: st.a + st.c, to: ll(st.a), F, col: PINK }]); map.routes([...rows.filter(x => x.s || x.n).map(x => ({ key: st.a + x.k, from: ll(st.a), to: to(x.k), old: 1 })), ...st.on.map(c => ({ key: st.a + c, from: ll(st.a), to: to(c) }))]); marks();
+  map.flows([{ key: st.a + st.c, to: ll(st.a), F, col: ROOT }]); map.routes([...rows.filter(x => x.s || x.n).map(x => ({ key: st.a + x.k, from: ll(st.a), to: to(x.k), old: 1 })), ...st.on.map(c => ({ key: st.a + c, from: ll(st.a), to: to(c) }))]); marks();
   const b = [5.500, 47, 15.300, 55.200]; if (st.on.includes(st.c) || r.s || r.n) { b[0] = Math.min(b[0], N[st.c][2] - 1); b[1] = Math.min(b[1], N[st.c][1] - 1.500); b[2] = Math.max(b[2], N[st.c][2] + 2); }
   map.look({ box: b, pad: (W, H) => wide() ? [90, W * .04, Math.min(H * .4, 390), Math.min(W * .47, 640)] : [28, 12, 30, 12], tilt: wide() ? 36 : 28, head: 4 }, 2200);
   $('what').textContent = r.s ? `${nm} had flights to ${tn} in 2024. ${rd(r.v)} people used them. The model says ${rd(tot)}.` : r.n ? `${nm} has added flights to ${tn} since the 2024 data, so this gap is already being filled. There is no full year of passenger numbers yet.` : `${tn} from ${nm}: ${rd(tot)} passengers a year (range ${range(st.c, tot)}), ${wk(tot)}. Most come from ${topOf(F)}.${st.c === 'BA' ? ' Treat this one with care: the model was too high in all four Bosnia tests.' : ''} ${before(st.a, st.c, tot)}`;

@@ -35,7 +35,7 @@ const geo = p => [p[1] / KY, p[0] / KX];
 // The same root system as a flat drawing
 const svg = (L, lat, lon, o = {}) => { const x0 = 5.6 * KX, y1 = 55.25 * KY, W = 15.2 * KX - x0, H = y1 - 47.1 * KY, X = p => (p[0] - x0).toFixed(1) + ' ' + (y1 - p[1]).toFixed(1), B = {}; const top = Math.max(...L.map(l => l.at(-1)[2]));
   for (const l of L) for (let i = 0; i < l.length - 1; i++) { const w = Math.max(0, Math.min(11, Math.round(11 * (l[i][2] / top) ** .5))); let b = B[w] ??= [], e = b.at(-1); if (e && e.l === l && e.i === i) { e.d += 'L' + X(l[i + 1]); e.i = i + 1; } else b.push({ l, i: i + 1, d: 'M' + X(l[i]) + 'L' + X(l[i + 1]) }); }
-  const a = xy(lat, lon), hue = w => { const u = w / 11, m = (x, y) => Math.round(x + (y - x) * u); return `rgb(${m(255, 255)},${m(84, 208)},${m(122, 118)})`; };
+  const a = xy(lat, lon), hue = w => { const u = w / 11, m = (x, y) => Math.round(x + (y - x) * u); return `rgb(${m(205, 255)},${m(118, 214)},${m(92, 138)})`; };
   return `<svg class="roots" viewBox="0 0 ${W.toFixed(0)} ${H.toFixed(0)}" aria-hidden="true">${o.land ? `<path class="land" d="${DATA.geo.de.map(r => 'M' + r.map(([lo, la]) => X(xy(la, lo))).join('L') + 'Z').join('')}"/>` : ''}${Object.entries(B).map(([w, b]) => `<path d="${b.map(e => e.d).join('')}" style="--c:${hue(+w)};--w:${(1.3 + w * w * .115 + w * .32).toFixed(1)}"/>`).join('')}<circle cx="${(a[0] - x0).toFixed(1)}" cy="${(y1 - a[1]).toFixed(1)}" r="13"/></svg>`; };
 window.Roots = { grow, keep, svg, geo };
 })();
