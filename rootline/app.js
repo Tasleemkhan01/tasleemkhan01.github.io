@@ -2,9 +2,9 @@
 const M = DATA.live, PAIRS = DATA.pairs, $ = i => document.getElementById(i);
 const f = n => Math.round(n).toLocaleString('en-GB'), rd = v => f(v < 1e4 ? Math.round(v / 100) * 100 : Math.round(v / 1000) * 1000), sum = a => a.reduce((x, y) => x + y, 0);
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches, q = Math.PI / 180, PINK = '#ff5c7c';
-const C = ['TR', 'PL', 'RO', 'BG', 'XK', 'RS', 'BA', 'MK', 'MA'], ORD = ['PL', 'RO', 'BG', 'RS', 'XK', 'MK', 'BA', 'MA', 'TR'], ix = c => 3 + ORD.indexOf(c);
+const C = ['PL', 'TR', 'RO', 'BG', 'XK', 'RS', 'BA', 'MK', 'MA'], ORD = ['PL', 'RO', 'BG', 'RS', 'XK', 'MK', 'BA', 'MA', 'TR'], ix = c => 3 + ORD.indexOf(c);
 const N = { PL: ['Poland', 50.9, 19.6], RO: ['Romania', 44.6, 26], BG: ['Bulgaria', 42.6, 24.6], RS: ['Serbia', 44.7, 20.4], XK: ['Kosovo', 42.6, 21], MK: ['North Macedonia', 41.4, 21.9], BA: ['Bosnia', 43.9, 18], MA: ['Morocco', 33.8, -6.4], TR: ['Turkey', 41, 29] };
-const G = { PL: 0, MA: 2, TR: 3 }, HUB = ['FRA', 'MUC'], ERR = { XK: 1.57, MK: 1.79, BA: 2.4 }, SEATS = 189 * 2 * 52 * .8;
+const G = { PL: 0, MA: 2, TR: 3 }, HUB = ['FRA', 'MUC'], ERR = { XK: 1.57, MK: 1.79, BA: 2.4 }, SEATS = 231 * 2 * 52 * .85;
 // Half of the back-tested routes carried between 0.70 and 1.55 times the prediction. Three countries were worse, so they get wider ranges
 const LOW = .7006, HIGH = 1.5503, span = (c, v) => ERR[c] ? [v / ERR[c], v * ERR[c]] : [v * LOW, v * HIGH], range = (c, v) => span(c, v).map(rd).join(' to ');
 // Countries added after the 2024 Eurostat data, from public route lists read in December 2026. Holiday airports are left out
@@ -34,21 +34,24 @@ const wide = () => innerWidth > 1080;
 
 // Story
 const sky = make('sky'), LINKS = []; for (const c of C) for (const a in M.sup[c]) LINKS.push({ from: ll(a), to: to(c), w: Math.sqrt(M.sup[c][a][1] / 2e6) }); sky.traffic(LINKS);
-const FHT = flow('HHN', 'TR'); let opened = false, scene = '', com = 'TR';
-const today = () => { const s = M.sup.TR, L = Math.exp(M.p[4]), r = {}; for (const k of ['FRA', 'CGN', 'DUS', 'STR']) r[k] = []; M.d.forEach((d, i) => { let den = Math.exp(M.p[5]); const w = {}; for (const k in s) den += w[k] = s[k][0] ** M.p[6] * Math.exp(-D[k][i] / L); for (const k in r) r[k].push(D.HHN[i] <= 100 ? d[ix('TR')] * w[k] / den : 0); }); return Object.entries(r).map(([a, F]) => ({ to: ll(a), F, col: '#ffc98a' })); };
+const FHT = flow('HHN', 'PL'); let opened = false, scene = '', com = 'PL';
+const near100 = 100, today = () => { const s = M.sup.PL, L = Math.exp(M.p[4]), r = {}; for (const k of ['FRA', 'DTM', 'DUS']) r[k] = []; M.d.forEach((d, i) => { let den = Math.exp(M.p[5]); const w = {}; for (const k in s) den += w[k] = s[k][0] ** M.p[6] * Math.exp(-D[k][i] / L); for (const k in r) r[k].push(D.HHN[i] <= near100 ? d[ix('PL')] * w[k] / den : 0); }); return Object.entries(r).map(([a, F]) => ({ key: 'near' + a, to: ll(a), F, col: '#ff9a5c' })); };
+// All nine countries together: which airport each district's passengers use today
+const forest = () => { const L = Math.exp(M.p[4]), O = Math.exp(M.p[5]), r = {}; for (const c of C) { const s = M.sup[c], g = Math.exp(M.p[G[c] ?? 1]) * M.mult[ORD.indexOf(c)]; M.d.forEach((d, i) => { let den = O; const w = {}; for (const k in s) den += w[k] = s[k][0] ** M.p[6] * Math.exp(-D[k][i] / L); for (const k in w) (r[k] ??= Array(M.d.length).fill(0))[i] += g * d[ix(c)] * w[k] / den; }); } return Object.entries(r).map(([a, F]) => ({ key: 'all' + a, to: ll(a), F, col: PINK })); };
+let woods = null; const plant = () => { woods ??= forest(); let i = 0; const go = () => { if (scene !== 'traffic') return; if (i < woods.length) { const w = woods[i++]; Roots.keep(w.key, w.F, ...w.to); requestAnimationFrame(go); } else sky.flows(woods); }; go(); };
 const card = s => document.querySelector(`[data-s=${s}]>div`).offsetHeight;
 const free = s => (W, H) => wide() ? [70, W * .03, 40, W * .47] : [64, 10, Math.min(H * .74, card(s) + 26), 10];
 const dest = (c, pri = 1) => ({ id: 'd' + c, lat: N[c][1], lon: N[c][2], text: N[c][0], cls: 'dest', pri }), ap = (a, cls = '', text = '', pri = 0) => ({ id: a, lat: A[a][2], lon: A[a][3], text, cls, pri });
 const VIEW = {
-  traffic: () => ({ box: wide() ? [-6, 34, 31, 55] : [-8, 33, 31, 55], pad: (W, H) => wide() ? [70, W * .02, 0, W * .3] : [70, 6, card('traffic') * .78, 6], tilt: 34, head: wide() ? 8 : 4 }),
+  traffic: () => ({ box: wide() ? [-6, 34, 31, 55] : [-8, 33, 31, 55], pad: (W, H) => wide() ? [70, W * .01, 0, W * .38] : [70, 6, card('traffic') * .78, 6], tilt: 34, head: wide() ? 8 : 4 }),
   people: () => ({ box: [5.800, 47.300, 15.100, 55], pad: free('people'), tilt: 52, head: -14, zoom: 1.1 }),
   home: () => { const d = M.d[home.i], P = [[d[1], d[2]], ...home.top.map(t => ll(t[0])), ...(A[home.near] ? [ll(home.near)] : [])], la = P.map(p => p[0]), lo = P.map(p => p[1]), m = .5; return { box: [Math.min(...lo) - m * 1.500, Math.min(...la) - m, Math.max(...lo) + m * 1.500, Math.max(...la) + m], pad: free('home'), tilt: 40, head: -6 }; },
-  today: () => ({ box: [5.700, 48.500, 9.900, 51.500], pad: free('today'), tilt: 44, head: 10 }),
-  open: () => ({ box: [5, 39, 31, 54], pad: free('open'), tilt: 40, head: 22, zoom: .84 })
+  today: () => ({ box: [5.900, 49, 9.700, 51.900], pad: free('today'), tilt: 44, head: 10 }),
+  open: () => ({ box: [5.500, 47.200, 20, 53.600], pad: free('open'), tilt: 46, head: 14 })
 };
 // One district: which airports its travellers use, by the same shares as the model
 const NAME = M.d.map((d, i) => { const same = M.d.filter(x => x[0] === d[0]); return d[0].replace('Regionalverband ', '') + (same.length > 1 ? same[0] === d ? ' (city)' : ' (district)' : ''); });
-const home = { i: NAME.indexOf('Koblenz'), c: 'TR', top: [], near: '' };
+const home = { i: NAME.indexOf('Koblenz'), c: 'PL', top: [], near: '' };
 const homeCalc = () => { const d = M.d[home.i], s = M.sup[home.c], L = Math.exp(M.p[4]), w = Object.keys(s).map(k => [k, s[k][0] ** M.p[6] * Math.exp(-D[k][home.i] / L)]), t = sum(w.map(x => x[1])); home.top = w.map(([k, v]) => [k, v / t]).sort((x, y) => y[1] - x[1]).slice(0, 3); home.all = ALL.map(a => [km(a[2], a[3], d[1], d[2]), a]).sort((x, y) => x[0] - y[0]); home.near = home.all[0][1][0]; };
 const homeMap = () => { const d = M.d[home.i], P = Math.round; sky.flows([]); sky.routes(home.top.map(([k]) => ({ key: home.i + k + home.c, from: [d[1], d[2]], to: ll(k) }))); sky.labels([{ id: 'home', lat: d[1], lon: d[2], text: NAME[home.i], cls: 'me', pri: 9 }, ...home.top.map(([k, v], i) => ap(k, 'low', `${A[k][1]} ${P(v * 100)}%`, 8 - i)), ...(A[home.near] && !home.top.some(t => t[0] === home.near) ? [ap(home.near, 'off', A[home.near][1], 4)] : [])]); };
 const homeShow = () => { homeCalc(); const d = M.d[home.i], n = d[ix(home.c)], [dist, a] = home.all[0], s = M.sup[home.c][a[0]], nu = added(a[0], home.c), cn = N[home.c][0], first = home.top[0];
@@ -74,12 +77,12 @@ hd.addEventListener('keydown', e => { const n = hl.querySelectorAll('[data-i]').
 hl.addEventListener('mousedown', e => e.preventDefault()); hl.addEventListener('click', e => { const li = e.target.closest('[data-i]'); if (li) choice(li.dataset.i); });
 $('hc').addEventListener('change', e => { home.c = e.target.value; homeShow(); });
 const stage = (s, ms) => { const key = s === 'open' && !opened ? 'shut' : s; if (key === scene) return; const was = scene; scene = key; const v = key === 'shut' ? 'today' : key;
-  sky.to = { traffic: +(v === 'traffic'), people: +(v === 'people'), flow: +(v === 'home' || v === 'today' || v === 'open') };
-  if (v === 'traffic') { sky.routes([]); sky.labels((wide() ? C : ['TR', 'PL', 'MA', 'RO']).map((c, i) => dest(c, 9 - i))); }
+  sky.to = { traffic: +(v === 'traffic'), people: +(v === 'people'), flow: v === 'traffic' ? .8 : +(v === 'today' || v === 'open') };
+  if (v === 'traffic') { if (sky.r) plant(); sky.routes([]); sky.labels((wide() ? C : ['PL', 'TR', 'MA', 'RO']).map((c, i) => dest(c, 9 - i))); }
   if (v === 'people') { sky.routes([]); sky.labels([]); sky.people(ix(com)); }
   if (v === 'home') homeMap();
-  if (v === 'today') { sky.routes([]); if (was !== 'today' && was !== 'shut') sky.flows(today()); sky.labels([ap('HHN', 'me', 'Frankfurt-Hahn', 5), ap('FRA', 'low', 'Frankfurt', 4), ap('CGN', '', 'Cologne/Bonn', 3), ap('DUS', '', 'Düsseldorf', 2), ap('STR', '', 'Stuttgart', 1)]); }
-  if (v === 'open') { sky.flows([{ to: ll('HHN'), F: FHT, col: PINK }]); sky.routes([{ key: 'HHNTR', from: ll('HHN'), to: to('TR') }]); sky.labels([ap('HHN', 'me', 'Frankfurt-Hahn', 5), dest('TR', 4)]); }
+  if (v === 'today') { sky.routes([]); if (was !== 'today' && was !== 'shut') sky.flows(today()); sky.labels([ap('HHN', 'me', 'Frankfurt-Hahn', 5), ap('FRA', 'low', 'Frankfurt', 4), ap('DTM', 'low', 'Dortmund', 3), ap('DUS', '', 'Düsseldorf', 2)]); }
+  if (v === 'open') { sky.flows([{ key: 'HHNPL', to: ll('HHN'), F: FHT, col: PINK }]); sky.routes([{ key: 'HHNPL', from: ll('HHN'), to: [50.470, 19.080] }]); sky.labels([ap('HHN', 'me', 'Frankfurt-Hahn', 5), { ...dest('PL', 4), lat: 50.470, lon: 19.080, text: 'Katowice' }]); }
   sky.look(VIEW[v === 'today' && s === 'open' ? 'today' : v](), ms ?? (v === 'open' ? 3400 : 2600)); };
 homeShow();
 // Open high above the Atlantic, then come down to Europe
@@ -87,9 +90,9 @@ sky.look({ box: [-75, -30, 40, 70], pad: () => [0, 0, 0, 0], tilt: 0, head: 0 },
 const seen = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting && scene) stage(e.target.dataset.s); }, { rootMargin: '-60% 0px -39% 0px' }); document.querySelectorAll('.step').forEach(s => seen.observe(s));
 $('chips').innerHTML = C.map(c => `<button data-c="${c}">${N[c][0]}</button>`).join('');
 const choose = c => { com = c; document.querySelectorAll('#chips button').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === c)); const k = ix(c), t = [...M.d].sort((a, b) => b[k] - a[k]).slice(0, 3).map(d => d[0].replace('Regionalverband ', '')); tween($('cn'), sum(M.d.map(d => d[k])), f); $('ct').textContent = `citizens of ${N[c][0]} live in Germany (Census 2022), most of them in ${t[0]}, ${t[1]} and ${t[2]}.`; if (scene === 'people') sky.people(k); };
-$('chips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) choose(b.dataset.c); }); choose('TR');
-$('ob').addEventListener('click', () => { opened = !opened; $('on').style.visibility = opened ? '' : 'hidden'; $('ob').textContent = opened ? 'Switch it off again' : 'Open Hahn to Turkey';
-  if (opened) { tween($('on'), sum(FHT)); $('ot').textContent = 'That is how many passengers a year the model expects, enough for about 4 flights a week. That is the middle estimate. The range is 47,000 to 103,000.'; } else { $('on')._v = 0; $('ot').textContent = 'One flight from Hahn to Turkey. Press the button and see who comes.'; }
+$('chips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) choose(b.dataset.c); }); choose('PL');
+$('ob').addEventListener('click', () => { opened = !opened; $('on').style.visibility = opened ? '' : 'hidden'; $('ob').textContent = opened ? 'Switch it off again' : 'Open Hahn to Poland';
+  if (opened) { tween($('on'), sum(FHT)); $('ot').textContent = 'That is how many passengers a year the model expects, enough for about 2 flights a week. That is the middle estimate. The range is 29,000 to 65,000.'; } else { $('on')._v = 0; $('ot').textContent = 'One flight from Hahn to Poland. Press the button and watch the roots grow back.'; }
   stage('open'); });
 
 const PL = c => `<svg viewBox="-12 -10 24 20"><path fill="${c}" d="M10.500 0L9.200 1.100 6 1.400 2.300 1.500-2.600 8.600H-4.700L-2.600 1.500-6.200 1.200-8 3.600H-9.400L-8.600 0-9.400-3.600H-8L-6.200-1.200-2.600-1.500-4.700-8.600H-2.600L2.300-1.500 6-1.400 9.200-1.100Z"/></svg>`;
@@ -106,7 +109,7 @@ const topOf = (F, n = 3) => { const t = F.map((v, i) => [v, i]).sort((a, b) => b
 const wk = v => { const w = v / SEATS; return w < 1 ? 'less than one flight a week' : Math.round(w) === 1 ? 'about one flight a week' : `about ${Math.round(w)} flights a week`; };
 const marks = () => map.labels([...M.ap.map(a => ap(a[0], a[0] === st.a ? 'me' : HUB.includes(a[0]) ? 'off' : '', a[0] === st.a || a[0] === hov ? a[1] : '', a[0] === st.a ? 9 : 8)), ...[...new Set([st.c, ...st.on, ...rows.filter(x => x.s || x.n).map(x => x.k)])].map(c => dest(c, c === st.c ? 7 : 1))]);
 const show = () => { paint(); const r = rows.find(r => r.k === st.c), F = flow(st.a, st.c), tot = sum(F), nm = A[st.a][1], tn = N[st.c][0];
-  map.flows([{ to: ll(st.a), F, col: PINK }]); map.routes([...rows.filter(x => x.s || x.n).map(x => ({ key: st.a + x.k, from: ll(st.a), to: to(x.k), old: 1 })), ...st.on.map(c => ({ key: st.a + c, from: ll(st.a), to: to(c) }))]); marks();
+  map.flows([{ key: st.a + st.c, to: ll(st.a), F, col: PINK }]); map.routes([...rows.filter(x => x.s || x.n).map(x => ({ key: st.a + x.k, from: ll(st.a), to: to(x.k), old: 1 })), ...st.on.map(c => ({ key: st.a + c, from: ll(st.a), to: to(c) }))]); marks();
   const b = [5.500, 47, 15.300, 55.200]; if (st.on.includes(st.c) || r.s || r.n) { b[0] = Math.min(b[0], N[st.c][2] - 1); b[1] = Math.min(b[1], N[st.c][1] - 1.500); b[2] = Math.max(b[2], N[st.c][2] + 2); }
   map.look({ box: b, pad: (W, H) => wide() ? [90, W * .04, Math.min(H * .4, 390), Math.min(W * .47, 640)] : [28, 12, 30, 12], tilt: wide() ? 36 : 28, head: 4 }, 2200);
   $('what').textContent = r.s ? `${nm} had flights to ${tn} in 2024. ${rd(r.v)} people used them. The model says ${rd(tot)}.` : r.n ? `${nm} has added flights to ${tn} since the 2024 data, so this gap is already being filled. There is no full year of passenger numbers yet.` : `${tn} from ${nm}: ${rd(tot)} passengers a year (range ${range(st.c, tot)}), ${wk(tot)}. Most come from ${topOf(F)}.${st.c === 'BA' ? ' Treat this one with care: the model was too high in all four Bosnia tests.' : ''} ${before(st.a, st.c, tot)}`;
@@ -116,7 +119,7 @@ const pass = () => { const r = rows.find(x => x.k === st.c && !x.s && !x.n) || r
   $('pd').innerHTML = [['Passengers a year', rd(tot)], ['Range', range(c, tot)], ['Flights a week', wk(tot).replace(/ flights? a week/, '').replace(/^./, x => x.toUpperCase())], ['Nearest competitor', `${A[nb[1]][1]}, ${Math.round(nb[0])} km`]].map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('');
   $('pb').textContent = before(st.a, c, tot); $('pl').innerHTML = leak(st.a, c).slice(0, 4).map(([k, v]) => `<span>${A[k][1]}</span><i><b style="width:${v * 100}%"></b></i><span>${Math.round(v * 100)}%</span>`).join('');
   document.querySelectorAll('#gaps button').forEach(b => b.setAttribute('aria-current', b.dataset.a === st.a && b.dataset.c === c)); $('ps').textContent = `Route case: ${A[st.a][1]} to ${N[c][0]}`; $('pu').textContent = `tasleemkhan01.github.io/rootline/#airport-${st.a}-${c}`.toLowerCase();
-  const B = Array(16).fill(0); F.forEach((v, i) => { const k = D[st.a][i] / 25 | 0; if (k < 16) B[k] += v; }); const m = Math.max(...B); if ($('ph').children.length !== 16) $('ph').innerHTML = '<i></i>'.repeat(16); [...$('ph').children].forEach((x, i) => x.style.height = B[i] / m * 100 + '%'); $('pp').textContent = `Most come from ${topOf(F)}.`;
+  $('ph').innerHTML = Roots.svg(Roots.keep(st.a + c, F, ...ll(st.a)), ...ll(st.a), { land: 1 }); $('pp').textContent = `Most come from ${topOf(F)}.`;
   risk = { c, tot }; riskShow(true); };
 // How often the back-test errors would still leave enough passengers for this many weekly flights
 let risk = null; const RATIO = PAIRS.map(p => p[2] / p[3]);
@@ -127,13 +130,15 @@ const riskShow = fresh => { const { c, tot } = risk, tn = N[c][0], hit = n => RA
   $('ask').href = `mailto:taslim_khan@uni-koblenz.de?subject=${encodeURIComponent(`Rootline: ${A[st.a][1]} to ${tn}`)}&body=${encodeURIComponent(`Hello Taslim,\n\nI looked at ${A[st.a][1]} to ${tn} on your website.\n\n`)}`; };
 $('rk').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.wk = +b.dataset.n; riskShow(); $('rk').querySelector('[aria-pressed=true]').focus({ preventScroll: true }); });
 const pick = a => { st.a = a; $('ap').value = a; st.on = st.on.filter(c => !M.sup[c][a] && !added(a, c));
-  rows = C.map(k => { const s = M.sup[k][a]; return { k, s, n: !s && added(a, k), v: s ? s[1] : sum(flow(a, k)) }; }).sort((x, y) => (x.n ? 2 : +!!x.s) - (y.n ? 2 : +!!y.s) || y.v - x.v); if (!rows.some(r => r.k === st.c && !r.s && !r.n)) st.c = rows[0].k;
+  rows = C.map(k => { const s = M.sup[k][a]; return { k, s, n: !s && added(a, k), v: s ? s[1] : sum(flow(a, k)) }; }).sort((x, y) => (x.n ? 2 : +!!x.s) - (y.n ? 2 : +!!y.s) || (!x.s && !x.n && !!PAST[a + y.k] - !!PAST[a + x.k]) || y.v - x.v); if (!rows.some(r => r.k === st.c && !r.s && !r.n)) st.c = rows[0].k;
   if (!$('rows').children.length) $('rows').innerHTML = '<button class="row"><span class="fl" aria-hidden="true"></span><span class="fl" aria-hidden="true"></span><span class="tag" aria-hidden="true"></span></button>'.repeat(9);
   [...$('rows').children].forEach((b, i) => { const r = rows[i]; b.dataset.c = r.k; flap(b.children[0], r.k === 'MK' ? 'N. Macedonia' : N[r.k][0], 12, 0, i * 70); flap(b.children[1], r.n ? 'NEW' : r.v < 1e6 ? rd(r.v) : (r.v / 1e6).toFixed(2) + 'M', 7, 1, i * 70 + 120); }); show(); };
 $('rows').addEventListener('click', e => { const b = e.target.closest('.row'); if (!b) return; const c = b.dataset.c, r = rows.find(r => r.k === c); if (!r.s && !r.n) { st.on = st.on.includes(c) ? st.on.filter(x => x !== c) : [...st.on, c]; flap(b.children[1], rd(r.v), 7, 1); } st.c = c; show(); });
 // Routes flown before: the largest first. Countries where the model is less accurate are left out
+const rootPrint = (a, c, o) => Roots.svg(Roots.keep(a + c, flow(a, c), ...ll(a)), ...ll(a), o);
 const GAPS = Object.entries(PAST).map(([k, p]) => ({ a: k.slice(0, 3), c: k.slice(3), v: p[0], y: p[1], t: p[2] })).filter(g => !ERR[g.c] && g.v >= 3e4 && A[g.a] && !M.sup[g.c][g.a] && !added(g.a, g.c)).sort((x, y) => y.v - x.v), GM = GAPS.map(g => sum(flow(g.a, g.c))), GT = Math.max(...GM, ...GAPS.map(g => g.v));
-$('gaps').innerHTML = GAPS.map((g, i) => `<li><button data-a="${g.a}" data-c="${g.c}"><b>${A[g.a][1]}</b><span>${N[g.c][0]}<small>${g.t}</small></span><i aria-hidden="true"><s style="width:${g.v / GT * 100}%"></s><u style="width:${GM[i] / GT * 100}%"></u></i><em>${rd(g.v)}<small>in ${g.y}</small></em><em class="m">${rd(GM[i])}<small>model now</small></em></button></li>`).join('');
+$('gaps').innerHTML = GAPS.map((g, i) => `<li><button data-a="${g.a}" data-c="${g.c}"><span class="rp"></span><b>${A[g.a][1].replace("/", "/<wbr>")}</b><span>${N[g.c][0]}<small>${g.t}</small></span><i aria-hidden="true"><s style="width:${g.v / GT * 100}%"></s><u style="width:${GM[i] / GT * 100}%"></u></i><em>${rd(g.v)}<small>in ${g.y}</small></em><em class="m">${rd(GM[i])}<small>model now</small></em></button></li>`).join('');
+const sow = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; sow.unobserve(e.target); const b = e.target; b.querySelector('.rp').innerHTML = rootPrint(b.dataset.a, b.dataset.c, { land: 1 }); }), { rootMargin: '300px' }); document.querySelectorAll('#gaps button').forEach(b => sow.observe(b));
 $('gaps').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; change(b.dataset.a); st.c = b.dataset.c; st.on = [st.c]; show(); document.querySelector('.pass').scrollIntoView({ behavior: still ? 'instant' : 'smooth', block: 'start' }); });
 if (window === top) { $('pr').hidden = false; const T = document.title; $('pr').addEventListener('click', () => { document.title = `Rootline ${A[st.a][1]} to ${N[risk.c][0]}`.replace(/\//g, '-'); print(); document.title = T; }); }
 const change = a => { st.on = []; st.c = null; pick(a); }; $('ap').addEventListener('change', e => change(e.target.value));
@@ -146,7 +151,22 @@ if (/github\.io$/.test(location.hostname)) { $('cl').hidden = false; $('cl').add
 
 // Hahn case
 const L = ['Within 50 km', '50 to 100 km', '100 to 150 km', 'Beyond 150 km'], O = [1, .72, .46, .25];
-$('cases').innerHTML = [['Turkey', '#ff5c7c', '67,000', '47,000 to 103,000', 'four', [3705, 20700, 26037, 16204]], ['Poland', '#ffc76b', '42,000', '29,000 to 65,000', 'three', [4871, 10349, 13350, 13121]]].map(([n, c, v, r, w, d]) => { const s = sum(d); return `<div class="case" style="--c:${c}"><h3>${n}</h3><div class="num" style="background:none;color:${c}">${v}</div><p>passengers a year in both directions, enough for about ${w} flights a week. Range ${r}.</p><div class="bar" aria-hidden="true">${d.map((x, i) => `<i style="width:${x / s * 100}%;background:${c};opacity:${O[i]}"></i>`).join('')}</div><div class="key">${d.map((x, i) => `<span style="--o:${O[i]}">${L[i]}</span><span>${f(Math.round(x / 100) * 100)}</span>`).join('')}</div></div>`; }).join('');
+$('cases').innerHTML = [['Poland', '#ffc76b', '42,000', '29,000 to 65,000', 'two', [4871, 10349, 13350, 13121]], ['Turkey', '#ff5c7c', '67,000', '47,000 to 103,000', 'three', [3705, 20700, 26037, 16204]]].map(([n, c, v, r, w, d]) => { const s = sum(d); return `<div class="case" style="--c:${c}"><h3>${n}</h3><div class="num" style="background:none;color:${c}">${v}</div><p>passengers a year in both directions, enough for about ${w} flights a week. Range ${r}.</p><div class="bar" aria-hidden="true">${d.map((x, i) => `<i style="width:${x / s * 100}%;background:${c};opacity:${O[i]}"></i>`).join('')}</div><div class="key">${d.map((x, i) => `<span style="--o:${O[i]}">${L[i]}</span><span>${f(Math.round(x / 100) * 100)}</span>`).join('')}</div></div>`; }).join('');
+
+// Passengers between Hahn and Poland, both directions, from Eurostat avia_par_de. 2018 covers January to October
+const PLY = { 2005: [77871, 'Katowice and Warsaw'], 2006: [148359, 'Gdańsk, Katowice and Warsaw'], 2007: [209435, 'Gdańsk, Katowice, Wrocław, Warsaw and Kraków'], 2008: [133650, 'Gdańsk, Katowice and Wrocław'], 2009: [125394, 'Gdańsk, Katowice and Wrocław'], 2010: [125612, 'Gdańsk, Katowice and Wrocław'], 2011: [44113, 'Katowice. In March, Ryanair dropped Gdańsk and Wrocław and blamed the new €8 ticket tax.'], 2012: [41520, 'Katowice'], 2013: [66020, 'Katowice and Warsaw'], 2014: [30472, 'Katowice'], 2015: [52370, 'Katowice and Gdańsk'], 2016: [65365, 'Katowice and Gdańsk'], 2017: [74873, 'Katowice and Gdańsk'], 2018: [33927, 'Katowice, until October. Wizz Air left and I found no published reason. Gdańsk had ended in March.'] };
+const YEARS = Array.from({ length: 20 }, (_, i) => 2005 + i); let yr = 2007, ran = 0;
+$('hy').innerHTML = YEARS.map(y => `<button data-y="${y}" aria-label="${y}: ${PLY[y] ? f(PLY[y][0]) : 'none'}"><i style="height:${PLY[y] ? PLY[y][0] / 209435 * 100 : 0}%"></i><span>${y % 5 && y !== 2018 ? '' : y}</span></button>`).join('');
+$('hp').innerHTML = rootPrint('HHN', 'PL', { land: 1 });
+const year = y => { yr = y; const p = PLY[y]; $('hp').style.setProperty('--k', p ? Math.sqrt(p[0] / 209435) * 1.25 : 0); $('hp').classList.toggle('dead', !p); $('hn').textContent = y; $('hv').textContent = p ? f(p[0]) : '0'; $('hs').textContent = p ? 'passengers. ' + p[1].replace(/[^.]$/, '$&.') : 'passengers in the counts. The community is still there, the flights are not.'; $('hy').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.y === y)); };
+year(2007); const stop = () => { clearInterval(ran); ran = -1; };
+$('hy').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { stop(); year(+b.dataset.y); } }); $('hy').addEventListener('pointerover', e => { const b = e.target.closest('button'); if (b && e.pointerType === 'mouse') { stop(); year(+b.dataset.y); } });
+if (!still) new IntersectionObserver((e, o) => { if (!e.at(-1).isIntersecting || ran) return; o.disconnect(); let y = 2005; year(y); ran = setInterval(() => { if (y >= 2020) { stop(); return; } year(++y); }, 620); }, { threshold: .5 }).observe($('hy'));
+
+// Would Katowice pay? Wizz Air's cost per seat, year to March 2026, scaled to 842 km in two published ways, plus the ticket tax
+const KM = 842, CENT = .0476, STAGE = 1717, SEATC = [CENT * STAGE * (KM + 722) / (STAGE + 722), CENT * STAGE * Math.sqrt(KM / STAGE)], YS = 2 * 52 * 2 * 231, TICKET = 118;
+const cost = () => { const p = +$('kp').value, [a, b] = SEATC.map(s => Math.round(2 * s * YS / p + 13.030)), x = a - TICKET, y = b - TICKET, m = (x + y) / 2; $('kv').textContent = f(p); $('kf').textContent = Math.round(p / YS * 100) + '%'; $('kn').textContent = `€${a} to €${b}`; $('kx').textContent = y <= 0 ? 'nothing' : `€${Math.max(0, x)} to €${y}`; const i = m < 40 ? 0 : m < 60 ? 1 : 2; $('kt').textContent = ['This could work. Wizz Air earns about €36 from bags, seats and other extras per passenger and flight, although on longer flights.', 'This is tight. It needs strong sales of bags and seats, or higher fares.', 'This is likely a loss.'][i]; $('kc').dataset.i = i; $('kb').style.width = Math.min(100, p / YS * 100) + '%'; };
+$('kp').addEventListener('input', cost); cost(); $('kq').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { $('kp').value = b.dataset.p; cost(); } });
 
 // Guess
 const REAL = 33927, MOD = 28239, pc = v => 6 + (v - 5e3) / 95e3 * 88, gv = () => $('gv').textContent = f(+$('g').value); gv();

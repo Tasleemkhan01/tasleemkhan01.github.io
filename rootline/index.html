@@ -7,17 +7,17 @@
 <meta name="theme-color" content="#060a17">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="preload" href="inter-tight.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=c3ba3ed9">
+<link rel="stylesheet" href="style.css?v=ce9e1966">
 </head><body>
 <a class="skip" href="#try">Skip to the airport tool</a>
 <header><a class="logo" href="#top" aria-label="Rootline, back to top"><svg viewBox="0 0 64 56" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#ff5c7c"/><stop offset="1" stop-color="#ffc76b"/></linearGradient><clipPath id="lgc"><path d="M4 53L33 6Q36 2 41 2H57Q61 2 60 6L52 53Z"/></clipPath></defs><path d="M4 53L33 6Q36 2 41 2H57Q61 2 60 6L52 53Z" fill="url(#lg)"/><g clip-path="url(#lgc)" fill="none" stroke="#0a1024" stroke-width="3.6"><path d="M12 56C25 47 42 34 62 7"/><path d="M27 57C36 48 49 34 62 7"/><path d="M42 58C47 48 55 32 62 7"/></g></svg><span>Rootline</span></a>
 <nav aria-label="Main"><a href="#try">Try it</a><a href="#hahn">Hahn</a><a href="#proof">Proof</a><a href="#about">About</a><a class="cta" href="#contact">Contact</a></nav></header>
 
 <section class="story" id="top">
-<div class="globe" id="sky"><canvas role="img" aria-label="Europe at night from above. Lights show towns. Glowing lines show flights between German airports and nine countries, then where communities live, then passengers around Hahn Airport."></canvas></div>
+<div class="globe" id="sky"><canvas role="img" aria-label="Europe at night from above. Lights show towns. Glowing lines show flights between German airports and nine countries, then where communities live, then root-like lines from the districts to the airports people use."></canvas></div>
 <div class="steps">
 <div class="step first" data-s="traffic"><div><h1>They live near your airport. They fly from another one.</h1>
-<p class="lead">Many families in Germany travel hours to a big hub to fly home. Rootline shows regional airports how many of them there are, and which routes would bring them back.</p>
+<p class="lead">Many families in Germany travel hours to a big hub to fly home. Rootline shows regional airports how many of them there are, and which lost or missing routes are worth winning back.</p>
 <p class="acts"><a class="btn" href="#try">Try your airport</a><a class="btn line" href="#s1">See how it works</a></p></div></div>
 <div class="step" id="s1" data-s="people"><div><h2>Every column of light is a community</h2>
 <p>Booking data starts with tickets. I start with people: who lives where, in all 400 districts of Germany. Choose a country and watch the map change.</p>
@@ -26,11 +26,11 @@
 <div class="pick"><div><label for="hd">District</label><input id="hd" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="hds" autocomplete="off" spellcheck="false"><ul id="hds" role="listbox" aria-label="All districts" hidden></ul></div><div><label for="hc">Flying to</label><select id="hc"></select></div></div>
 <div id="hr" aria-live="polite"><p id="ht"></p><div class="shares" id="hb"></div></div>
 <p class="cap tiny">Model shares on the 2024 network. Distances are straight lines.</p></div></div>
-<div class="step" data-s="today"><div><h2>Hahn never sees them</h2>
-<p>About 108,000 Turkish citizens live within 100 km of Hahn Airport. It has no flight to Turkey.</p>
-<p>So they leave from somewhere else. My model puts 38% in Frankfurt, 27% in Cologne/Bonn, 16% in Düsseldorf and 13% in Stuttgart. Booking data counts them at those airports, so nobody at Hahn can see who they are losing.</p></div></div>
-<div class="step" data-s="open"><div><h2>Switch on one route</h2>
-<p id="ot">One flight from Hahn to Turkey. Press the button and see who comes.</p><div class="num" id="on" style="visibility:hidden">0</div><p class="acts"><button class="btn" id="ob">Open Hahn to Turkey</button></p></div></div>
+<div class="step" data-s="today"><div><h2>Hahn lost them to other airports</h2>
+<p>About 63,600 Polish citizens live within 100 km of Hahn Airport. In 2007 it carried 209,000 passengers to and from five Polish cities. The last route ended in 2018.</p>
+<p>Today their roots lead elsewhere. My model puts 85% of the trips from this area in Frankfurt and 9% in Dortmund. Booking data counts them there. It does not say which community they belong to.</p></div></div>
+<div class="step" data-s="open"><div><h2>Give one route back</h2>
+<p id="ot">One flight from Hahn to Poland. Press the button and watch the roots grow back.</p><div class="num" id="on" style="visibility:hidden">0</div><p class="acts"><button class="btn" id="ob">Open Hahn to Poland</button></p></div></div>
 </div></section>
 
 <main>
@@ -42,11 +42,11 @@
 <div class="read"><div aria-live="polite"><div class="num" id="sum">0</div><p id="sumt" class="cap"></p></div><p id="what" aria-live="polite"></p>
 <small>Open routes are middle estimates for one route to that country, worked out on the 2024 network. "Flew in 2024" is the real figure from Eurostat, and "Since 2024" marks countries added after that, from route lists I read in December 2026. Holiday airports such as Antalya and Marrakesh do not count. Frankfurt and Munich count as competitors, so you cannot pick them.</small></div></div></section>
 
-<section class="pad" id="biggest"><div class="wrap"><div class="split"><h2>Ten routes that flew before and could fly again</h2>
-<p class="lead">All of these had real passengers in at least one year since 2015, and none is flown today. That is the best evidence I can offer an airport. Pick one and the page below fills itself in.</p></div>
+<section class="pad" id="biggest"><div class="wrap"><div class="split"><h2>Ten lost routes and their root prints</h2>
+<p class="lead">A root print shows where a route's passengers live. Every line starts in a German district, lines that go the same way grow together, and thickness is passengers. No two routes have the same one. All ten flew in at least one year since 2015, and none is flown today.</p></div>
 <ol id="gaps"></ol>
 <p class="gk" aria-hidden="true"><span><s></s>Best year, counted by Eurostat</span><span><u></u>My model, on the 2024 network</span></p>
-<small>Where the two are far apart, trust the counted one. For Hanover to Poland the model says twice as many as ever flew, perhaps because many people drive. Eurostat only lists larger routes, so some years are missing. I checked in December 2026 that the routes are open. Holiday airports do not count. I left out Kosovo, Bosnia and North Macedonia, because the model is less accurate there. A route that stopped may have stopped for a good reason, such as fares or costs, so ask about that first.</small></div></section>
+<small>The prints come from my model and do not follow roads. Pick one and the page below fills itself in. Where the two numbers are far apart, trust the counted one. For Hanover to Poland the model says twice as many as ever flew, perhaps because many people drive. Eurostat only lists larger routes, so some years are missing. I checked in December 2026 that the routes are open. Holiday airports do not count. I left out Kosovo, Bosnia and North Macedonia, because the model is less accurate there. A route that stopped may have stopped for a good reason, such as fares or costs, so ask about that first.</small></div></section>
 
 <section class="pad" id="airports"><div class="wrap"><div class="split"><h2>The page you put in front of the airline</h2>
 <p class="lead">An airline wants to know three things: how many people, how sure you are, and who else flies there. This one is filled in for the airport and route you just chose.</p></div>
@@ -54,22 +54,29 @@
 <div class="pass"><div class="main"><div class="top"><span>Route case</span><span id="pa"></span></div>
 <div class="fromto"><b id="pf"></b><svg viewBox="0 0 320 60" aria-hidden="true"><defs><linearGradient id="gr1"><stop stop-color="#ff5c7c"/><stop offset="1" stop-color="#ffc76b"/></linearGradient></defs><path d="M4 50Q160-26 316 50" fill="none" stroke="url(#gr1)" stroke-width="3" stroke-dasharray="1 8" stroke-linecap="round"/><path transform="translate(160 12) scale(1.500)" fill="#101a30" d="M10.500 0L9.200 1.100 6 1.400 2.300 1.500-2.600 8.600H-4.700L-2.600 1.500-6.200 1.200-8 3.600H-9.400L-8.600 0-9.400-3.600H-8L-6.200-1.200-2.600-1.500-4.700-8.600H-2.600L2.300-1.500 6-1.400 9.200-1.100Z"/></svg><b id="pt"></b></div>
 <div class="facts" id="pd"></div><p class="pb" id="pb"></p><p class="lh">Airports these passengers use now, by the model</p><div class="shares" id="pl"></div></div>
-<div class="stub"><div class="top"><span>Where they live</span></div><p style="margin-top:0">Passengers by distance from the airport</p><div class="hist" id="ph" aria-hidden="true"></div><div class="ax"><span>0 km</span><span>200</span><span>400</span></div><p id="pp"></p></div></div>
+<div class="stub"><div class="top"><span>Where they live</span></div><div id="ph"></div><p id="pp"></p></div></div>
 <div class="risk"><div><h3 id="rh">How many flights a week would you start with?</h3><div class="chips" id="rk" role="group" aria-labelledby="rh"></div><p id="rt" aria-live="polite"></p></div><div><div class="fleet" id="rf" aria-hidden="true"></div><p class="cap tiny">Each plane is one of the 64 back-tests. Every test used a route that already existed, so a brand new route may do worse.</p></div></div>
 <p class="acts"><a class="btn" id="ask" href="mailto:taslim_khan@uni-koblenz.de">Ask me about this route</a><button class="btn line" id="cl" hidden>Copy link to this route</button><button class="btn line" id="pr" hidden>Print or save as PDF</button></p>
 <div class="sheet foot"><p>These are model estimates, not a promise. They come from public data: Census 2022, Mikrozensus and Eurostat, on the 2024 network. In the back-test, half of the real figures fell inside ranges like this one and half fell outside. A route decision also needs fares, costs and booking data.</p><p>Taslim Khan, taslim_khan@uni-koblenz.de<br><span id="pu"></span></p></div>
 </div></section>
 
-<section class="pad" id="hahn"><div class="wrap"><div class="split"><h2>Hahn could win back five to seven flights a week</h2>
-<p class="lead">Turkish nationals are the largest foreign group in Rhineland-Palatinate (62,650 at the end of 2024). Polish nationals are the fifth largest (43,220). Hahn is in the same state and flies to neither country. For both together, the low ends of my ranges add up to about five flights and the middle estimates to seven. The high ends reach eleven, but I would plan with five until someone has checked fares.</p></div>
+<section class="pad" id="hahn"><div class="wrap"><div class="split"><h2>Hahn flew to five Polish cities. It could win one back.</h2>
+<p class="lead">This demand was never a secret. Hahn had flights to Poland every year from 2005 to 2018. Then the airlines left, and the community stayed. So the question is not whether people want to fly, but which route is worth taking back to an airline.</p></div>
+<div class="past"><div class="rp" id="hp"></div><div><div class="hh"><b id="hn"></b><div class="num" id="hv"></div></div><p id="hs" class="cap"></p><div id="hy" role="group" aria-label="Passengers between Hahn and Poland by year"></div>
+<p class="cap tiny">Touch a year. Passengers in both directions, counted by Eurostat, which can miss small routes. The root print uses today's communities, and only its thickness follows the counted passengers.</p></div></div>
+<h3 class="next">What the model expects today, for one new route</h3>
 <div class="two" id="cases"></div>
-<div class="two text"><p>Most of these passengers live more than 50 km away: for Turkey mainly around Saarbrücken, Frankfurt and Mannheim, for Poland around Cologne and Aachen. Nearly all of them already fly from bigger airports. Hahn would be winning back local travellers, not creating new trips, so price and flight times would matter a lot.</p>
-<p>I would check Katowice in Poland first. Wizz Air carried about 39,000 passengers there from Hahn in 2017 and filled 85% of the seats, then dropped the route in 2018. Empty seats do not explain that, so the first question is what does. With Gdańsk, Hahn had about 75,000 passengers to Poland that year, more than my estimate for today. Katowice is the capital of Silesia. In <a href="https://bibliotekanauki.pl/articles/55993712.pdf">a Polish study of permanent moves from 2019 to 2022</a>, Silesia and the neighbouring Opole region had the strongest steady pull towards Germany. For Turkey I would look at Istanbul, but more carefully. Turkish Airlines flew there from Friedrichshafen, Münster/Osnabrück and Karlsruhe/Baden-Baden, and <a href="https://www.t-online.de/leben/reisen/europa/id_100323908/turkish-airlines-stellt-diese-deutschland-fluege-ein.html">dropped all three in 2024</a>. Their best years since 2015 were 39,000 to 54,000 passengers, below my 67,000 for Hahn. Kosovo was the biggest gap in the 2024 data, but Wizz Air has since added Pristina.</p></div>
-<h3 class="next">Before calling an airline, Hahn could check three things</h3>
-<ol class="todo"><li><b>Who already comes</b>Compare my district results with parking or ticket postcodes from the Skopje, Sofia and Nador flights.</li>
-<li><b>What people want</b>Ask Polish and Turkish communities in Mainz, Koblenz, Trier and Saarbrücken which airport they use now and what they pay.</li>
-<li><b>What Frankfurt charges</b>Look at fares and spare seats from Frankfurt to Katowice and Istanbul.</li></ol>
-<small>Flights are weekly round trips with a 189-seat Boeing 737, 80% full. The model works by country, so choosing Katowice or Istanbul is my own judgement. The study covers all of Germany, not the area around Hahn. In the back-test, half of the real figures fell inside ranges like these and half fell outside.</small></div></section>
+<div class="two text"><p><b>Poland is the case I would take to an airline.</b> I would start with Katowice. Wizz Air filled 85% of its seats there from Hahn in 2017 and still left in 2018, so fares or costs may have decided it. The market did not disappear: Dortmund to Katowice grew from 234,000 passengers in 2017 to 433,000 in 2024. Katowice is also the capital of Silesia. In <a href="https://bibliotekanauki.pl/articles/55993712.pdf">a Polish study of permanent moves from 2019 to 2022</a>, Silesia and the neighbouring Opole region had the strongest steady pull towards Germany.</p>
+<p><b>Turkey comes second.</b> The estimate is higher, but Frankfurt and Cologne/Bonn are strong rivals nearby. Turkish Airlines flew to Istanbul from Friedrichshafen, Münster/Osnabrück and Karlsruhe/Baden-Baden, and <a href="https://www.t-online.de/leben/reisen/europa/id_100323908/turkish-airlines-stellt-diese-deutschland-fluege-ein.html">dropped all three in 2024</a>. Their best years since 2015 were 39,000 to 54,000 passengers, below my 67,000 for Hahn. Nearly everyone on these routes already flies from a bigger airport, and most live more than 50 km from Hahn.</p></div>
+<div class="cost" id="kc"><div><h3>Would a Katowice flight pay for itself?</h3><p>Two flights a week, all year, with 231 seats. Move the slider to change how many people come.</p>
+<div class="num" id="kv"></div><label for="kp">Passengers a year</label><input type="range" id="kp" min="26000" max="46000" step="100" value="41700">
+<div class="chips" id="kq"><button data-p="29200">Low case</button><button data-p="39200">Same as 2017</button><button data-p="41700">Middle case</button></div></div>
+<div><div class="fill" aria-hidden="true"><i id="kb"></i></div><dl class="kd"><div><dt>Seats filled</dt><dd id="kf"></dd></div><div><dt>Needed per return trip</dt><dd id="kn"></dd></div><div><dt>Average ticket, Dortmund to Katowice</dt><dd>€118</dd></div><div><dt>Must come from extras</dt><dd id="kx"></dd></div></dl><p id="kt" aria-live="polite"></p></div></div>
+<h3 class="next">Before calling an airline, Hahn could find out three things</h3>
+<ol class="todo"><li><b>Why Katowice ended</b>Most seats were filled, so ask Wizz Air what was missing. Nobody has published the reason.</li>
+<li><b>Who already comes</b>Compare my district results with parking or ticket postcodes from the Skopje, Sofia and Nador flights.</li>
+<li><b>What people pay now</b>Ask Polish families in Mainz, Koblenz and Trier which airport they use and what the trip costs them.</li></ol>
+<small>Flights a week assume a plane with 231 seats, the average in Wizz Air's fleet, 85% full. The model works by country, so choosing Katowice or Istanbul is my own judgement. The study covers all of Germany, not the area around Hahn. In the back-test, half of the real figures fell inside ranges like these and half fell outside. The cost is my own calculation from Wizz Air's published accounts for the year to March 2026, adjusted for distance in two ways, plus the German ticket tax. It is not the airline's cost at Hahn. The €118 is the average offered return price on Kayak on 24 December 2026, before bags.</small></div></section>
 
 <section class="pad" id="proof"><div class="wrap"><div class="split"><h2>Don't take my word for it. Guess first.</h2>
 <p class="lead">Hahn used to fly to Katowice in Poland. How many passengers did it carry from January to October 2018, before it ended? Set your guess, then see how close the model came.</p></div>
@@ -80,7 +87,8 @@
 <div class="proof"><div><svg id="plot" role="img" aria-label="Scatter chart of predicted against actual passengers for 64 airport and country pairs"></svg><p id="read" class="cap" aria-live="polite">Touch a dot to see the pair. Pink dots are Hahn. The shaded area is within a factor of two.</p></div>
 <div><div class="stat"><div class="num">47%</div><p>Typical error. Half of the predictions were within a factor of about 1.5 of the real number, and 44 of 64 were within a factor of two.</p></div>
 <div class="stat"><div class="num">72%</div><p>Typical error when the same model is used on the 2019 network. It gets weaker when the market looks different.</p></div></div></div>
-<p class="note"><b>What this means.</b> Rootline is good at showing which routes deserve a closer look. It is not precise enough to be the only reason to open one. Frankfurt, Munich and flights to holiday resorts are left out of the test because much of that traffic is not diaspora travel.</p></div></section>
+<p class="note"><b>What this means.</b> Rootline is good at showing which routes deserve a closer look. It is not precise enough to be the only reason to open one. Frankfurt, Munich and flights to holiday resorts are left out of the test because much of that traffic is not diaspora travel.</p>
+<p class="note"><b>Does the community data really help?</b> So far only a little. I ran the same test again with every community spread evenly across Germany. The typical error was 53% instead of 47%. For the six Polish pairs the even spread was even better, 15% against 50%. Finding out which regions the families come from is my best idea for changing that.</p></div></section>
 
 <section class="pad" id="how"><div class="wrap"><h2>Five steps, all from public data</h2>
 <dl><div><dt>Count communities</dt><dd>Foreign nationals by nationality in all 400 German districts, from Census 2022.</dd></div>
@@ -88,19 +96,20 @@
 <div><dt>Share out trips</dt><dd>Airports compete for every traveller. The closer one is and the more destinations it offers, the more it wins.</dd></div>
 <div><dt>Fit to real flights</dt><dd>Trip rates come from Eurostat passenger counts on diaspora markets that already exist.</dd></div>
 <div><dt>Write the route case</dt><dd>Yearly passengers, weekly flights and the competition, ready for an airline meeting.</dd></div></dl>
-<p class="note">Airports still need booking tools such as OAG, Cirium or PaxUp for fares and competitor analysis. Rootline adds the part those tools cannot see.</p>
+<p class="note">Airports still need booking tools such as OAG, Cirium or PaxUp for fares and competitor analysis. Rootline adds who these passengers are and where they live. The product pages I read do not mention that.</p>
 <p class="note"><b>What is still missing.</b> The model works by country today. Next I want to match communities to their home regions, for example Silesia instead of Poland, add seasons, and use drive times instead of straight lines.</p></div></section>
 
 <section class="pad" id="about"><div class="wrap split"><h2>Two years as a data analyst for an airline account. Now the part booking data leaves out.</h2><div>
 <p class="lead" style="margin-top:0">I'm Taslim Khan. I study Web and Data Science (M.Sc.) at the University of Koblenz, and I am building Rootline on my own.</p>
 <p>Before that I was a data analyst at Tata Consultancy Services in Mumbai for two years, on the United Airlines account. I built SQL reports and Power BI dashboards and automated manual work with Python and UiPath. That is where I got interested in how airlines and airports decide where to fly. My B.Sc. is in Data Science and Business Analytics, from the University of Mumbai.</p>
+<p>Now I live in Rhineland-Palatinate, close to an airport that lost its flights to Poland while the Polish community stayed. I want to find out whether data can help win such routes back.</p>
 <p>Rootline is at an early stage. There is a working model and one airport case, and there are no customers yet. My next step is to sit down with route development managers and find out what they need. I plan to apply for EXIST funding.</p></div></div></section>
 
 <section id="contact"><div class="wrap"><h2>Which route would you open first?</h2>
 <p class="lead">If you work on routes at a regional airport, I would like to hear how you choose them and where your data falls short. I am happy to go through your airport's numbers with you.</p>
 <p class="mails"><a href="mailto:taslim_khan@uni-koblenz.de">taslim_khan@uni-koblenz.de</a><a href="mailto:taslimnkhan2004@gmail.com">taslimnkhan2004@gmail.com</a></p></div></section>
 </main>
-<footer><div class="wrap"><nav aria-label="Legal"><a href="#impressum">Impressum</a><a href="#privacy">Privacy</a></nav><small>Sources: Census 2022 (tables 1000A-1021 and 1000A-1023), Destatis Mikrozensus 2025, Eurostat airport passenger data (avia_par_de) for 2015 to 2024, Rhineland-Palatinate integration factsheet 2025, Hahn Airport summer 2026 schedule. Satellite city lights: NOAA VIIRS, October 2024, from the World Bank's Light Every Night (CC BY 4.0). Terrain: Mapzen Terrain Tiles, with EU-DEM (Copernicus data, funded by the European Union), SRTM and GMTED2010 (U.S. Geological Survey), ETOPO1 (NOAA), Kartverket, Environment Agency UK 2015 and offene Daten Österreichs. Towns: GeoNames (CC BY 4.0). Borders: Natural Earth. All passenger figures for new routes are model estimates.</small></div></footer>
+<footer><div class="wrap"><nav aria-label="Legal"><a href="#impressum">Impressum</a><a href="#privacy">Privacy</a></nav><small>Sources: Census 2022 (tables 1000A-1021 and 1000A-1023), Destatis Mikrozensus 2025, Eurostat airport passenger data (avia_par_de) for 2005 to 2024, Rhineland-Palatinate integration factsheet 2025, Hahn Airport summer 2026 schedule. Satellite city lights: NOAA VIIRS, October 2024, from the World Bank's Light Every Night (CC BY 4.0). Terrain: Mapzen Terrain Tiles, with EU-DEM (Copernicus data, funded by the European Union), SRTM and GMTED2010 (U.S. Geological Survey), ETOPO1 (NOAA), Kartverket, Environment Agency UK 2015 and offene Daten Österreichs. Towns: GeoNames (CC BY 4.0). Borders: Natural Earth. All passenger figures for new routes are model estimates.</small></div></footer>
 <section id="legal"><div class="wrap two">
 <div id="impressum" lang="de"><h2>Impressum</h2><p>Angaben gemäß § 5 DDG</p>
 <p>Taslim Khan<br><span id="addr">Brenderweg 106<br>56070 Koblenz</span></p>
@@ -112,5 +121,5 @@
 <p>The site is hosted on GitHub Pages by GitHub, Inc. in the USA. GitHub logs and stores visitors' IP addresses for security reasons. I rely on my legitimate interest in running a secure website (Art. 6(1)(f) GDPR). See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.</p>
 <p>If you email me, I use your address and message only to answer you (Art. 6(1)(f) GDPR) and delete them when they are no longer needed.</p>
 <p>You can ask me for access to your data, or to correct, delete or restrict it, and you can object to its use. You can also complain to a data protection authority, for example the one in Rhineland-Palatinate (Landesbeauftragter für den Datenschutz und die Informationsfreiheit Rheinland-Pfalz).</p></div></div></section>
-<script src="three.min.js?v=7b1c5d75"></script><script src="data.js?v=f3888f48"></script><script src="lights.js?v=9bc280ed"></script><script src="globe.js?v=05fa2fa1"></script><script src="app.js?v=a8c37175"></script>
+<script src="three.min.js?v=7b1c5d75"></script><script src="data.js?v=f3888f48"></script><script src="lights.js?v=9bc280ed"></script><script src="roots.js?v=318dd7e6"></script><script src="globe.js?v=72da2514"></script><script src="app.js?v=b56ab80b"></script>
 </body></html>
