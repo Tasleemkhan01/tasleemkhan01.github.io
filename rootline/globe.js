@@ -31,6 +31,11 @@ const lands = () => {
   });
   world.renderOrder = 1; near.renderOrder = 2; de.renderOrder = 3; return [world, near, de];
 };
+// The same land from real data: elevation as moonlit relief and city lights from the VIIRS satellite, baked by earth/bake.py
+const real = (box, land, light, order) => { const m = patch(box, 2, () => {}); m.material.dispose(); [land, light].forEach(t => { t.anisotropy = 8; }); m.renderOrder = order;
+  m.material = new T.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { a: { value: land }, l: { value: light }, dim: { value: 1 }, op: { value: 0 } }, vertexShader: `varying vec2 u;varying vec3 p;void main(){u=uv;p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+    fragmentShader: `uniform sampler2D a,l;uniform float dim,op;varying vec2 u;varying vec3 p;void main(){float f=pow(1.-max(0.,dot(normalize(p),normalize(cameraPosition-p))),3.2);float g=texture2D(l,u).r;vec3 c=texture2D(a,u).rgb*1.12+mix(vec3(1.,.55,.2),vec3(1.,.9,.72),smoothstep(.15,.95,g))*(g*1.25+g*g*.5)*dim+vec3(.16,.34,.95)*f*.85;vec2 e=smoothstep(vec2(0.),vec2(.12),u)*smoothstep(vec2(0.),vec2(.12),1.-u);gl_FragColor=vec4(c,e.x*e.y*op);}` }); return m; };
+const outline = () => { const m = patch([4, 46, 17, 56.500], 2048, (x, path, c, k) => { path(DATA.geo.de); x.shadowColor = '#7fa6ff'; x.shadowBlur = k * .12; x.strokeStyle = '#8fb0ffcc'; x.lineWidth = k * .014; x.stroke(); }); m.renderOrder = 4; return m; };
 const add = o => new T.ShaderMaterial({ transparent: true, depthWrite: false, blending: T.AdditiveBlending, ...o });
 
 function towns() {
@@ -74,7 +79,7 @@ class Globe {
     this.pr = Math.min(small ? 1.7 : 1.75, devicePixelRatio || 1); this.scene = new T.Scene(); this.cam = new T.PerspectiveCamera(35, 1, .5, 900);
     const S = this.scene;
     this.ball = new T.Mesh(new T.SphereGeometry(R - .12, 96, 64), new T.ShaderMaterial({ vertexShader: `varying vec3 n,p;void main(){n=normalize(position);p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`, fragmentShader: `varying vec3 n,p;void main(){vec3 v=normalize(cameraPosition-p);float f=pow(1.-max(0.,dot(n,v)),3.2);vec3 m=normalize(vec3(-.5,.75,.45));float sp=pow(max(0.,dot(n,normalize(v+m))),26.);gl_FragColor=vec4(vec3(.012,.022,.058)+vec3(.16,.34,.95)*f*.9+vec3(.07,.13,.34)*sp,1.);}` })); S.add(this.ball);
-    lands().forEach(m => S.add(m));
+    const drawn = lands(); drawn.forEach(m => S.add(m)); this.photo = []; this.realEarth(drawn);
     this.air = new T.Mesh(new T.SphereGeometry(R * 1.055, 96, 64), add({ side: T.BackSide, vertexShader: `varying vec3 n,p;void main(){n=normalize(position);p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`, fragmentShader: `varying vec3 n,p;void main(){vec3 v=normalize(p-cameraPosition);float b=length(cross(cameraPosition,v))/${R}.;float g=1.-clamp((b-1.)/.055,0.,1.);gl_FragColor=vec4(mix(vec3(.12,.3,1.),vec3(.55,.75,1.),pow(g,6.))*pow(g,3.)*.85,1.);}` })); S.add(this.air);
     const st = []; for (let i = 0; i < 1500; i++) { const v = new T.Vector3().randomDirection().multiplyScalar(700); st.push(v.x, v.y, v.z); } const sg = new T.BufferGeometry(); sg.setAttribute('position', new T.Float32BufferAttribute(st, 3)); S.add(this.stars = new T.Points(sg, new T.PointsMaterial({ color: '#b9c8ff', size: 1.4, sizeAttenuation: false, transparent: true, opacity: .6 })));
     S.add(this.towns = towns()); this.pillars();
@@ -86,6 +91,8 @@ class Globe {
     new ResizeObserver(() => { this.size(); this.kick(); }).observe(c);
     new IntersectionObserver(e => { this.vis = e.at(-1).isIntersecting; this.kick(); }).observe(c);
   }
+  // The drawn land shows first, the satellite pictures replace it once they have loaded
+  realEarth(drawn) { const L = new T.TextureLoader(), z = small || this.box.id === 'map' ? '-s' : ''; Promise.all(['land-near' + z, 'light-near' + z, 'land-de', 'light-de'].map(f => L.loadAsync(f + '.webp'))).then(([a, b, c, d]) => { this.photo = [real(NEAR, a, b, 2), real([4, 46, 17, 56.500], c, d, 3)]; const o = outline(); this.scene.add(...this.photo, o); const t0 = performance.now(), go = t => { const u = this.still ? 1 : Math.min(1, Math.max(0, (t - t0) / 900)); this.photo.forEach(m => m.material.uniforms.op.value = u); if (u < 1) requestAnimationFrame(go); else { drawn.slice(1).forEach(m => { this.scene.remove(m); m.geometry.dispose(); m.material.map.dispose(); }); this.kick(); } }; go(t0); }, () => {}); }
   size() { const W = this.W = this.cv.clientWidth, H = this.H = this.cv.clientHeight; if (!W || !H) return; this.r.setPixelRatio(this.pr); this.r.setSize(W, H, false); this.cam.aspect = W / H; if (this.view) { this.goal = this.aim(this.view); if (!this.fly) this.c = { ...this.goal }; } }
   // Fit a box of the map into the free part of the canvas
   aim({ box, pad, tilt = 0, head = 0, zoom = 1 }) { const p = pad(this.W, this.H), w = this.W - p[1] - p[3], h = this.H - p[0] - p[2], lat = (box[1] + box[3]) / 2, lon = (box[0] + box[2]) / 2, hh = (box[3] - box[1]) * q * R, ww = (box[2] - box[0]) * q * R * Math.cos(lat * q), k = 2 * Math.tan(this.cam.fov * q / 2), d = Math.max(hh * this.H / h, ww * this.H / w) / k / zoom; return { lat, lon, d, tilt, head, ox: (this.W / 2 - (p[3] + w / 2)) / this.W, oy: (this.H / 2 - (p[0] + h / 2)) / this.H }; }
@@ -110,7 +117,7 @@ class Globe {
   step(dt) { this.time += dt / 1000; const k = 1 - Math.exp(-dt / 320); for (const i in this.on) this.on[i] += (this.to[i] - this.on[i]) * k; this.px += (this.mx - this.px) * k * .3; this.py += (this.my - this.py) * k * .3; this.grow = Math.min(1, this.grow + dt / 1500); const mv = this.bars.material.uniforms.mixv; mv.value = Math.min(1, mv.value + dt / 1100);
     if (this.fly) { const y = this.fly, g = this.goal; y.t = Math.min(1, y.t + dt / y.ms); const u = y.t, e = u < .5 ? 4 * u ** 3 : 1 - (-2 * u + 2) ** 3 / 2; for (const i in g) this.c[i] = i === 'd' ? y.a.d * (g.d / y.a.d) ** e : y.a[i] + (g[i] - y.a[i]) * e; if (u >= 1) this.fly = null; }
     for (const o of this.opens) o.u = (o.u + dt / (o.old ? 9000 : 5200)) % 1; }
-  draw() { if (!this.W) return; this.place(); const H = this.H, kpx = H / (2 * Math.tan(this.cam.fov * q / 2)), tu = this.towns.material.uniforms, on = this.on, M = new T.Matrix4(); tu.k.value = kpx; tu.pr.value = this.pr; tu.t.value = this.time; tu.dim.value = 1 - .72 * Math.max(on.people, on.flow * .75); this.bars.material.uniforms.op.value = on.people; this.bars.visible = on.people > .01;
+  draw() { if (!this.W) return; this.place(); const H = this.H, kpx = H / (2 * Math.tan(this.cam.fov * q / 2)), tu = this.towns.material.uniforms, on = this.on, M = new T.Matrix4(); tu.k.value = kpx; tu.pr.value = this.pr; tu.t.value = this.time; const dim = 1 - .72 * Math.max(on.people, on.flow * .75); this.photo.forEach(m => m.material.uniforms.dim.value = dim); tu.dim.value = dim * (this.photo.length ? .3 : 1); this.bars.material.uniforms.op.value = on.people; this.bars.visible = on.people > .01;
     const set = (r, op, grow) => { const u = r.material.uniforms; if (!u?.res) return; u.res.value.set(this.W, H); u.t.value = this.time; u.op.value = op; u.grow.value = grow; };
     this.groupTraffic.visible = on.traffic > .01; this.groupTraffic.children.forEach(r => set(r, on.traffic, 1)); this.groupFlow.visible = on.flow > .01; const g = 1 - (1 - this.grow) ** 3; this.groupFlow.children.forEach(r => set(r, on.flow, g));
     if (this.fleet && on.traffic > .01) { this.tr.forEach((l, i) => { this.fit(l, null, (this.time * .09 + l.ph) % 1, 16 * on.traffic, M); this.fleet.setMatrixAt(i, M); }); this.fleet.instanceMatrix.needsUpdate = true; }
