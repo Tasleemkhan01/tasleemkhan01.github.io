@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#060a17">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="preload" href="inter-tight.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=ce9e1966">
+<link rel="stylesheet" href="style.css?v=cd8f54c5">
 </head><body>
 <a class="skip" href="#try">Skip to the airport tool</a>
 <header><a class="logo" href="#top" aria-label="Rootline, back to top"><svg viewBox="0 0 64 56" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#ff5c7c"/><stop offset="1" stop-color="#ffc76b"/></linearGradient><clipPath id="lgc"><path d="M4 53L33 6Q36 2 41 2H57Q61 2 60 6L52 53Z"/></clipPath></defs><path d="M4 53L33 6Q36 2 41 2H57Q61 2 60 6L52 53Z" fill="url(#lg)"/><g clip-path="url(#lgc)" fill="none" stroke="#0a1024" stroke-width="3.6"><path d="M12 56C25 47 42 34 62 7"/><path d="M27 57C36 48 49 34 62 7"/><path d="M42 58C47 48 55 32 62 7"/></g></svg><span>Rootline</span></a>
@@ -90,6 +90,20 @@
 <p class="note"><b>What this means.</b> Rootline is good at showing which routes deserve a closer look. It is not precise enough to be the only reason to open one. Frankfurt, Munich and flights to holiday resorts are left out of the test because much of that traffic is not diaspora travel.</p>
 <p class="note"><b>Does the community data really help?</b> So far only a little. I ran the same test again with every community spread evenly across Germany. The typical error was 53% instead of 47%. For the six Polish pairs the even spread was even better, 15% against 50%. Finding out which regions the families come from is my best idea for changing that.</p></div></section>
 
+<section class="pad" id="finder"><div class="wrap"><div class="split"><h2>A second model looks at every destination</h2>
+<p class="lead">The map above asks where families would fly. My route finder asks something else: which route do airlines usually open next at an airport like this? It uses machine learning and has learned from Eurostat data on routes all over Europe.</p></div>
+<div class="ftest"><div><h3>Tested on routes that really opened</h3><p>At 24 German regional airports, 478 routes opened in ten test years between 2012 and 2024. For each year, the finder only saw earlier data and ranked about 282 possible destinations per airport. I counted how many of the new routes were in its top 20.</p></div>
+<div class="fbars"><div class="me"><span>Route finder</span><i><b style="width:42%"></b></i><em>42%</em></div><div><span>Copying nearby airports</span><i><b style="width:25%"></b></i><em>25%</em></div><div><span>Random order</span><i><b style="width:6%"></b></i><em>6%</em></div><p class="cap">New routes found in the top 20. The most recent years, 2022 to 2024, were harder: 34% against 18% for copying nearby airports.</p></div></div>
+<h3 class="next">What it says for Hahn</h3>
+<p class="flead">I let it rank 266 destinations that had no Hahn route in the 2024 data. Katowice, the route I would look at first, comes only 86th. Pick a destination to see its place.</p>
+<div id="fs" aria-hidden="true"></div>
+<div class="fnow" aria-live="polite"><b id="fr"></b><p id="fd"></p></div>
+<div class="chips" id="fo"></div>
+<ol id="fl"></ol>
+<p class="note"><b>Why I still look at Katowice.</b> The rank shows what airlines usually do, not what families need. My case for Katowice does not come from this ranking. It rests on the flights Hahn had until 2018 and on the Polish community around the airport. An airline may well see it the way the finder does, so Hahn would need good arguments.</p>
+<p class="note"><b>What it cannot do.</b> More than half of the new routes were not in its top 20. Adding public data on communities did not measurably improve it. Pristina is on the list and in Hahn's current timetable, but the route was announced before I built the finder, so it is an example and not a prediction.</p>
+<small>The list uses data up to 2024. Eurostat leaves out routes with fewer than about 10,000 passengers a year, so some may have flown already. "Flying now" means the city is in <a href="https://www.hahn-airport.de/de/passagiere-und-besucher/fluginformationen/flugziele">Hahn's winter timetable</a> of 25 October 2026. For Bucharest that is the smaller airport, Băneasa. That timetable does not show summer routes, so check those with the airport. "Last winter" comes from <a href="https://lokalo.de/artikel/424317/ryanair-winterflugplan-flughafen-hahn-ziele-2026/">a local news report</a>. Passenger figures here are for one city and come from the route finder. The 42,000 for Poland further up comes from my community model and covers the whole country, so the two do not have to match.</small></div></section>
+
 <section class="pad" id="how"><div class="wrap"><h2>Five steps, all from public data</h2>
 <dl><div><dt>Count communities</dt><dd>Foreign nationals by nationality in all 400 German districts, from Census 2022.</dd></div>
 <div><dt>Add family roots</dt><dd>A correction for people with a family history abroad who hold a German passport, from the Mikrozensus.</dd></div>
@@ -121,5 +135,5 @@
 <p>The site is hosted on GitHub Pages by GitHub, Inc. in the USA. GitHub logs and stores visitors' IP addresses for security reasons. I rely on my legitimate interest in running a secure website (Art. 6(1)(f) GDPR). See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.</p>
 <p>If you email me, I use your address and message only to answer you (Art. 6(1)(f) GDPR) and delete them when they are no longer needed.</p>
 <p>You can ask me for access to your data, or to correct, delete or restrict it, and you can object to its use. You can also complain to a data protection authority, for example the one in Rhineland-Palatinate (Landesbeauftragter für den Datenschutz und die Informationsfreiheit Rheinland-Pfalz).</p></div></div></section>
-<script src="three.min.js?v=7b1c5d75"></script><script src="data.js?v=f3888f48"></script><script src="lights.js?v=9bc280ed"></script><script src="roots.js?v=7abf1a34"></script><script src="globe.js?v=6dbe2502"></script><script src="app.js?v=27b40939"></script>
+<script src="three.min.js?v=7b1c5d75"></script><script src="data.js?v=f3888f48"></script><script src="lights.js?v=9bc280ed"></script><script src="roots.js?v=7abf1a34"></script><script src="globe.js?v=6dbe2502"></script><script src="app.js?v=51d82eff"></script>
 </body></html>
